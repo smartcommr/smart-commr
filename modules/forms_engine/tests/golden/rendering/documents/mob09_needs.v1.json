@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Community Needs Assessment Tool",
+  "properties": {
+    "community": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object"
+    },
+    "weightset_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "normalized": {
+      "type": "object"
+    },
+    "suggested_ranking": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "final_ranking": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "override_justification": {
+      "type": "string"
+    },
+    "identified_needs": {
+      "type": "object"
+    },
+    "completed_by": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "community",
+    "sections"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-09",
+    "title": {
+      "en": "Needs Assessment",
+      "ha": ""
+    },
+    "mode": "sectioned",
+    "sections": [
+      {
+        "id": "context",
+        "label": {
+          "en": "Community & demographics",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            }
+          },
+          {
+            "id": "sections_demographics",
+            "widget": "group",
+            "label": {
+              "en": "Demographics",
+              "ha": ""
+            },
+            "property": "sections",
+            "fields": [
+              {
+                "id": "estimated_population",
+                "widget": "integer",
+                "label": {
+                  "en": "Estimated population",
+                  "ha": ""
+                },
+                "keyboard": "numeric"
+              },
+              {
+                "id": "vulnerable_households",
+                "widget": "integer",
+                "label": {
+                  "en": "Vulnerable households",
+                  "ha": ""
+                },
+                "keyboard": "numeric"
+              }
+            ]
+          }
+        ],
+        "pictogram": "village"
+      },
+      {
+        "id": "health",
+        "label": {
+          "en": "Health",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "sections_health",
+            "widget": "group",
+            "label": {
+              "en": "Health",
+              "ha": ""
+            },
+            "property": "sections",
+            "fields": [
+              {
+                "id": "hf_available",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Health facility available?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "hf_functional",
+                "widget": "select_one",
+                "label": {
+                  "en": "Facility functionality",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "facility_functionality"
+                },
+                "visible_when": {
+                  "field": "hf_available",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              },
+              {
+                "id": "health_workers_available",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Health workers available?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "access_to_services",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Access to health services?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "common_diseases",
+                "widget": "select_multi",
+                "label": {
+                  "en": "Common diseases",
+                  "ha": ""
+                },
+                "appearance": "tiles",
+                "options": {
+                  "source": "option_list",
+                  "code": "common_diseases"
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "health"
+      },
+      {
+        "id": "wash",
+        "label": {
+          "en": "Water, sanitation & hygiene",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "sections_wash",
+            "widget": "group",
+            "label": {
+              "en": "WASH",
+              "ha": ""
+            },
+            "property": "sections",
+            "fields": [
+              {
+                "id": "safe_water_available",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Safe water available?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "water_sources",
+                "widget": "select_multi",
+                "label": {
+                  "en": "Water sources",
+                  "ha": ""
+                },
+                "appearance": "tiles",
+                "options": {
+                  "source": "option_list",
+                  "code": "water_sources"
+                }
+              },
+              {
+                "id": "water_reliability",
+                "widget": "select_one",
+                "label": {
+                  "en": "Water reliability",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "water_reliability"
+                }
+              },
+              {
+                "id": "sanitation_status",
+                "widget": "select_one",
+                "label": {
+                  "en": "Sanitation status",
+                  "ha": ""
+                },
+                "appearance": "dropdown",
+                "options": {
+                  "source": "option_list",
+                  "code": "sanitation_status"
+                }
+              },
+              {
+                "id": "waste_disposal_ok",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Waste disposal adequate?",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "water"
+      },
+      {
+        "id": "education",
+        "label": {
+          "en": "Education",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "sections_education",
+            "widget": "group",
+            "label": {
+              "en": "Education",
+              "ha": ""
+            },
+            "property": "sections",
+            "fields": [
+              {
+                "id": "schools_available",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Schools available?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "school_status",
+                "widget": "select_multi",
+                "label": {
+                  "en": "School status",
+                  "ha": ""
+                },
+                "appearance": "tiles",
+                "options": {
+                  "source": "option_list",
+                  "code": "school_status"
+                }
+              },
+              {
+                "id": "teachers_available",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Teachers available?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "learning_resources",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Learning resources available?",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "school"
+      },
+      {
+        "id": "livelihood",
+        "label": {
+          "en": "Livelihood",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "sections_livelihood",
+            "widget": "group",
+            "label": {
+              "en": "Livelihood",
+              "ha": ""
+            },
+            "property": "sections",
+            "fields": [
+              {
+                "id": "food_available",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Food available?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "roads_markets_access",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Access to roads & markets?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "economic_activities",
+                "widget": "select_multi",
+                "label": {
+                  "en": "Economic activities",
+                  "ha": ""
+                },
+                "appearance": "tiles",
+                "options": {
+                  "source": "option_list",
+                  "code": "economic_activities"
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "market"
+      },
+      {
+        "id": "protection",
+        "label": {
+          "en": "Protection",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "sections_protection",
+            "widget": "group",
+            "label": {
+              "en": "Protection",
+              "ha": ""
+            },
+            "property": "sections",
+            "fields": [
+              {
+                "id": "child_protection_concerns",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Child protection concerns?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "gbv_present",
+                "widget": "yes_no",
+                "label": {
+                  "en": "GBV present?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "protection_mechanisms",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Protection mechanisms exist?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "rights_awareness",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Rights awareness?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "safety_security",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Safety & security adequate?",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "shield"
+      },
+      {
+        "id": "identified",
+        "label": {
+          "en": "Identified needs",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "identified_needs",
+            "widget": "group",
+            "label": {
+              "en": "Key needs per sector",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "health",
+                "widget": "longtext",
+                "label": {
+                  "en": "Health",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "wash",
+                "widget": "longtext",
+                "label": {
+                  "en": "WASH",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "education",
+                "widget": "longtext",
+                "label": {
+                  "en": "Education",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "livelihood",
+                "widget": "longtext",
+                "label": {
+                  "en": "Livelihood",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "protection",
+                "widget": "longtext",
+                "label": {
+                  "en": "Protection",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "needs"
+      },
+      {
+        "id": "priority",
+        "label": {
+          "en": "Priority ranking",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "suggested_ranking",
+            "widget": "computed",
+            "label": {
+              "en": "Suggested ranking",
+              "ha": ""
+            },
+            "rule": "needs_scoring_v1"
+          },
+          {
+            "id": "final_ranking",
+            "widget": "computed",
+            "label": {
+              "en": "Final ranking",
+              "ha": ""
+            },
+            "rule": "needs_scoring_v1",
+            "help": {
+              "en": "Reorder to override the suggestion",
+              "ha": ""
+            }
+          },
+          {
+            "id": "override_justification",
+            "widget": "longtext",
+            "label": {
+              "en": "Override justification",
+              "ha": ""
+            },
+            "visible_when": {
+              "field": "final_ranking",
+              "op": "is_answered"
+            }
+          },
+          {
+            "id": "completed_by",
+            "widget": "group",
+            "label": {
+              "en": "Completed by",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "name",
+                "widget": "text",
+                "label": {
+                  "en": "Name",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "designation",
+                "widget": "text",
+                "label": {
+                  "en": "Designation",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "ranking"
+      }
+    ],
+    "hidden": [
+      "weightset_version",
+      "normalized"
+    ]
+  }
+}

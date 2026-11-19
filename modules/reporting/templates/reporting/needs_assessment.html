@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page {
+        size: A4;
+        margin: 2cm;
+        @bottom-center {
+          content: "Community Needs Assessment — {{ org.org_name }}";
+          font-size: 8pt;
+          color: #7a7a7a;
+        }
+      }
+      body { font-family: "Helvetica Neue", Arial, sans-serif; color: #21295c; font-size: 10pt; line-height: 1.45; }
+      .letterhead { display: flex; align-items: center; border-bottom: 3px solid #21295c; padding-bottom: 12px; margin-bottom: 16px; }
+      .letterhead img { max-height: 56px; max-width: 150px; margin-right: 16px; }
+      .org-name { font-size: 17pt; font-weight: 700; }
+      h1 { font-size: 14pt; margin: 0 0 2px; }
+      .subtitle { color: #1c7293; font-weight: 600; margin-bottom: 14px; }
+      h2 { font-size: 11.5pt; color: #065a82; margin-top: 18px; border-bottom: 1px solid #e0e3ef; padding-bottom: 3px; }
+      table.grid { width: 100%; border-collapse: collapse; }
+      table.grid th, table.grid td { border: 1px solid #d9dceb; padding: 5px 8px; text-align: left; vertical-align: top; }
+      table.grid th { background: #f2f3f8; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.03em; }
+      .bar-wrap { background: #eef0f7; border-radius: 4px; height: 12px; width: 120px; overflow: hidden; }
+      .bar { background: #1c7293; height: 12px; }
+      .flag { color: #b45309; font-weight: 600; }
+      .muted { color: #7a7a7a; }
+    </style>
+  </head>
+  <body>
+    <div class="letterhead">
+      {% if org.logo_url %}<img src="{{ org.logo_url }}" alt="logo" />{% endif %}
+      <div class="org-name">{{ org.org_name }}</div>
+    </div>
+
+    <h1>Community Needs Assessment</h1>
+    <div class="subtitle">{{ community_name|default:"Community" }} · weight-set v{{ a.weightset_version }}</div>
+
+    {% if a.score_mismatch %}<p class="flag">⚠ Device-computed scores differed from the server recompute; server values shown.</p>{% endif %}
+
+    <h2>Sector deficit scores &amp; priority ranking</h2>
+    <table class="grid">
+      <thead>
+        <tr><th>Rank</th><th>Sector</th><th>Deficit</th><th>Score</th><th>Identified needs</th></tr>
+      </thead>
+      <tbody>
+        {% for s in sectors %}
+        <tr>
+          <td>{{ s.rank }}</td>
+          <td>{{ s.label }}</td>
+          <td><div class="bar-wrap"><div class="bar" style="width: {{ s.percent }}%"></div></div></td>
+          <td>{{ s.percent }}%</td>
+          <td>{{ s.needs|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if a.override_justification %}
+    <h2>Ranking override</h2>
+    <p>{{ a.override_justification }}</p>
+    {% endif %}
+
+    <h2>Completed by</h2>
+    <p>
+      {{ a.completed_by.name|default:"—" }}{% if a.completed_by.designation %}, {{ a.completed_by.designation }}{% endif %}
+      {% if a.completed_by.org %}<br />{{ a.completed_by.org }}{% endif %}
+      {% if a.completed_by.date %}<br /><span class="muted">{{ a.completed_by.date }}</span>{% endif %}
+    </p>
+  </body>
+</html>

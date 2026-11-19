@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Non-Compliance / Child-Absent Redo Form",
+  "properties": {
+    "dip_day": {
+      "type": "string",
+      "description": "mobilization.DIPDayPlan id from the cached DIP schedule"
+    },
+    "implementation_date": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "settlement": {
+            "type": "string"
+          },
+          "household_number": {
+            "type": "string"
+          },
+          "head_name": {
+            "type": "string"
+          },
+          "location_street": {
+            "type": "string"
+          },
+          "children_absent_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "children_noncompliant_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason_code": {
+            "type": "string"
+          },
+          "reason_other": {
+            "type": "string"
+          },
+          "revisited": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              ""
+            ]
+          },
+          "revisit_date": {
+            "type": "string"
+          },
+          "children_immunized_on_revisit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "children_not_immunized": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "who_intervened": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "household_number"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "dip_day",
+    "implementation_date",
+    "rows"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "REP-06",
+    "title": {
+      "en": "Non-Compliance / Redo",
+      "ha": ""
+    },
+    "mode": "sectioned",
+    "sections": [
+      {
+        "id": "day",
+        "label": {
+          "en": "Campaign day",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "dip_day",
+            "widget": "reference",
+            "label": {
+              "en": "DIP day",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "dip_day"
+            }
+          },
+          {
+            "id": "implementation_date",
+            "widget": "date",
+            "label": {
+              "en": "Date of implementation",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "calendar"
+      },
+      {
+        "id": "rows",
+        "label": {
+          "en": "Households",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "rows",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Households",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "household_number",
+            "fields": [
+              {
+                "id": "settlement",
+                "widget": "text",
+                "label": {
+                  "en": "Settlement",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "household_number",
+                "widget": "text",
+                "label": {
+                  "en": "Household number",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "head_name",
+                "widget": "text",
+                "label": {
+                  "en": "Household head",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "location_street",
+                "widget": "text",
+                "label": {
+                  "en": "Location / street",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "children_absent_count",
+                "widget": "integer",
+                "label": {
+                  "en": "Children absent",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "children_noncompliant_count",
+                "widget": "integer",
+                "label": {
+                  "en": "Non-compliant children",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "reason_code",
+                "widget": "select_one",
+                "label": {
+                  "en": "Reason",
+                  "ha": ""
+                },
+                "appearance": "dropdown",
+                "options": {
+                  "source": "option_list",
+                  "code": "noncompliance_reason_codes"
+                }
+              },
+              {
+                "id": "reason_other",
+                "widget": "text",
+                "label": {
+                  "en": "Other reason",
+                  "ha": ""
+                },
+                "visible_when": {
+                  "field": "reason_code",
+                  "op": "is_answered"
+                }
+              },
+              {
+                "id": "revisited",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Revisited?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "revisit_date",
+                "widget": "date",
+                "label": {
+                  "en": "Revisit date",
+                  "ha": ""
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              },
+              {
+                "id": "children_immunized_on_revisit",
+                "widget": "integer",
+                "label": {
+                  "en": "Children immunized on revisit",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              },
+              {
+                "id": "children_not_immunized",
+                "widget": "integer",
+                "label": {
+                  "en": "Children still not immunized",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              },
+              {
+                "id": "who_intervened",
+                "widget": "text",
+                "label": {
+                  "en": "Who intervened",
+                  "ha": ""
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "household"
+      }
+    ],
+    "hidden": []
+  }
+}

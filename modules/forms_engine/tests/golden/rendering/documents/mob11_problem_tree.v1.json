@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Problem Tree Analysis",
+  "properties": {
+    "community": {
+      "type": "string"
+    },
+    "core_problem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_causes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "effects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "community",
+    "core_problem",
+    "root_causes",
+    "effects"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-11",
+    "title": {
+      "en": "Problem Tree",
+      "ha": ""
+    },
+    "mode": "form",
+    "sections": [
+      {
+        "id": "tree",
+        "label": {
+          "en": "Problem tree",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            }
+          },
+          {
+            "id": "core_problem",
+            "widget": "longtext",
+            "label": {
+              "en": "Core problem",
+              "ha": ""
+            }
+          },
+          {
+            "id": "root_causes",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Root cause",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "text",
+            "fields": [
+              {
+                "id": "text",
+                "widget": "longtext",
+                "label": {
+                  "en": "Root cause",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "children",
+                "widget": "repeatable_group",
+                "label": {
+                  "en": "Deeper cause",
+                  "ha": ""
+                },
+                "appearance": "card_list",
+                "item_label_field": "text",
+                "fields": [
+                  {
+                    "id": "text",
+                    "widget": "longtext",
+                    "label": {
+                      "en": "Deeper cause",
+                      "ha": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "effects",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Effect",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "text",
+            "fields": [
+              {
+                "id": "text",
+                "widget": "longtext",
+                "label": {
+                  "en": "Effect",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "children",
+                "widget": "repeatable_group",
+                "label": {
+                  "en": "Further effect",
+                  "ha": ""
+                },
+                "appearance": "card_list",
+                "item_label_field": "text",
+                "fields": [
+                  {
+                    "id": "text",
+                    "widget": "longtext",
+                    "label": {
+                      "en": "Further effect",
+                      "ha": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "pictogram": "tree"
+      }
+    ],
+    "hidden": []
+  }
+}

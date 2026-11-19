@@ -1,0 +1,381 @@
+services:
+  web:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/smart_commr/Dockerfile.prod
+      args:
+        # 1 installs requirements-ai.txt (OpenCV deskew for Tier B). Default off.
+        AI_EXTRAS: ${AI_EXTRAS:-0}
+    command: sh docker/smart_commr/server-entrypoint.prod.sh
+    volumes:
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    expose:
+      - "8000"
+    env_file:
+      - envs/.env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      PGHOST: db
+      REDIS_CACHE_URL: redis://redis:6379/1
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      MINIO_ENDPOINT: minio:9000
+      # Resolves only when the `ai` profile is up; unused when AI_TIER=none.
+      # **`AI_OLLAMA_URL` is deliberately NOT set here.** It comes from `envs/.env` via
+      # `env_file:` above, like every other setting these services read, because where
+      # inference runs is an operator's decision and not this file's.
+      #
+      #   http://ollama:11434                the `ai`-profile sidecar (the shipped default)
+      #   http://host.docker.internal:11434  a runtime on the host — the only way to use
+      #                                      an Apple Silicon GPU, since Docker cannot
+      #                                      pass Metal into a Linux container
+      #   http://gpu-host.internal:11434     a shared GPU machine on the network
+      #   https://<pod>-8080.proxy.runpod.net a *rented* GPU behind the token proxy in
+      #                                      deploy/runpod/ (+ AI_OLLAMA_AUTH_TOKEN)
+      #
+      # It *was* set here, and that was a real trap: `environment:` beats `env_file:`,
+      # so an operator who set it in envs/.env saw it silently ignored. Writing
+      # `${AI_OLLAMA_URL:-…}` does not fix it either — compose substitutes from the
+      # shell and a root `.env`, never from the `env_file:` list — which is exactly how
+      # the first attempt at this looked correct and changed nothing.
+    # `host.docker.internal` is how a container reaches a runtime on the host — the
+    # Apple-Silicon-GPU topology above, and the ordinary one on a GPU workstation.
+    # Docker Desktop provides the name; **plain Linux does not**, which is exactly where
+    # a cloud VM lands, so it is mapped explicitly. Harmless when unused.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio: { condition: service_healthy }
+
+  # The default edge (SAD §"Edge"): automatic TLS, automatic renewal, no Docker
+  # socket, one container. Set DOMAIN and ACME_EMAIL in envs/.env and that is the
+  # whole of the TLS configuration — there is no post-issuance config edit, which is
+  # what P-QA-3's "TLS automatic" asks for.
+  caddy:
+    build:
+      context: docker/caddy
+    env_file:
+      - envs/.env
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    volumes:
+      # Certificates and ACME account keys. Losing this volume means re-issuing on
+      # next start, which is survivable but burns Let's Encrypt rate limit.
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+
+  # The nginx + certbot edge, kept for operators who already run nginx or need its
+  # config surface: `docker compose --profile nginx-edge up -d` (and drop `caddy`).
+  # It publishes the same ports, so the two are alternatives, never both at once.
+  nginx:
+    profiles: ["nginx-edge"]
+    build:
+      context: docker/nginx
+    volumes:
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+      - ./docker/certbot-webroot:/var/www/certbot:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - web
+
+  db:
+    restart: unless-stopped
+    image: postgres:16-alpine
+    # `depends_on` alone waits for the container to *start*, not for Postgres to
+    # accept connections — so `web` ran `migrate` against a socket that was not
+    # listening yet and died. It only shows up on a cold host (a first install, or a
+    # VM slower than a developer's laptop), which is where it hurts most. Found by
+    # the phase-25 deployment drill.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-smart_commr}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - envs/.env
+
+  redis:
+    restart: unless-stopped
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # The bundled, send-only mail server for notification email (phase 57) — Postfix
+  # with DKIM signing (boky/postfix, MIT). It publishes NO port: only web, worker and
+  # scheduler reach it, on this network, at mail:587, so it can never be an open
+  # relay; `ALLOWED_SENDER_DOMAINS` additionally refuses any From outside your domain.
+  # Its settings come from envs/.env like every other service's (ALLOWED_SENDER_DOMAINS,
+  # POSTFIX_myhostname, DKIM_AUTOGENERATE, DKIM_SELECTOR, and RELAYHOST* when outbound
+  # port 25 is blocked). The DKIM key is generated on first start into `mail_dkim` —
+  # keep that volume: a new key means new DNS. Full setup and the deliverability
+  # checklist: docs/deployment.md §10.
+  mail:
+    restart: unless-stopped
+    image: boky/postfix:v5.1.0-alpine
+    env_file:
+      - envs/.env
+    volumes:
+      - mail_dkim:/etc/opendkim/keys
+      # The queue survives a restart, so mail waiting on a slow remote is not lost.
+      - mail_spool:/var/spool/postfix
+
+  # MinIO publishes no port of its own: the browser reaches it through the edge, on
+  # MEDIA_DOMAIN, so the traffic is TLS-terminated and the object store is never
+  # directly exposed. Signed URLs (P-ADR-008) are minted for that public host — see
+  # MINIO_PUBLIC_ENDPOINT / MINIO_PUBLIC_USE_TLS in envs/.env.
+  minio:
+    # quay.io, not Docker Hub: MinIO withdrew `minio/minio` and `minio/mc` from Hub, and
+    # a fresh host now fails the pull with "repository does not exist or may require
+    # 'docker login'" — which reads like a credentials problem and is not one. quay.io
+    # serves the same image (same digest as the one long-running instances already run).
+    image: quay.io/minio/minio:latest
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    command: server /data --console-address ":9001"
+    env_file:
+      - envs/.env
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+
+  minio-init:
+    image: quay.io/minio/mc:latest
+    depends_on:
+      minio: { condition: service_healthy }
+    env_file:
+      - envs/.env
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 $${MINIO_ACCESS_KEY} $${MINIO_SECRET_KEY}; do sleep 1; done;
+      mc mb --ignore-existing local/$${MINIO_BUCKET};
+      exit 0"
+
+  worker:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/smart_commr/Dockerfile.prod
+      args:
+        # 1 installs requirements-ai.txt (OpenCV deskew for Tier B). Default off.
+        AI_EXTRAS: ${AI_EXTRAS:-0}
+    command: sh docker/smart_commr/worker-entrypoint.sh
+    env_file:
+      - envs/.env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      PGHOST: db
+      REDIS_CACHE_URL: redis://redis:6379/1
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      MINIO_ENDPOINT: minio:9000
+      # Resolves only when the `ai` profile is up; unused when AI_TIER=none.
+      # `AI_OLLAMA_URL` comes from envs/.env — see the note on the `web` service.
+    # `host.docker.internal` is how a container reaches a runtime on the host — the
+    # Apple-Silicon-GPU topology above, and the ordinary one on a GPU workstation.
+    # Docker Desktop provides the name; **plain Linux does not**, which is exactly where
+    # a cloud VM lands, so it is mapped explicitly. Harmless when unused.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio: { condition: service_healthy }
+
+  scheduler:
+    # Load-bearing on a *first* boot, not just after a reboot: beat reads its schedule
+    # from the database, and on an empty one it starts before `web` has finished
+    # migrating, dies on `relation "django_celery_beat_periodictask" does not exist`,
+    # and without this stays dead — a stack that looks up with no periodic work in it.
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/smart_commr/Dockerfile.prod
+      args:
+        # 1 installs requirements-ai.txt (OpenCV deskew for Tier B). Default off.
+        AI_EXTRAS: ${AI_EXTRAS:-0}
+    command: sh docker/smart_commr/scheduler-entrypoint.sh
+    env_file:
+      - envs/.env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      PGHOST: db
+      REDIS_CACHE_URL: redis://redis:6379/1
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    # Same host-gateway mapping as `web` and `worker`: this service loads the same
+    # envs/.env, so it must be able to resolve a runtime on the host too.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  certbot:
+    profiles: ["nginx-edge"]
+    image: certbot/certbot:latest
+    volumes:
+      - ./docker/certs:/etc/letsencrypt
+      - ./docker/certbot-webroot:/var/www/certbot
+    entrypoint: >
+      /bin/sh -c "trap exit TERM;
+      while :; do
+        certbot renew --webroot -w /var/www/certbot --quiet;
+        sleep 12h & wait $${!};
+      done"
+    restart: unless-stopped
+
+  # -------------------------------------------------------------------------
+  # Optional AI tier (P-ADR-006, SAD §8.1) — `docker compose --profile ai up -d`
+  # -------------------------------------------------------------------------
+  # Never published, not even to the host: nginx has no route to it and neither
+  # does anything outside the compose network. An instance that leaves AI_TIER=none
+  # never starts these two containers at all (W-NFR-008).
+  #
+  # Hardware floor for Tier A is +8 GB RAM over the core profile; CPU inference is
+  # minutes per draft, an entry GPU is seconds. Tier B adds a VLM and roughly another
+  # 12 GB on top (SAD §8.1) — both models stay resident under OLLAMA_KEEP_ALIVE, so an
+  # instance that enables `b` on Tier A hardware will thrash. Check each model's
+  # licence against P-ADR-009 before enabling — models are pulled under their own
+  # terms, never bundled with this Apache-2.0 codebase.
+  # The pin has a floor: Tier B's VLM will not pull on the 0.6.x runtime phase 22 pinned
+  # for the text model ("requires a newer version of Ollama"). Safe for Tier A either way.
+  ollama:
+    image: ollama/ollama:0.32.4
+    profiles: ["ai"]
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_KEEP_ALIVE: 30m
+    volumes:
+      - ollama_models:/root/.ollama
+    expose:
+      - "11434"
+    restart: unless-stopped
+
+  # One-shot pull into the persisted volume on first enablement. AI_MODEL_SOURCE
+  # points at a mirror when the public registry is unreachable; the model is
+  # re-tagged to AI_TEXT_MODEL so provenance records one stable tag either way.
+  #
+  # Tier B pulls a second model, the VLM, under the same rules. It is pulled only when
+  # AI_TIER=b: a Tier A instance must not spend 6 GB of a field link on a model it will
+  # never load.
+  ollama-init:
+    image: ollama/ollama:0.32.4
+    profiles: ["ai"]
+    depends_on:
+      - ollama
+    env_file:
+      - envs/.env
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        : "$${AI_TEXT_MODEL:=qwen2.5:7b-instruct-q4_K_M}"
+        : "$${AI_MODEL_SOURCE:=$${AI_TEXT_MODEL}}"
+        : "$${AI_VISION_MODEL:=}"
+        : "$${AI_VISION_MODEL_SOURCE:=$${AI_VISION_MODEL}}"
+        : "$${AI_TIER:=none}"
+        until ollama list >/dev/null 2>&1; do echo 'waiting for ollama'; sleep 2; done
+        # A 4.7 GB pull over a shaky link drops often, so retry rather than leaving
+        # the instance with no model. Ollama may resume from a partial blob in the
+        # volume or may restart the layer — either way five attempts is the budget.
+        pull_model() {
+          tag="$$1"; source="$$2"
+          if ollama show "$$tag" >/dev/null 2>&1; then echo "$$tag already pulled"; return 0; fi
+          n=0
+          until ollama pull "$$source"; do
+            n=$$((n + 1))
+            if [ $$n -ge 5 ]; then echo "ERROR: could not pull $$source after $$n attempts"; return 1; fi
+            echo "pull failed (attempt $$n) — retrying in 10s"
+            sleep 10
+          done
+          [ "$$source" = "$$tag" ] || ollama cp "$$source" "$$tag"
+          # Never report ready on faith: the capability probe checks for this exact tag,
+          # and an init container that exits 0 without it turns a failed download into a
+          # mystery at draft time.
+          ollama show "$$tag" >/dev/null 2>&1 || { echo "ERROR: $$tag is missing after pull"; return 1; }
+          echo "$$tag ready"
+        }
+        pull_model "$${AI_TEXT_MODEL}" "$${AI_MODEL_SOURCE}" || exit 1
+        if [ "$${AI_TIER}" = "b" ] && [ -n "$${AI_VISION_MODEL}" ]; then
+          pull_model "$${AI_VISION_MODEL}" "$${AI_VISION_MODEL_SOURCE}" || exit 1
+        fi
+
+  # --- DHIS2 middleware (phase 58) — opt-in: `--profile dhis2` --------------
+  # The DHIS2 Integration Middleware is its own subsystem and its own image (SAD
+  # §6.5–6.6; this repo never talks to DHIS2 itself — I-ADR-002). It is bundled here so
+  # one deploy brings both up. It receives the daily `indicators.snapshot` webhook at
+  # http://dhis2-middleware.commr.internal:8000 (the dotted alias exists because
+  # Django's URL validation refuses a bare `dhis2-middleware` host), pulls history from
+  # http://web:8000/api/v1/public/* with the public Host header, maps our codes to DHIS2
+  # UIDs, and publishes. Its settings — DHIS2 URL and credentials included — live in
+  # envs/.env.middleware and never in this app. Wiring:
+  #   docker compose exec web python manage.py bootstrap_middleware
+  # Payload + runbook: docs/dhis2-indicator-push.md, docs/deployment.md §11.
+  dhis2-middleware-db:
+    image: postgres:16-alpine
+    profiles: ["dhis2"]
+    depends_on:
+      db: { condition: service_healthy }
+    env_file:
+      - envs/.env
+    # Its own database on the shared server (staging store, I-ADR-005). Idempotent, so
+    # it also works on a data volume that predates the middleware — an initdb script
+    # would only ever run on an empty one.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        export PGHOST=db PGUSER="$${POSTGRES_USER:-postgres}" PGPASSWORD="$${POSTGRES_PASSWORD}"
+        name="$${DHIS2_MIDDLEWARE_DB:-commr_middleware}"
+        psql -tAc "SELECT 1 FROM pg_database WHERE datname='$$name'" | grep -q 1 || createdb "$$name"
+        echo "database $$name ready"
+    restart: "no"
+
+  dhis2-middleware:
+    image: ${DHIS2_MIDDLEWARE_IMAGE:-commr-dhis2-middleware:latest}
+    profiles: ["dhis2"]
+    restart: unless-stopped
+    env_file:
+      - envs/.env.middleware
+    expose:
+      - "8000"
+    networks:
+      default:
+        aliases: [dhis2-middleware.commr.internal]
+    depends_on:
+      dhis2-middleware-db: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      web: { condition: service_started }
+
+volumes:
+  mail_dkim:
+  mail_spool:
+  caddy_data:
+  caddy_config:
+  postgres_data:
+  static_volume:
+  media_volume:
+  minio_data:
+  ollama_models:

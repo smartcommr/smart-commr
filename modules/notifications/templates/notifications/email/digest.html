@@ -1,0 +1,14 @@
+{% extends "notifications/email/base.html" %}
+{% block title %}{{ subject }}{% endblock %}
+{% block content %}
+<p style="margin:0 0 16px;">Here is what is waiting for you since the last summary:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 20px;">
+{% for item in items %}
+  <tr><td style="padding:10px 0;border-top:1px solid #e1e4e8;">
+    <a href="{{ item.link }}" style="color:#1d4ed8;text-decoration:none;font-weight:600;">{{ item.title }}</a>
+    {% if item.body %}<div style="color:#52606d;font-size:13px;margin-top:2px;">{{ item.body }}</div>{% endif %}
+  </td></tr>
+{% endfor %}
+</table>
+<p style="margin:0;"><a href="{{ inbox_url }}" style="display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:6px;font-weight:600;">Open your notifications</a></p>
+{% endblock %}

@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "status": "FIRST PASS — NOT REVIEWED BY A HAUSA SPEAKER",
+    "note": "Common UI vocabulary only. Programme terminology (Terms of Reference, Dissemination, Screening, Payment Sheet, Ward vs Settlement, and every CoMM-R tool name) is deliberately ABSENT rather than guessed: those words carry specific meanings in eHA's practice, and a plausible-but-wrong translation on a mobilizer's screen is worse than the English one they already recognise. Missing keys fall back to English by design (see lib/i18n/index.tsx), so a partial catalogue is a supported state, not a broken one.",
+    "next": "eHA to review and complete. Reference-data labels (option lists, geo names) are NOT translated here — they live in the database as name_ha/label_ha and are editable in Settings → Reference Data without a redeploy (W-SYS-012)."
+  },
+  "app": {
+    "loading": "Ana lodawa…",
+    "retry": "Sake gwadawa",
+    "cancel": "Soke",
+    "save": "Ajiye",
+    "delete": "Share",
+    "close": "Rufe",
+    "edit": "Gyara",
+    "search": "Bincika",
+    "previous": "Baya",
+    "next": "Gaba",
+    "language": "Harshe",
+    "signOut": "Fita",
+    "theme": { "light": "Haske", "dark": "Duhu", "system": "Na'ura" }
+  },
+  "nav": {
+    "home": "Gida",
+    "projects": "Ayyuka",
+    "reports": "Rahotanni",
+    "settings": "Saituna",
+    "users": "Masu amfani",
+    "notifications": "Sanarwa"
+  },
+  "auth": {
+    "signIn": "Shiga",
+    "email": "Imel",
+    "password": "Kalmar sirri",
+    "invalidEmail": "Shigar da adireshin imel mai inganci.",
+    "passwordRequired": "Ana buƙatar kalmar sirri."
+  },
+  "communities": {
+    "state": "Jiha",
+    "estimatedPopulation": "Adadin jama'a (kiyasi)"
+  },
+  "review": {
+    "community": "Al'umma"
+  }
+}

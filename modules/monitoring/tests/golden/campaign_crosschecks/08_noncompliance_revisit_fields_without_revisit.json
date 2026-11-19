@@ -1,0 +1,34 @@
+{
+  "name": "Revisit details without a revisit",
+  "description": "Revisit fields are locked until 'Revisited' is Yes (M-REP-003); each populated field reports separately so the app can highlight them.",
+  "tool": "rep06_noncompliance",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-08-03",
+    "rows": [
+      {
+        "household_number": "12",
+        "children_absent_count": 2,
+        "reason_code": "placeholder_pending_eha",
+        "revisited": "no",
+        "revisit_date": "2026-08-04",
+        "children_immunized_on_revisit": 2
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "REVISIT_FIELDS_WITHOUT_REVISIT",
+        "path": "rows/0/revisit_date",
+        "message": "Revisit details are only recorded once 'Revisited' is Yes — household 12."
+      },
+      {
+        "code": "REVISIT_FIELDS_WITHOUT_REVISIT",
+        "path": "rows/0/children_immunized_on_revisit",
+        "message": "Revisit details are only recorded once 'Revisited' is Yes — household 12."
+      }
+    ]
+  }
+}

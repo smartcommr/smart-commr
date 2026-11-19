@@ -1,0 +1,224 @@
+name: CI
+
+# The green wall (W-NFR-008, phase 25). Five jobs that can each fail for exactly one
+# reason, so a red build names its own cause:
+#
+#   quality   — formatting, lint, and the module boundaries that hold the monolith apart
+#   backend   — pytest against real Postgres + Redis, with the coverage gate
+#   frontend  — typecheck, unit tests, production build, bundle budget
+#   licences  — Apache-2.0 redistributability of every dependency and AI model
+#   e2e       — Playwright over the core flows against a fully wired stack
+#
+# `AI_TIER` is unset everywhere: the tier is optional and the suite must pass without
+# it (P-ADR-006), which is also what almost every real instance runs.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "20"
+
+jobs:
+  quality:
+    name: Format · lint · module boundaries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: black --check
+        run: black --check .
+      - name: flake8
+        run: flake8 .
+      # W-BE-001. The contracts are the only thing stopping a modular monolith from
+      # becoming a big ball of mud, so they gate every push.
+      - name: import-linter (module boundaries)
+        run: PYTHONPATH=modules lint-imports
+
+  backend:
+    name: pytest + coverage gate
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: smart_commr
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      SECRET_KEY: ci-secret-not-used-anywhere-else
+      DB_NAME: smart_commr
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      REDIS_CACHE_URL: redis://127.0.0.1:6379/1
+      CELERY_BROKER_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      # WeasyPrint renders the PDF exports through the system pango/cairo stack — the
+      # same packages the runtime image installs (W-SYS-030).
+      - name: Install WeasyPrint native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libcairo2 libgdk-pixbuf-2.0-0 fonts-dejavu-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Migrations are complete (no un-generated model changes)
+        run: python manage.py makemigrations --check --dry-run
+      # ≥85% on the service layer (W-NFR-007). `--cov-fail-under` is on the aggregate;
+      # `scripts/coverage_gate.py` additionally enforces the per-module floor and
+      # ScoringService's 100% branch requirement, which an aggregate can hide.
+      - name: pytest
+        run: pytest -q --cov=modules --cov=common --cov-branch --cov-report=xml --cov-report=term --cov-fail-under=85
+      - name: Service-layer coverage floors
+        run: python scripts/coverage_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-xml
+          path: coverage.xml
+
+  frontend:
+    name: Typecheck · vitest · build · bundle budget
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+      # W-NFR-001: the initial route must stay under 300 KB gzipped on a 2G link.
+      - name: Bundle budget
+        run: node scripts/bundle-budget.mjs
+
+  licences:
+    name: Licence audit (P-ADR-009)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements-dev.txt
+      - run: npm ci
+        working-directory: frontend
+      # Fails on any dependency — or configured AI model — that cannot be
+      # redistributed inside an Apache-2.0 product.
+      - run: python scripts/licence_audit.py
+
+  e2e:
+    name: Playwright (core flows)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: smart_commr
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      SECRET_KEY: ci-secret-not-used-anywhere-else
+      DB_NAME: smart_commr
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      REDIS_CACHE_URL: redis://127.0.0.1:6379/1
+      CELERY_BROKER_URL: redis://127.0.0.1:6379/0
+      CELERY_TASK_ALWAYS_EAGER: "True"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install WeasyPrint native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libcairo2 libgdk-pixbuf-2.0-0 fonts-dejavu-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements-dev.txt
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      # The SPA is served by Django from frontend/dist, so e2e runs against exactly
+      # the artifact a deployment ships — not against the Vite dev server.
+      - run: npm run build
+        working-directory: frontend
+      - name: Migrate + seed the demo instance
+        run: |
+          python manage.py migrate --noinput
+          python manage.py seed_geo --skip-settlements
+          python manage.py seed_options
+          python manage.py seed_demo
+      # No E2E_BASE_URL: Playwright starts (and configures) its own Django server on
+      # :8010 — see playwright.config.ts.
+      - name: Run Playwright
+        run: npm run e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 7

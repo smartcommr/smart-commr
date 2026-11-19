@@ -1,0 +1,72 @@
+# Overlay: give the Ollama sidecar an NVIDIA GPU.
+#
+#     docker compose -f docker-compose.prod.yml -f docker-compose.ai-gpu.yml \
+#       --profile ai up -d
+#
+# ## Why this is a separate file, and the only one
+#
+# Where inference runs is an operator's decision, and SMART CoMM-R expresses it with
+# **one setting in envs/.env** — `AI_OLLAMA_URL` — rather than a second copy of the
+# stack. Three topologies, no duplicated compose:
+#
+#   | Topology            | AI_OLLAMA_URL in envs/.env        | Start the `ai` profile? |
+#   |---------------------|-----------------------------------|-------------------------|
+#   | Sidecar (default)   | http://ollama:11434               | yes                     |
+#   | Runtime on the host | http://host.docker.internal:11434 | no                      |
+#   | Shared GPU box      | http://gpu-host.internal:11434    | no                      |
+#
+# A fork of the whole compose file per topology would drift the moment anybody touched
+# Postgres or MinIO, and the three differ in one line. So they do not get their own
+# files.
+#
+# **This overlay is the exception, because it is not a URL — it is a device request.**
+# `deploy.resources.reservations.devices` fails outright on a host without the NVIDIA
+# container runtime, so it cannot live in the default file: every developer laptop and
+# every CPU-only VM would stop starting. An overlay is opt-in, which is what a hardware
+# requirement has to be.
+#
+# ## What you need on the host
+#
+#   * an NVIDIA GPU with ≥16 GB VRAM for Tier B (the 7B VLM plus a dense sheet's image
+#     tokens); ≥8 GB is enough for Tier A drafting alone
+#   * the NVIDIA driver and the **NVIDIA Container Toolkit** installed, so Docker can
+#     hand the device to a container. Check with:
+#         docker run --rm --gpus all nvidia/cuda:12.4.0-base-ubuntu22.04 nvidia-smi
+#
+# ## What it is worth
+#
+# Measured on the machine this was written on, an M-series Mac: the CPU-only sidecar
+# read a photographed attendance sheet at **4 tokens/second** and was cut off by the
+# 600 s client timeout after 747 tokens, with the transcription unfinished. Vision
+# extraction is not usable without acceleration — on Apple Silicon that means a runtime
+# on the host (Docker cannot pass Metal into a Linux container), and on a cloud VM it
+# means this file.
+#
+# ## Apple Silicon
+#
+# This overlay does **nothing** for a Mac. There is no way to give a Linux container the
+# Metal GPU. Run Ollama on the host and point `AI_OLLAMA_URL` at
+# `http://host.docker.internal:11434` instead — see docs/deployment.md.
+
+services:
+  ollama:
+    # `deploy.resources` is honoured by `docker compose up` for device reservations
+    # (it is not Swarm-only, unlike `deploy.replicas`), and is the portable spelling —
+    # `runtime: nvidia` is the older one and is ignored by newer Compose.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      # Keep the model resident between jobs. A bundle is one job per page — sixteen
+      # pages of a real register means sixteen requests in a row, and reloading 6 GB of
+      # weights between each is most of the wall clock if the model is allowed to
+      # unload.
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-30m}
+      # How many pages may be read at once. Raise it only with the VRAM to back it:
+      # each parallel slot holds its own KV cache, and an over-subscribed GPU thrashes
+      # into host memory and ends up slower than serial.
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-1}

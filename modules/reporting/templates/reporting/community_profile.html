@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 1.5cm;
+        @bottom-left { content: "{{ community.settlement_name }} — community profile"; font-size: 7.5pt; color: #7a7a7a; }
+        @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 7.5pt; color: #7a7a7a; }
+      }
+      body { font-family: "Helvetica Neue", Arial, sans-serif; color: #21295c; font-size: 9pt; }
+      .letterhead { display: flex; align-items: center; border-bottom: 3px solid #21295c; padding-bottom: 10px; margin-bottom: 14px; }
+      .letterhead img { max-height: 46px; max-width: 130px; margin-right: 14px; }
+      .org-name { font-size: 15pt; font-weight: 700; }
+      h1 { font-size: 15pt; margin: 0 0 2px; }
+      .subtitle { color: #1c7293; font-weight: 600; margin-bottom: 16px; font-size: 10pt; }
+      h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: #065a82;
+           border-bottom: 1px solid #d9dceb; padding-bottom: 3px; margin: 18px 0 8px; }
+      table.pairs { width: 100%; border-collapse: collapse; }
+      table.pairs td { padding: 3px 0; vertical-align: top; }
+      table.pairs td.k { width: 34%; color: #5a6575; text-transform: uppercase; font-size: 7.5pt;
+                         letter-spacing: 0.03em; padding-right: 10px; }
+      table.grid { width: 100%; border-collapse: collapse; }
+      table.grid th, table.grid td { border: 1px solid #d9dceb; padding: 4px 6px; text-align: left; vertical-align: top; }
+      table.grid th { background: #f2f3f8; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.02em; }
+      ul.plain { margin: 0; padding-left: 16px; }
+      .chips span { display: inline-block; background: #f2f3f8; border: 1px solid #d9dceb; border-radius: 10px;
+                    padding: 2px 9px; margin: 0 6px 6px 0; font-size: 8.5pt; }
+      .chips b { color: #065a82; }
+      .empty { color: #7a7a7a; }
+      .footnote { margin-top: 22px; border-top: 1px solid #d9dceb; padding-top: 6px; color: #7a7a7a; font-size: 7.5pt; }
+    </style>
+  </head>
+  <body>
+    <div class="letterhead">
+      {% if org.logo_url %}<img src="{{ org.logo_url }}" alt="logo" />{% endif %}
+      <div class="org-name">{{ org.org_name }}</div>
+    </div>
+
+    <h1>{{ community.settlement_name }}</h1>
+    <div class="subtitle">Community profile{% if project_name %} · {{ project_name }}{% endif %}</div>
+
+    <h2>Location</h2>
+    <table class="pairs">
+      <tr><td class="k">State</td><td>{{ community.state_name|default:"—" }}</td></tr>
+      <tr><td class="k">LGA</td><td>{{ community.lga_name|default:"—" }}</td></tr>
+      <tr><td class="k">Ward</td><td>{{ community.ward_name|default:"—" }}</td></tr>
+      <tr><td class="k">Settlement</td><td>{{ community.settlement_name|default:"—" }}</td></tr>
+      <tr><td class="k">GPS</td>
+        <td>{% if community.geo_latitude %}{{ community.geo_latitude|floatformat:4 }}, {{ community.geo_longitude|floatformat:4 }}{% if community.geo_accuracy_m %} (±{{ community.geo_accuracy_m|floatformat:0 }} m){% endif %}{% else %}—{% endif %}</td></tr>
+    </table>
+
+    <h2>Profile</h2>
+    <table class="pairs">
+      <tr><td class="k">Estimated population</td><td>{% if community.estimated_population is not None %}{{ community.estimated_population|floatformat:"0g" }}{% else %}—{% endif %}</td></tr>
+      <tr><td class="k">Accessibility</td><td>{{ community.accessibility_status|default:"—" }}</td></tr>
+      <tr><td class="k">Security situation</td><td>{{ community.security_situation|default:"—" }}</td></tr>
+      <tr><td class="k">Volunteers</td><td>{{ community.volunteer_count|default_if_none:"—" }}</td></tr>
+    </table>
+
+    <h2>Accessibility &amp; transport</h2>
+    <table class="pairs">
+      <tr><td class="k">Road accessibility</td><td>{{ profile.road_accessibility|default:"—" }}</td></tr>
+      <tr><td class="k">Means of transport</td><td>{% if transport_means %}{{ transport_means|join:", " }}{% else %}—{% endif %}</td></tr>
+    </table>
+
+    <h2>Key structures &amp; institutions</h2>
+    {% if structures %}
+    <table class="grid">
+      <thead><tr><th>Structure</th><th>Description</th><th>Functional</th><th>Location</th></tr></thead>
+      <tbody>
+        {% for row in structures %}
+        <tr><td>{{ row.structure_type }}</td><td>{{ row.description }}</td><td>{{ row.functional }}</td><td>{{ row.location }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="empty">None recorded.</p>{% endif %}
+
+    <h2>Catchment area</h2>
+    <p>{{ profile.nearby_communities|default:"None recorded." }}</p>
+
+    <h2>Priority needs</h2>
+    {% if priority_needs %}
+    <table class="pairs">
+      {% for row in priority_needs %}<tr><td class="k">{{ row.label }}</td><td>{{ row.value }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="empty">None recorded.</p>{% endif %}
+
+    <h2>Gatekeepers &amp; influencers</h2>
+    {% if influencers %}
+    <table class="grid">
+      <thead><tr><th>Name</th><th>Title / role</th><th>Influence</th><th>Contact</th></tr></thead>
+      <tbody>
+        {% for i in influencers %}
+        <tr><td>{{ i.name }}</td><td>{{ i.title_role|default:"—" }}</td><td>{{ i.influence_level|default:"—" }}</td><td>{{ i.contact|default:"—" }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="empty">None recorded.</p>{% endif %}
+
+    <h2>CBOs / FBOs</h2>
+    {% if organizations %}
+    <table class="grid">
+      <thead><tr><th>Organization</th><th>Type</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for o in organizations %}
+        <tr><td>{{ o.org_name }}</td><td>{{ o.org_type|default:"—" }}</td><td>{% if o.active %}Active{% else %}Inactive{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="empty">None recorded.</p>{% endif %}
+
+    {% if summary %}
+    <h2>At a glance</h2>
+    <div class="chips">
+      <span><b>Stakeholders</b> {{ summary.stakeholders.total }}</span>
+      <span><b>Resources</b> {{ summary.resources.total }} ({{ summary.resources.functional }} functional)</span>
+      <span><b>Needs assessed</b> {% if summary.needs.assessed %}Yes{% else %}No{% endif %}</span>
+      <span><b>Needs prioritized</b> {% if summary.needs.prioritized %}Yes{% else %}No{% endif %}</span>
+      <span><b>Problem trees</b> {{ summary.problems.trees }}</span>
+      <span><b>Problem analyses</b> {{ summary.problems.analyses }}</span>
+      <span><b>Plans finalized</b> {{ summary.plans.final }} of {{ summary.plans.total }}</span>
+    </div>
+    {% endif %}
+
+    <p class="footnote">
+      Generated {{ generated_at|date:"j F Y, H:i" }}. Figures are drawn from approved records only; anything still in
+      review is excluded.
+    </p>
+  </body>
+</html>

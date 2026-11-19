@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Transition Roadmap",
+  "properties": {
+    "community": {
+      "type": "string",
+      "description": "community id"
+    },
+    "activity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description_of_action": {
+      "type": "string"
+    },
+    "transition_milestone": {
+      "type": "string"
+    },
+    "responsible_persons_team": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "community",
+    "activity"
+  ],
+  "additionalProperties": false,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-18",
+    "title": {
+      "en": "Transition Roadmap",
+      "ha": ""
+    },
+    "mode": "form",
+    "sections": [
+      {
+        "id": "activity",
+        "label": {
+          "en": "Activity",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            }
+          },
+          {
+            "id": "activity",
+            "widget": "text",
+            "label": {
+              "en": "Activity",
+              "ha": ""
+            }
+          },
+          {
+            "id": "description_of_action",
+            "widget": "longtext",
+            "label": {
+              "en": "Description of action",
+              "ha": ""
+            }
+          },
+          {
+            "id": "transition_milestone",
+            "widget": "text",
+            "label": {
+              "en": "Transition milestone",
+              "ha": ""
+            }
+          },
+          {
+            "id": "responsible_persons_team",
+            "widget": "text",
+            "label": {
+              "en": "Responsible persons / team",
+              "ha": ""
+            }
+          },
+          {
+            "id": "timeline",
+            "widget": "date_range",
+            "label": {
+              "en": "Timeline",
+              "ha": ""
+            },
+            "appearance": "month",
+            "help": {
+              "en": "From and to, by month",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "plan"
+      }
+    ],
+    "hidden": []
+  }
+}

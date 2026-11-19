@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Community Resource Mapping template",
+  "properties": {
+    "community": {
+      "type": "string"
+    },
+    "completed_by": {
+      "type": "string"
+    },
+    "resources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "resource_type_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "available": {
+            "type": [
+              "boolean",
+              "string"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "owned_managed_by": {
+            "type": "string"
+          },
+          "utilization_plan": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_type_name"
+        ]
+      }
+    }
+  },
+  "required": [
+    "community",
+    "resources"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-07",
+    "title": {
+      "en": "Resource Mapping",
+      "ha": ""
+    },
+    "mode": "form",
+    "sections": [
+      {
+        "id": "resources",
+        "label": {
+          "en": "Community resources",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            }
+          },
+          {
+            "id": "completed_by",
+            "widget": "text",
+            "label": {
+              "en": "Completed by",
+              "ha": ""
+            }
+          },
+          {
+            "id": "resources",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Resources",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "resource_type_name",
+            "fields": [
+              {
+                "id": "resource_type_name",
+                "widget": "text",
+                "label": {
+                  "en": "Resource type / name",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "available",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Available?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "description",
+                "widget": "longtext",
+                "label": {
+                  "en": "Description",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "status",
+                "widget": "select_one",
+                "label": {
+                  "en": "Status",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "resource_functional_status"
+                }
+              },
+              {
+                "id": "location",
+                "widget": "text",
+                "label": {
+                  "en": "Location",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "owned_managed_by",
+                "widget": "text",
+                "label": {
+                  "en": "Owned / managed by",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "utilization_plan",
+                "widget": "longtext",
+                "label": {
+                  "en": "Utilization plan",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "resources"
+      }
+    ],
+    "hidden": []
+  }
+}

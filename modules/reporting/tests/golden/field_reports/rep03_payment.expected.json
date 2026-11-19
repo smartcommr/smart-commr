@@ -1,0 +1,71 @@
+{
+  "_comment": [
+    "What the server makes of the payload beside this file (W-REP-013, sync contract §7.13).",
+    "Shared with the mobile repo as the contract for the REP-03 field leg: the two",
+    "placeholders are substituted with real ids at push time, and which of the three",
+    "outcomes below applies depends only on whether the attendance for this activity",
+    "is already on the server.",
+    "`full_name` and `designation` are stored AS THE WORKER TYPED THEM and never",
+    "rewritten from the attendee they matched — the link (`attendee_id`) is what ties",
+    "the two records together, and it is exact."
+  ],
+  "attendance_present_and_covers_the_payees": {
+    "record_status": "accepted",
+    "submission_state": "synced",
+    "payment_sheet": {
+      "status": "draft",
+      "source": "field",
+      "attendance_session": "<the matched session id>",
+      "activity_source": "action_plan",
+      "rows_linked_to_attendees": true,
+      "validation": {
+        "outcome": "matched",
+        "payee_count": 2,
+        "attendee_count": 3,
+        "matched": 2,
+        "unmatched": []
+      }
+    }
+  },
+  "attendance_absent": {
+    "record_status": "accepted",
+    "submission_state": "synced",
+    "payment_sheet": {
+      "status": "awaiting_attendance",
+      "source": "field",
+      "attendance_session": null,
+      "rows_linked_to_attendees": false,
+      "validation": {
+        "outcome": "awaiting",
+        "payee_count": 2
+      }
+    },
+    "then_when_the_session_commits": "the sheet becomes `draft` (or `rejected`, below) with no further push"
+  },
+  "attendance_present_and_does_not_cover_the_payees": {
+    "record_status": "rejected",
+    "error_code": "VALIDATION_ERROR",
+    "errors": [
+      {
+        "code": "PAYEE_NOT_ON_ATTENDANCE",
+        "path": "payees/1/full_name",
+        "message": "Row 2 (Musa Yusuf) is not on the attendance sheet for this activity."
+      }
+    ],
+    "payment_sheet": null,
+    "other_codes": [
+      "PAYEES_EXCEED_ATTENDEES (path `payees`) — more payees than attendees",
+      "PAYEE_AMBIGUOUS_NAME — two attendees share the name and the payee gave no phone",
+      "PAYEE_DUPLICATE_ATTENDEE — an earlier row already pays that person",
+      "SESSION_ALREADY_PAID (path `payees`) — the attendance is already on another sheet"
+    ]
+  },
+  "late_rejection": {
+    "_comment": "A held sheet whose session then fails the check.",
+    "submission_state": "rejected",
+    "reason_code": "PAYEES_NOT_ON_ATTENDANCE",
+    "reason": "Musa Yusuf are not on the attendance sheet for this activity.",
+    "payment_sheet_status": "rejected",
+    "delivered_to_the_device_by": "GET /sync/inbox → outcomes[]"
+  }
+}

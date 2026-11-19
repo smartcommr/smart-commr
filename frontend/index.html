@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMART CoMM-R</title>
+
+    <!-- Self-hosted Inter variable font. %BASE_URL% resolves to "/" in dev and
+         "/static/" in the Django build (see vite.config.ts). -->
+    <!-- Real icons, so browsers stop probing /favicon.ico — which had no handler and
+         fell through to the SPA catch-all, answering an icon request with HTML. The
+         mark sits on a white tile because a favicon gets no background of its own and
+         this one is navy: on a dark tab strip a transparent version disappears. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/InterVariable.woff2" />
+    <style>
+      @font-face {
+        font-family: "InterVariable";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("%BASE_URL%fonts/InterVariable.woff2") format("woff2");
+      }
+    </style>
+
+    <!-- Theme FOUC guard: apply the persisted/system theme class synchronously
+         before the app mounts so there is no light-to-dark flash. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("smartcommr-theme");
+          var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var dark = stored === "dark" || ((stored === "system" || !stored) && systemDark);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

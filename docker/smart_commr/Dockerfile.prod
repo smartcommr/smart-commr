@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Stage 1 — build the SPA.
+#
+# `frontend/dist/` is gitignored, so a fresh clone does not contain it and the
+# runtime image must produce it. Without this stage the image ships a Django that
+# serves `index.html` **as a template** from a directory that does not exist, and
+# every page is `TemplateDoesNotExist: index.html` (observed on a live deployment,
+# 2026-07-31). It went unnoticed because a developer's working tree always has a
+# `dist/` from `make fe-build`, and `COPY . .` quietly swept it into the image —
+# the build worked for exactly the people who could not see the bug.
+#
+# W-NFR-008 asked for `fe-build` baked into the image; this is that, at last.
+# ---------------------------------------------------------------------------
+FROM node:20-alpine AS frontend
+
+WORKDIR /build
+# Dependencies first, so a source-only change does not re-run `npm ci`.
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+# `npm run build` = tsc -b && vite build. A type error fails the image build, which
+# is the right place for it to fail.
+RUN npm run build
+
+
+# ---------------------------------------------------------------------------
+# Stage 2 — the application image.
+# ---------------------------------------------------------------------------
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# libpango/libcairo/gdk-pixbuf + fonts are WeasyPrint runtime deps (PDF exports, W-SYS-030)
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libpq-dev \
+    libpango-1.0-0 \
+    libpangoft2-1.0-0 \
+    libcairo2 \
+    libgdk-pixbuf-2.0-0 \
+    fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt requirements-ai.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Optional AI-tier extras (OpenCV deskew for Tier B's sheet preprocessing). Off by
+# default so an instance without the tier does not carry them: build with AI_EXTRAS=1.
+# The pipeline works without them — preprocessing falls back to Pillow.
+ARG AI_EXTRAS=0
+RUN if [ "$AI_EXTRAS" = "1" ]; then pip install --no-cache-dir -r requirements-ai.txt; fi
+
+COPY . .
+
+# The built SPA, overlaying whatever (if anything) the build context had. Django
+# reads `index.html` from here as a template and collectstatic picks the hashed
+# assets up from the same directory (STATICFILES_DIRS).
+COPY --from=frontend /build/dist ./frontend/dist
+
+# The static/media/logs directories must exist **in the image**, owned by appuser.
+# Two distinct failures live here:
+#   * a named volume mounted onto a path the image does not have is created
+#     root-owned, so `collectstatic` failed with EACCES on a first install and the
+#     SPA served no CSS or JS at all;
+#   * the rotating file handler cannot create its own directory, so a missing
+#     `logs/` kills every container at startup with "Unable to configure handler".
+# Creating them here means the image never depends on what the build context
+# happened to contain.
+RUN useradd -m appuser \
+    && mkdir -p /app/staticfiles /app/media /app/logs \
+    && chown -R appuser /app
+USER appuser
+
+EXPOSE 8000

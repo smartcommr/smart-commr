@@ -1,0 +1,41 @@
+{
+  "name": "REP-06 v2 valid: the revisit tool, prefilled from the tally",
+  "description": "Two rows carried over from yesterday's tally (origin_tally_household_n set), the reason split into the NC-1 columns, one resolved by a religious leader and one still pending.",
+  "tool": "rep06_noncompliance",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-09-20",
+    "rows": [
+      {
+        "settlement": "Unguwar Rimi",
+        "household_number": "3",
+        "origin_tally_household_n": 3,
+        "head_name": "Malam Audu",
+        "location_street": "Off Zaria Rd",
+        "children_absent_count": 2,
+        "children_noncompliant_count": 0,
+        "absent_reason_code": "farm",
+        "revisited": "yes",
+        "revisit_date": "2026-09-20",
+        "children_immunized_on_revisit": 2,
+        "children_not_immunized": 0,
+        "who_intervened_code": "religious_leader",
+        "who_intervened": "Imam Sule"
+      },
+      {
+        "settlement": "Unguwar Rimi",
+        "household_number": "4",
+        "origin_tally_household_n": 4,
+        "head_name": "Hajiya Binta",
+        "children_absent_count": 0,
+        "children_noncompliant_count": 1,
+        "noncompliance_reason_code": "child_sick",
+        "revisited": "no"
+      }
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "violations": []
+  }
+}

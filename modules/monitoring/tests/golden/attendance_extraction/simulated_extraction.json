@@ -1,0 +1,110 @@
+{
+  "_comment": [
+    "A SIMULATED Tier-B extraction of one photographed CoMM-R attendance sheet.",
+    "",
+    "This mirrors the SAD §13 prototype's `extraction_output.json`: the model response is",
+    "authored, not inferred, because CI must never require a GPU or a model download. The",
+    "error patterns are the ones documented for 7-11B open-weight VLMs on handwritten",
+    "tables, and each row here pins one of them so the deterministic validators have a",
+    "fixed target (the same discipline as the scoring and cross-check corpora):",
+    "",
+    "  row 1  clean, high confidence throughout.",
+    "  row 2  MISREAD NAME AT HIGH CONFIDENCE — 'Ibrahin' for 'Ibrahim' at 0.88. The",
+    "         decisive finding of SAD §13.3: above any sane threshold, so no flag fires.",
+    "         Only a human comparing the cell with the photograph catches it, which is",
+    "         why the commit lock is a full-sheet review and not a confidence score.",
+    "  row 3  SOURCE ERROR, CORRECTLY TRANSCRIBED — a 10-digit phone. The page is wrong,",
+    "         not the model; the 11-digit regex catches what no model could.",
+    "  row 4  DUPLICATE of row 1 (same name + phone) — one person signed twice, or two",
+    "         rows were read as one.",
+    "  row 5  ILLEGIBLE NAME — null with low confidence rather than a guess, which the",
+    "         prompt asks for. Blocks the commit until a human types what the page says.",
+    "  row 6  LOW CONFIDENCE on a value the model did produce (0.41 designation).",
+    "",
+    "stated_total is 7 against 6 transcribed rows: the sheet says one more person signed",
+    "than the transcription found."
+  ],
+  "header": {
+    "stated_total": { "value": 7, "confidence": 0.94 }
+  },
+  "rows": [
+    {
+      "cells": {
+        "full_name": { "value": "Aisha Bello", "confidence": 0.96 },
+        "sex": { "value": "F", "confidence": 0.93 },
+        "location_community": { "value": "Gwarzo", "confidence": 0.91 },
+        "organization": { "value": "Women's Health Group", "confidence": 0.88 },
+        "designation": { "value": "Volunteer", "confidence": 0.9 },
+        "phone": { "value": "08031234567", "confidence": 0.92 },
+        "email": { "value": null, "confidence": 0.0 },
+        "special_need": { "value": false, "confidence": 0.95 },
+        "signature_present": { "value": true, "confidence": 0.97 }
+      }
+    },
+    {
+      "cells": {
+        "full_name": { "value": "Ibrahin Musa", "confidence": 0.88 },
+        "sex": { "value": "M", "confidence": 0.94 },
+        "location_community": { "value": "Gwarzo", "confidence": 0.9 },
+        "organization": { "value": "Ward Development Committee", "confidence": 0.83 },
+        "designation": { "value": "WDC Chairman", "confidence": 0.86 },
+        "phone": { "value": "08052345678", "confidence": 0.9 },
+        "email": { "value": null, "confidence": 0.0 },
+        "special_need": { "value": false, "confidence": 0.93 },
+        "signature_present": { "value": true, "confidence": 0.96 }
+      }
+    },
+    {
+      "cells": {
+        "full_name": { "value": "Fatima Sani", "confidence": 0.94 },
+        "sex": { "value": "Female", "confidence": 0.91 },
+        "location_community": { "value": "Kabo", "confidence": 0.89 },
+        "organization": { "value": "PHC Kabo", "confidence": 0.87 },
+        "designation": { "value": "CHEW", "confidence": 0.85 },
+        "phone": { "value": "0803456789", "confidence": 0.89 },
+        "email": { "value": null, "confidence": 0.0 },
+        "special_need": { "value": true, "confidence": 0.79 },
+        "signature_present": { "value": true, "confidence": 0.95 }
+      }
+    },
+    {
+      "cells": {
+        "full_name": { "value": "Aisha Bello", "confidence": 0.92 },
+        "sex": { "value": "F", "confidence": 0.9 },
+        "location_community": { "value": "Gwarzo", "confidence": 0.88 },
+        "organization": { "value": "Women's Health Group", "confidence": 0.84 },
+        "designation": { "value": "Volunteer", "confidence": 0.87 },
+        "phone": { "value": "08031234567", "confidence": 0.91 },
+        "email": { "value": null, "confidence": 0.0 },
+        "special_need": { "value": false, "confidence": 0.94 },
+        "signature_present": { "value": true, "confidence": 0.93 }
+      }
+    },
+    {
+      "cells": {
+        "full_name": { "value": null, "confidence": 0.22 },
+        "sex": { "value": "M", "confidence": 0.81 },
+        "location_community": { "value": "Kabo", "confidence": 0.86 },
+        "organization": { "value": null, "confidence": 0.31 },
+        "designation": { "value": "Youth leader", "confidence": 0.78 },
+        "phone": { "value": "07061234567", "confidence": 0.87 },
+        "email": { "value": null, "confidence": 0.0 },
+        "special_need": { "value": false, "confidence": 0.9 },
+        "signature_present": { "value": true, "confidence": 0.92 }
+      }
+    },
+    {
+      "cells": {
+        "full_name": { "value": "Yusuf Garba", "confidence": 0.93 },
+        "sex": { "value": "M", "confidence": 0.95 },
+        "location_community": { "value": "Gwarzo", "confidence": 0.9 },
+        "organization": { "value": "Youth Association", "confidence": 0.82 },
+        "designation": { "value": "Sec.", "confidence": 0.41 },
+        "phone": { "value": "09012345678", "confidence": 0.88 },
+        "email": { "value": null, "confidence": 0.0 },
+        "special_need": { "value": false, "confidence": 0.92 },
+        "signature_present": { "value": false, "confidence": 0.74 }
+      }
+    }
+  ]
+}

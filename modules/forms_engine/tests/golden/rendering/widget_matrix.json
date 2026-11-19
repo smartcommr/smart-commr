@@ -1,0 +1,227 @@
+{
+  "contract": "rendering-v1",
+  "keyboards": [
+    "numeric",
+    "phone",
+    "email",
+    "text"
+  ],
+  "modes": [
+    "wizard",
+    "sectioned",
+    "form",
+    "system"
+  ],
+  "option_sources": [
+    "option_list",
+    "reference",
+    "inline"
+  ],
+  "reference_entities": [
+    "state",
+    "lga",
+    "ward",
+    "settlement",
+    "community",
+    "organization",
+    "health_facility",
+    "stakeholder",
+    "submission",
+    "dip_day",
+    "dip"
+  ],
+  "skip_ops": [
+    "eq",
+    "ne",
+    "in",
+    "not_in",
+    "gte",
+    "lte",
+    "contains",
+    "is_answered"
+  ],
+  "widgets": {
+    "computed": {
+      "appearances": [],
+      "constraints": [],
+      "json_schema_types": [
+        "*"
+      ]
+    },
+    "date": {
+      "appearances": [
+        "month"
+      ],
+      "constraints": [
+        "min",
+        "max"
+      ],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "date_range": {
+      "appearances": [
+        "month",
+        "week"
+      ],
+      "constraints": [],
+      "json_schema_types": [
+        "object"
+      ]
+    },
+    "datetime": {
+      "appearances": [],
+      "constraints": [
+        "min",
+        "max"
+      ],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "decimal": {
+      "appearances": [],
+      "constraints": [
+        "min",
+        "max",
+        "max_field"
+      ],
+      "json_schema_types": [
+        "number",
+        "integer"
+      ]
+    },
+    "email": {
+      "appearances": [],
+      "constraints": [],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "geo_point": {
+      "appearances": [],
+      "constraints": [
+        "accuracy_m"
+      ],
+      "json_schema_types": [
+        "object"
+      ]
+    },
+    "group": {
+      "appearances": [],
+      "constraints": [],
+      "json_schema_types": [
+        "object"
+      ]
+    },
+    "integer": {
+      "appearances": [
+        "stepper"
+      ],
+      "constraints": [
+        "min",
+        "max",
+        "max_field"
+      ],
+      "json_schema_types": [
+        "integer"
+      ]
+    },
+    "longtext": {
+      "appearances": [],
+      "constraints": [
+        "max_length"
+      ],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "phone": {
+      "appearances": [],
+      "constraints": [],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "photo": {
+      "appearances": [],
+      "constraints": [],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "reference": {
+      "appearances": [],
+      "constraints": [],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "repeatable_group": {
+      "appearances": [
+        "card_list",
+        "step_per_item",
+        "preset_items",
+        "counter_sequence"
+      ],
+      "constraints": [],
+      "json_schema_types": [
+        "array"
+      ]
+    },
+    "select_multi": {
+      "appearances": [
+        "tiles"
+      ],
+      "constraints": [],
+      "json_schema_types": [
+        "array"
+      ]
+    },
+    "select_one": {
+      "appearances": [
+        "segmented",
+        "tiles",
+        "dropdown"
+      ],
+      "constraints": [],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "signature": {
+      "appearances": [],
+      "constraints": [],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "text": {
+      "appearances": [],
+      "constraints": [
+        "max_length"
+      ],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "voice_note": {
+      "appearances": [],
+      "constraints": [
+        "max_seconds"
+      ],
+      "json_schema_types": [
+        "string"
+      ]
+    },
+    "yes_no": {
+      "appearances": [],
+      "constraints": [],
+      "json_schema_types": [
+        "boolean",
+        "string"
+      ]
+    }
+  }
+}

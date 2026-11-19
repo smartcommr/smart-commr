@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "contract": "rendering-v1",
+    "purpose": "Normative skip-logic semantics (visible_when). Both the backend reference evaluator (forms_engine.rendering.is_visible) and the Flutter renderer MUST reproduce every case. Missing answers evaluate as null.",
+    "shared_with": "mobile repo — verbatim; add cases, never mutate existing ones"
+  },
+  "cases": [
+    {"name": "no_condition_visible", "condition": null, "answers": {}, "expected_visible": true},
+    {"name": "eq_match", "condition": {"field": "revisited", "op": "eq", "value": "yes"}, "answers": {"revisited": "yes"}, "expected_visible": true},
+    {"name": "eq_mismatch", "condition": {"field": "revisited", "op": "eq", "value": "yes"}, "answers": {"revisited": "no"}, "expected_visible": false},
+    {"name": "eq_missing_answer", "condition": {"field": "revisited", "op": "eq", "value": "yes"}, "answers": {}, "expected_visible": false},
+    {"name": "ne_match", "condition": {"field": "status", "op": "ne", "value": "done"}, "answers": {"status": "pending"}, "expected_visible": true},
+    {"name": "ne_missing_answer_is_visible", "condition": {"field": "status", "op": "ne", "value": "done"}, "answers": {}, "expected_visible": true},
+    {"name": "in_match", "condition": {"field": "sector", "op": "in", "value": ["health", "wash"]}, "answers": {"sector": "wash"}, "expected_visible": true},
+    {"name": "in_mismatch", "condition": {"field": "sector", "op": "in", "value": ["health", "wash"]}, "answers": {"sector": "education"}, "expected_visible": false},
+    {"name": "not_in_match", "condition": {"field": "sector", "op": "not_in", "value": ["health"]}, "answers": {"sector": "wash"}, "expected_visible": true},
+    {"name": "gte_match", "condition": {"field": "age", "op": "gte", "value": 18}, "answers": {"age": 21}, "expected_visible": true},
+    {"name": "gte_boundary", "condition": {"field": "age", "op": "gte", "value": 18}, "answers": {"age": 18}, "expected_visible": true},
+    {"name": "gte_missing_answer", "condition": {"field": "age", "op": "gte", "value": 18}, "answers": {}, "expected_visible": false},
+    {"name": "lte_match", "condition": {"field": "count", "op": "lte", "value": 5}, "answers": {"count": 3}, "expected_visible": true},
+    {"name": "lte_mismatch", "condition": {"field": "count", "op": "lte", "value": 5}, "answers": {"count": 9}, "expected_visible": false},
+    {"name": "contains_list", "condition": {"field": "skills", "op": "contains", "value": "it"}, "answers": {"skills": ["it", "comms"]}, "expected_visible": true},
+    {"name": "contains_string", "condition": {"field": "notes", "op": "contains", "value": "urgent"}, "answers": {"notes": "very urgent case"}, "expected_visible": true},
+    {"name": "contains_missing_answer", "condition": {"field": "skills", "op": "contains", "value": "it"}, "answers": {}, "expected_visible": false},
+    {"name": "is_answered_true", "condition": {"field": "final_ranking", "op": "is_answered"}, "answers": {"final_ranking": ["health"]}, "expected_visible": true},
+    {"name": "is_answered_empty_string", "condition": {"field": "name", "op": "is_answered"}, "answers": {"name": ""}, "expected_visible": false},
+    {"name": "is_answered_empty_list", "condition": {"field": "skills", "op": "is_answered"}, "answers": {"skills": []}, "expected_visible": false},
+    {"name": "is_answered_missing", "condition": {"field": "name", "op": "is_answered"}, "answers": {}, "expected_visible": false},
+    {"name": "is_answered_false_boolean_counts", "condition": {"field": "flag", "op": "is_answered"}, "answers": {"flag": false}, "expected_visible": true},
+    {"name": "all_both_true", "condition": {"all": [{"field": "a", "op": "eq", "value": 1}, {"field": "b", "op": "eq", "value": 2}]}, "answers": {"a": 1, "b": 2}, "expected_visible": true},
+    {"name": "all_one_false", "condition": {"all": [{"field": "a", "op": "eq", "value": 1}, {"field": "b", "op": "eq", "value": 2}]}, "answers": {"a": 1, "b": 3}, "expected_visible": false},
+    {"name": "any_one_true", "condition": {"any": [{"field": "a", "op": "eq", "value": 1}, {"field": "b", "op": "eq", "value": 2}]}, "answers": {"a": 0, "b": 2}, "expected_visible": true},
+    {"name": "any_none_true", "condition": {"any": [{"field": "a", "op": "eq", "value": 1}, {"field": "b", "op": "eq", "value": 2}]}, "answers": {"a": 0, "b": 0}, "expected_visible": false},
+    {"name": "unknown_op_fails_closed", "condition": {"field": "a", "op": "regex", "value": ".*"}, "answers": {"a": "x"}, "expected_visible": false}
+  ]
+}

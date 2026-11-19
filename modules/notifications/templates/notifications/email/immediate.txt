@@ -1,0 +1,12 @@
+Hello {{ recipient_name }},
+
+{{ notification.title }}
+{% if notification.body %}
+{{ notification.body }}
+{% endif %}
+Open it: {{ link }}
+
+--
+You receive this because of your role on {{ org_name }}'s SMART CoMM-R.
+Notification settings: {{ settings_url }}
+Unsubscribe from these emails: {{ unsubscribe_url }}

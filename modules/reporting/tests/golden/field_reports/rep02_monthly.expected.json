@@ -1,0 +1,29 @@
+{
+  "template": "monthly",
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "title": "Monthly report · 2026-08",
+  "prepared_by": "Amina Yusuf (Community Mobilizer)",
+  "scope": {},
+  "sections": {
+    "introduction": {"text": "<p>August focused on the measles campaign lead-up.</p>", "field_authored": true},
+    "outcomes": {"text": "<p>Caregivers can now name the campaign dates.</p>", "field_authored": true},
+    "challenges": {"text": "<p>Market days reduce attendance.</p>", "field_authored": true},
+    "lessons_learned": {"text": "<p>Schedule around market days.</p>", "field_authored": true},
+    "recommendations_next_steps": {"text": "<p>Add a Saturday session in September.</p>", "field_authored": true},
+    "program_performance": {"text": "<p>Slightly under target because of the market-day clash.</p>", "field_authored": true},
+    "photos_materials": {"text": "<p>Photos of the workshop; the attendance sheet.</p>", "field_authored": true}
+  },
+  "overrides": {
+    "basic_info.location": {"value": "Unguwar Rimi, Kano", "justified": false},
+    "basic_info.submission_date": {"value": "2026-09-12", "justified": false}
+  },
+  "field_grids": {
+    "activities": [
+      {"activity": "Health workshop", "date": "2026-08-12", "location": "Ward hall", "participants": 34, "description": "Caregiver session on the vaccination schedule."},
+      {"activity": "Town crier announcements", "date": "2026-08-20", "location": "Unguwar Rimi", "participants": 0}
+    ],
+    "program_performance": [{"indicator": "Caregivers reached", "target": "40", "achieved": "34"}],
+    "sign_off": [{"name": "Amina Yusuf", "role": "Community Mobilizer", "date": "2026-09-01"}]
+  }
+}

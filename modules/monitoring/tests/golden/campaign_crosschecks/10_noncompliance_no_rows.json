@@ -1,0 +1,20 @@
+{
+  "name": "Non-compliance record with no rows",
+  "description": "An empty record carries no information and is refused.",
+  "tool": "rep06_noncompliance",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-08-03",
+    "rows": []
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "NO_HOUSEHOLDS",
+        "path": "rows",
+        "message": "Add at least one household row before submitting."
+      }
+    ]
+  }
+}

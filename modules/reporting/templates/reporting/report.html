@@ -1,0 +1,256 @@
+{% load report_extras %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page {
+        size: A4;
+        margin: 2cm 1.8cm;
+        @bottom-center {
+          content: "{{ footer_label }} — {{ org.org_name }} — page " counter(page) " of " counter(pages);
+          font-size: 8pt;
+          color: #7a7a7a;
+        }
+      }
+      body { font-family: "Helvetica Neue", Arial, sans-serif; color: #21295c; font-size: 10pt; line-height: 1.45; }
+      .letterhead { display: flex; align-items: center; border-bottom: 3px solid #21295c; padding-bottom: 12px; margin-bottom: 18px; }
+      .letterhead img { max-height: 60px; max-width: 150px; margin-right: 16px; }
+      .org-name { font-size: 17pt; font-weight: 700; }
+      h1 { font-size: 14pt; margin: 0 0 4px; }
+      .subtitle { color: #1c7293; font-weight: 600; margin-bottom: 14px; font-size: 10.5pt; }
+      h2 { font-size: 11.5pt; color: #065a82; border-bottom: 1px solid #e0e3ef; padding-bottom: 3px; margin: 18px 0 6px; }
+      table.meta, table.grid { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+      table.meta td, table.grid td, table.grid th { border: 1px solid #d9dceb; padding: 4px 7px; font-size: 9pt; vertical-align: top; }
+      table.meta .label { background: #f2f3f8; font-weight: 600; width: 30%; }
+      table.grid th { background: #f2f3f8; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.02em; text-align: left; }
+      .prose { white-space: pre-wrap; }
+      .empty { color: #7a7a7a; font-style: italic; }
+      .edited { color: #8a5a00; font-size: 8pt; display: block; }
+      /* A photographed page prints at column width and never splits across pages —
+         half a signed sheet either side of a page break verifies nothing. */
+      .sheet-page { break-inside: avoid; margin: 4pt 0 8pt; text-align: center; }
+      .sheet-page img { max-width: 100%; max-height: 20cm; }
+      .photo-grid { display: flex; flex-wrap: wrap; gap: 8pt; margin: 4pt 0 10pt; }
+      .activity-photo { width: calc(50% - 4pt); margin: 0; break-inside: avoid; text-align: center; }
+      .activity-photo img { max-width: 100%; max-height: 9cm; }
+      /* Ten columns on A4 portrait is 17.4 cm of usable width: the payee table gets a
+         smaller body so a bank name wraps rather than shoving the amount off the page. */
+      .grid.dense th, .grid.dense td { font-size: 7pt; padding: 2pt 3pt; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .provenance { margin-top: 16px; border-top: 1px solid #e0e3ef; padding-top: 8px; font-size: 8.5pt; color: #4a4f6b; }
+    </style>
+  </head>
+  <body>
+    <div class="letterhead">
+      {% if org.logo_url %}<img src="{{ org.logo_url }}" alt="logo" />{% endif %}
+      <div class="org-name">{{ org.org_name }}</div>
+    </div>
+
+    <h1>{{ title }}</h1>
+    <div class="subtitle">{{ report.project_name }} · {{ report.period_start }} to {{ report.period_end }}{% if variant == "enhanced" %} · enhanced narrative{% endif %}</div>
+
+    <table class="meta">
+      <tr><td class="label">Template</td><td>{{ report.template_label }}</td></tr>
+      <tr><td class="label">Reporting period</td><td>{{ report.period_start }} — {{ report.period_end }}</td></tr>
+      <tr><td class="label">Prepared by</td><td>{{ report.prepared_by|default:"—" }}</td></tr>
+      {% if scope_label %}<tr><td class="label">Scope</td><td>{{ scope_label }}</td></tr>{% endif %}
+      {% if community %}
+      <tr><td class="label">Community</td><td>{{ community.name }}</td></tr>
+      <tr><td class="label">LGA / State</td><td>{{ community.lga_name|default:"—" }} / {{ community.state_name|default:"—" }}</td></tr>
+      {% endif %}
+      {% if submitted_by %}
+      <tr><td class="label">Submitted from the field by</td><td>{{ submitted_by.name|default:submitted_by.email }}</td></tr>
+      {% endif %}
+      <tr><td class="label">Locations covered</td><td>{% if locations %}{{ locations|join:", " }}{% else %}<span class="empty">None recorded</span>{% endif %}</td></tr>
+    </table>
+
+    {% if prefill %}
+    <h2>Figures</h2>
+    <table class="grid">
+      <thead><tr><th>Element</th><th class="num">Value</th><th class="num">Deterministic</th></tr></thead>
+      <tbody>
+        {% for row in prefill %}
+        {% if row.kind != "evidence" %}
+        <tr>
+          <td>
+            {{ row.label }}
+            {% if row.edited %}<span class="edited">Edited — {{ row.justification }} ({{ row.actor }})</span>{% endif %}
+          </td>
+          <td class="num">{% if row.value == None %}—{% else %}{{ row.value }}{% endif %}</td>
+          <td class="num">{% if row.deterministic_value == None %}—{% else %}{{ row.deterministic_value }}{% endif %}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% if activities %}
+    <h2>Activities</h2>
+    <table class="grid">
+      <thead><tr><th>Activity</th><th>Location</th><th>Status</th><th>Responsible</th></tr></thead>
+      <tbody>
+        {% for row in activities %}
+        <tr>
+          <td>{{ row.activity|default:"—" }}</td>
+          <td>{{ row.community_name|default:"—" }}</td>
+          <td>{{ row.status|default:"—" }}</td>
+          <td>{{ row.responsible|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {# REP-02 prefill-grids: an edited cell prints its own value, marked, so a #}
+    {# reader can see the report departed from the computed figure. #}
+    {% for grid in grids %}
+    {% if grid.rows %}
+    <h2>{{ grid.label }}</h2>
+    <table class="grid">
+      <thead><tr>{% for col in grid.columns %}<th{% if col.kind != "text" %} class="num"{% endif %}>{{ col.label }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in grid.rows %}
+        <tr>
+          {% for cell in row.printable_cells %}
+          <td{% if cell.numeric %} class="num"{% endif %}>
+            {% if cell.value == None or cell.value == "" %}—{% else %}{{ cell.value }}{% endif %}
+            {% if cell.edited %}<span class="edited">edited from {% if cell.deterministic_value == None %}blank{% else %}{{ cell.deterministic_value }}{% endif %}{% if cell.justification %} — {{ cell.justification }}{% endif %}</span>{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% endfor %}
+
+    {# The author's own grids (W-REP-008) — as reported, never a computed figure. #}
+    {% for grid in field_grids %}
+    {% if grid.rows %}
+    <h2>{{ grid.label }}</h2>
+    <table class="grid">
+      <thead><tr>{% for col in grid.columns %}<th{% if col.kind != "text" %} class="num"{% endif %}>{{ col.label }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in grid.rows %}
+        <tr>{% for col in grid.columns %}{% with value=row|get_item:col.key %}<td{% if col.kind != "text" %} class="num"{% endif %}>{% if value == None or value == "" %}—{% else %}{{ value }}{% endif %}</td>{% endwith %}{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% endfor %}
+
+    {% for section in sections %}
+    <h2>{{ section.label }}</h2>
+    {% if section.text %}
+    <div class="prose">{{ section.text|safe }}</div>
+    {% if section.enhanced %}<span class="edited">AI-enhanced narrative</span>{% elif section.field_authored %}<span class="edited">As reported from the field{% if section.edited_after_submission %}, edited on review{% endif %}</span>{% endif %}
+    {% else %}
+    <p class="empty">Not written.</p>
+    {% endif %}
+    {% endfor %}
+
+    {# The field officer's pictures of the activity itself (phase 49). Data URIs, as for the sheets. #}
+    {% if activity_photos %}
+    <h2>Activity pictures</h2>
+    <div class="photo-grid">
+      {% for photo in activity_photos %}
+      <figure class="activity-photo">
+        <img src="{{ photo.data_uri }}" alt="{{ photo.caption|default:'Activity picture' }}" />
+        {% if photo.caption %}<figcaption class="edited">{{ photo.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {# The author's selection only — never every candidate the facts document holds. #}
+    {% if evidence %}
+    <h2>Means of verification</h2>
+    <ul>
+      {% for item in evidence %}
+      <li>
+        {{ item.kind_label }}: {{ item.label|default:"—" }}{% if item.date %} — {{ item.date }}{% endif %}
+        {# A cited attendance sheet prints as the sheet — the people who were there. #}
+        {% if item.attendee_rows %}
+        <table class="grid">
+          <thead><tr><th class="num">#</th><th>Full name</th><th>Sex</th><th>Designation</th><th>Organization</th><th>Phone</th><th>Signature</th></tr></thead>
+          <tbody>
+            {% for row in item.attendee_rows %}
+            <tr>
+              <td class="num">{{ forloop.counter }}</td>
+              <td>{{ row.full_name|default:"—" }}</td>
+              <td>{{ row.sex_label|default:"—" }}</td>
+              <td>{{ row.designation|default:"—" }}</td>
+              <td>{{ row.organization|default:"—" }}</td>
+              <td>{{ row.phone|default:"—" }}</td>
+              <td>{% if row.signature_present %}Yes{% else %}—{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <span class="edited">{{ item.attendee_rows|length }} attendee{{ item.attendee_rows|length|pluralize }} on this sheet.</span>
+        {% endif %}
+        {# A cited payment sheet prints as the sheet too — who was paid, how much, and
+           against whose signature (W-REP-015). Unmasked by decision, W-REP-015.1. #}
+        {% if item.payee_rows %}
+        <table class="grid dense">
+          <thead><tr><th class="num">#</th><th>Full name</th><th>Sex</th><th>Designation</th><th>Phone</th><th>Account name</th><th>Account number</th><th>Bank</th><th class="num">Amount</th><th>Signature</th></tr></thead>
+          <tbody>
+            {% for row in item.payee_rows %}
+            <tr>
+              <td class="num">{{ forloop.counter }}</td>
+              <td>{{ row.full_name|default:"—" }}</td>
+              <td>{{ row.sex_label|default:"—" }}</td>
+              <td>{{ row.designation|default:"—" }}</td>
+              <td>{{ row.phone|default:"—" }}</td>
+              <td>{{ row.account_name|default:"—" }}</td>
+              <td>{{ row.account_number|default:"—" }}</td>
+              <td>{{ row.bank_name|default:"—" }}</td>
+              <td class="num">{{ row.amount_label }}</td>
+              <td>{% if row.signature_present %}Yes{% else %}—{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <span class="edited">{{ item.payee_rows|length }} payee{{ item.payee_rows|length|pluralize }} paid{% if item.total_amount %} · {{ item.total_amount_label }} total{% endif %}{% if item.excluded_count %} · {{ item.excluded_count }} row{{ item.excluded_count|pluralize }} excluded and not paid{% endif %}.</span>
+        {% endif %}
+        {# …and the photographed pages the roster was read from. Data URIs, so the
+           export renders without reaching object storage (see `_attach_sheet_images`). #}
+        {% for page in item.sheet_images %}
+        <div class="sheet-page">
+          <img src="{{ page.data_uri }}" alt="Signed sheet, page {{ page.page_number }}" />
+          <span class="edited">Page {{ page.page_number|default:"—" }} of the signed sheet.</span>
+        </div>
+        {% endfor %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>Approval</h2>
+    {% if approvals %}
+    <table class="grid">
+      <thead><tr><th>Gate</th><th>Name</th><th>Role</th><th>When</th><th class="num">Facts version</th></tr></thead>
+      <tbody>
+        {% for a in approvals %}
+        <tr>
+          <td>{{ a.gate }}</td>
+          <td>{{ a.signatory_name|default:a.user_name|default:"—" }}</td>
+          <td>{{ a.signatory_role|default:"—" }}</td>
+          <td>{{ a.at }}</td>
+          <td class="num">v{{ a.facts_version }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No sign-off recorded.</p>
+    {% endif %}
+
+    <div class="provenance">
+      {% for line in provenance_lines %}{{ line }} {% endfor %}
+      Figures in this report were assembled from approved records only, facts version v{{ facts_version }}. Edited figures are shown alongside their
+      deterministic value with the justification recorded at edit time.
+    </div>
+  </body>
+</html>

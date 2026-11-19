@@ -1,0 +1,978 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "House-to-House Tally Sheet (OPV)",
+  "properties": {
+    "dip_day": {
+      "type": "string",
+      "description": "mobilization.DIPDayPlan id from the cached DIP schedule"
+    },
+    "implementation_date": {
+      "type": "string"
+    },
+    "identifiers": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "lga": {
+          "type": "string"
+        },
+        "ward": {
+          "type": "string"
+        },
+        "settlement": {
+          "type": "string"
+        },
+        "team_code": {
+          "type": "string"
+        },
+        "vaccinator_names": {
+          "type": "string"
+        },
+        "recorder_name": {
+          "type": "string"
+        },
+        "first_household_landmark": {
+          "type": "string"
+        },
+        "last_household_landmark": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "households": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "children_u5": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "children_immunized": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "zero_dose_0_11": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "zero_dose_12_59": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "children_absent": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "children_noncompliant": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "head_name": {
+            "type": "string"
+          },
+          "location_street": {
+            "type": "string"
+          },
+          "absent_reason_code": {
+            "type": "string"
+          },
+          "noncompliance_reason_code": {
+            "type": "string"
+          },
+          "reason_other": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "n",
+          "children_u5",
+          "children_immunized"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "surveillance": {
+      "type": "object",
+      "properties": {
+        "afp_cases_seen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guinea_worm_seen": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "vaccine_accountability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "vaccine": {
+            "type": "string"
+          },
+          "vials_received": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "vials_used": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "vials_returned": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "vaccine"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "supervisor_visits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "supervisor_name": {
+            "type": "string"
+          },
+          "household_at_meet": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "household_at_leave": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "out_of_house_sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "site_type": {
+            "type": "string"
+          },
+          "children_immunized": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "n",
+          "site_type",
+          "children_immunized"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "revisits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "household_number": {
+            "type": "string"
+          },
+          "revisited": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              ""
+            ]
+          },
+          "revisit_date": {
+            "type": "string"
+          },
+          "children_immunized_on_revisit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "children_not_immunized": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "who_intervened_code": {
+            "type": "string"
+          },
+          "who_intervened": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "household_number"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "day_summary": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "dip_day",
+    "implementation_date",
+    "households",
+    "surveillance",
+    "vaccine_accountability"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "REP-07",
+    "title": {
+      "en": "Campaign Day — House-to-House Tally",
+      "ha": ""
+    },
+    "mode": "sectioned",
+    "sections": [
+      {
+        "id": "day",
+        "label": {
+          "en": "Campaign day",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "dip_day",
+            "widget": "reference",
+            "label": {
+              "en": "DIP day",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "dip_day"
+            },
+            "help": {
+              "en": "Your team's approved plan for this day",
+              "ha": ""
+            }
+          },
+          {
+            "id": "implementation_date",
+            "widget": "date",
+            "label": {
+              "en": "Date of implementation",
+              "ha": ""
+            }
+          },
+          {
+            "id": "identifiers",
+            "widget": "group",
+            "label": {
+              "en": "Identifiers",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "state",
+                "widget": "text",
+                "label": {
+                  "en": "State",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "lga",
+                "widget": "text",
+                "label": {
+                  "en": "LGA",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "ward",
+                "widget": "text",
+                "label": {
+                  "en": "Ward",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "settlement",
+                "widget": "text",
+                "label": {
+                  "en": "Settlement",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "team_code",
+                "widget": "text",
+                "label": {
+                  "en": "Team",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "vaccinator_names",
+                "widget": "text",
+                "label": {
+                  "en": "Vaccinator(s)",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "recorder_name",
+                "widget": "text",
+                "label": {
+                  "en": "Recorder",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "first_household_landmark",
+                "widget": "text",
+                "label": {
+                  "en": "First household: owner, address and landmark",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "last_household_landmark",
+                "widget": "text",
+                "label": {
+                  "en": "Last household: owner, address and landmark",
+                  "ha": ""
+                },
+                "help": {
+                  "en": "Fill at the end of the day",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "calendar"
+      },
+      {
+        "id": "households",
+        "label": {
+          "en": "House to house",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "households",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Households",
+              "ha": ""
+            },
+            "appearance": "counter_sequence",
+            "item_label_field": "n",
+            "fields": [
+              {
+                "id": "n",
+                "widget": "integer",
+                "label": {
+                  "en": "Household number",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 1
+                }
+              },
+              {
+                "id": "children_u5",
+                "widget": "integer",
+                "label": {
+                  "en": "Children under 5",
+                  "ha": ""
+                },
+                "appearance": "stepper",
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "children_immunized",
+                "widget": "integer",
+                "label": {
+                  "en": "Children immunized",
+                  "ha": ""
+                },
+                "appearance": "stepper",
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0,
+                  "max_field": "children_u5"
+                },
+                "help": {
+                  "en": "Cannot exceed children under 5",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "zero_dose_0_11",
+                "widget": "integer",
+                "label": {
+                  "en": "ZDI 0–11 months",
+                  "ha": ""
+                },
+                "appearance": "stepper",
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "help": {
+                  "en": "Zero-dose children immunized",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "zero_dose_12_59",
+                "widget": "integer",
+                "label": {
+                  "en": "ZDI 12–59 months",
+                  "ha": ""
+                },
+                "appearance": "stepper",
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "help": {
+                  "en": "Zero-dose children immunized",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "children_absent",
+                "widget": "integer",
+                "label": {
+                  "en": "Children absent",
+                  "ha": ""
+                },
+                "appearance": "stepper",
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "help": {
+                  "en": "Marks the household R — revisit",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "children_noncompliant",
+                "widget": "integer",
+                "label": {
+                  "en": "Non-compliant children",
+                  "ha": ""
+                },
+                "appearance": "stepper",
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "help": {
+                  "en": "Marks the household N — non-compliance",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "head_name",
+                "widget": "text",
+                "label": {
+                  "en": "Household head",
+                  "ha": ""
+                },
+                "visible_when": {
+                  "any": [
+                    {
+                      "field": "children_absent",
+                      "op": "gte",
+                      "value": 1
+                    },
+                    {
+                      "field": "children_noncompliant",
+                      "op": "gte",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "location_street",
+                "widget": "text",
+                "label": {
+                  "en": "Location / street",
+                  "ha": ""
+                },
+                "visible_when": {
+                  "any": [
+                    {
+                      "field": "children_absent",
+                      "op": "gte",
+                      "value": 1
+                    },
+                    {
+                      "field": "children_noncompliant",
+                      "op": "gte",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "absent_reason_code",
+                "widget": "select_one",
+                "label": {
+                  "en": "Reason absent",
+                  "ha": ""
+                },
+                "appearance": "dropdown",
+                "options": {
+                  "source": "option_list",
+                  "code": "child_absent_reason_codes"
+                },
+                "visible_when": {
+                  "field": "children_absent",
+                  "op": "gte",
+                  "value": 1
+                }
+              },
+              {
+                "id": "noncompliance_reason_code",
+                "widget": "select_one",
+                "label": {
+                  "en": "Reason for non-compliance",
+                  "ha": ""
+                },
+                "appearance": "dropdown",
+                "options": {
+                  "source": "option_list",
+                  "code": "noncompliance_reason_codes"
+                },
+                "visible_when": {
+                  "field": "children_noncompliant",
+                  "op": "gte",
+                  "value": 1
+                }
+              },
+              {
+                "id": "reason_other",
+                "widget": "text",
+                "label": {
+                  "en": "Other reason",
+                  "ha": ""
+                },
+                "visible_when": {
+                  "any": [
+                    {
+                      "field": "absent_reason_code",
+                      "op": "is_answered"
+                    },
+                    {
+                      "field": "noncompliance_reason_code",
+                      "op": "is_answered"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "household"
+      },
+      {
+        "id": "out_of_house",
+        "label": {
+          "en": "Out of house (marks)",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "out_of_house_sites",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Sites",
+              "ha": ""
+            },
+            "appearance": "counter_sequence",
+            "item_label_field": "n",
+            "help": {
+              "en": "Streets, motor parks, playgrounds, schools, water points, social events",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "n",
+                "widget": "integer",
+                "label": {
+                  "en": "Site number",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 1
+                }
+              },
+              {
+                "id": "site_type",
+                "widget": "select_one",
+                "label": {
+                  "en": "Type of site",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "out_of_house_site_types"
+                }
+              },
+              {
+                "id": "children_immunized",
+                "widget": "integer",
+                "label": {
+                  "en": "Children immunized here",
+                  "ha": ""
+                },
+                "appearance": "stepper",
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "street"
+      },
+      {
+        "id": "revisits",
+        "label": {
+          "en": "Revisits",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "revisits",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Households revisited today",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "household_number",
+            "help": {
+              "en": "Households you flagged absent or non-compliant appear here",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "household_number",
+                "widget": "text",
+                "label": {
+                  "en": "Household number",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "revisited",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Revisited?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "revisit_date",
+                "widget": "date",
+                "label": {
+                  "en": "Revisit date",
+                  "ha": ""
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              },
+              {
+                "id": "children_immunized_on_revisit",
+                "widget": "integer",
+                "label": {
+                  "en": "Children immunized on revisit",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              },
+              {
+                "id": "children_not_immunized",
+                "widget": "integer",
+                "label": {
+                  "en": "Children still not immunized",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              },
+              {
+                "id": "who_intervened_code",
+                "widget": "select_one",
+                "label": {
+                  "en": "Who intervened to resolve",
+                  "ha": ""
+                },
+                "appearance": "dropdown",
+                "options": {
+                  "source": "option_list",
+                  "code": "revisit_intervener_codes"
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              },
+              {
+                "id": "who_intervened",
+                "widget": "text",
+                "label": {
+                  "en": "Who intervened (name)",
+                  "ha": ""
+                },
+                "visible_when": {
+                  "field": "revisited",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "repeat"
+      },
+      {
+        "id": "end_of_day",
+        "label": {
+          "en": "End of day",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "surveillance",
+            "widget": "group",
+            "label": {
+              "en": "Surveillance signals",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "afp_cases_seen",
+                "widget": "integer",
+                "label": {
+                  "en": "AFP cases seen in this settlement",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "guinea_worm_seen",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Guinea worm seen in the last 12 months?",
+                  "ha": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "vaccine_accountability",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Vials per vaccine",
+              "ha": ""
+            },
+            "appearance": "preset_items",
+            "options": {
+              "source": "option_list",
+              "code": "vaccine_types"
+            },
+            "item_label_field": "vaccine",
+            "fields": [
+              {
+                "id": "vaccine",
+                "widget": "select_one",
+                "label": {
+                  "en": "Vaccine",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "vaccine_types"
+                }
+              },
+              {
+                "id": "vials_received",
+                "widget": "integer",
+                "label": {
+                  "en": "Vials received",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "vials_used",
+                "widget": "integer",
+                "label": {
+                  "en": "Vials used",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "vials_returned",
+                "widget": "integer",
+                "label": {
+                  "en": "Vials returned unused",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                },
+                "help": {
+                  "en": "Used plus returned cannot exceed received",
+                  "ha": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "supervisor_visits",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Supervisor visits",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "supervisor_name",
+            "fields": [
+              {
+                "id": "supervisor_name",
+                "widget": "text",
+                "label": {
+                  "en": "Supervisor",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "household_at_meet",
+                "widget": "integer",
+                "label": {
+                  "en": "Household number when met",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "household_at_leave",
+                "widget": "integer",
+                "label": {
+                  "en": "Household number when left",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "time",
+                "widget": "text",
+                "label": {
+                  "en": "Time",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "vial"
+      },
+      {
+        "id": "summary",
+        "label": {
+          "en": "Day summary",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "day_summary",
+            "widget": "computed",
+            "label": {
+              "en": "Today's tally",
+              "ha": ""
+            },
+            "rule": "rep07_day_summary_v1",
+            "help": {
+              "en": "Totals of everything above — check before you submit",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "checklist"
+      }
+    ],
+    "hidden": []
+  }
+}

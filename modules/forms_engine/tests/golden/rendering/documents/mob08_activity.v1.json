@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Action Plan",
+  "properties": {
+    "community": {
+      "type": "string",
+      "description": "community id"
+    },
+    "activity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string"
+    },
+    "responsible_person_team": {
+      "type": "string"
+    },
+    "resources_needed": {
+      "type": "string"
+    },
+    "partners_stakeholders": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "string"
+    },
+    "expected_outcome": {
+      "type": "string"
+    },
+    "key_indicators": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "mov": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "community",
+    "activity"
+  ],
+  "additionalProperties": false,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-08",
+    "title": {
+      "en": "Action Plan",
+      "ha": ""
+    },
+    "mode": "form",
+    "sections": [
+      {
+        "id": "activity",
+        "label": {
+          "en": "Activity",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            }
+          },
+          {
+            "id": "activity",
+            "widget": "text",
+            "label": {
+              "en": "Activity",
+              "ha": ""
+            }
+          },
+          {
+            "id": "objective",
+            "widget": "longtext",
+            "label": {
+              "en": "Objective",
+              "ha": ""
+            }
+          },
+          {
+            "id": "responsible_person_team",
+            "widget": "text",
+            "label": {
+              "en": "Responsible person / team",
+              "ha": ""
+            }
+          },
+          {
+            "id": "resources_needed",
+            "widget": "longtext",
+            "label": {
+              "en": "Resources needed",
+              "ha": ""
+            }
+          },
+          {
+            "id": "partners_stakeholders",
+            "widget": "text",
+            "label": {
+              "en": "Partners / stakeholders",
+              "ha": ""
+            }
+          },
+          {
+            "id": "timeline",
+            "widget": "text",
+            "label": {
+              "en": "Timeline",
+              "ha": ""
+            },
+            "help": {
+              "en": "Free text — e.g. Q2, or June to August",
+              "ha": ""
+            }
+          },
+          {
+            "id": "expected_outcome",
+            "widget": "longtext",
+            "label": {
+              "en": "Expected outcome",
+              "ha": ""
+            }
+          },
+          {
+            "id": "key_indicators",
+            "widget": "longtext",
+            "label": {
+              "en": "Key indicators",
+              "ha": ""
+            }
+          },
+          {
+            "id": "status",
+            "widget": "select_one",
+            "label": {
+              "en": "Status",
+              "ha": ""
+            },
+            "appearance": "segmented",
+            "options": {
+              "source": "option_list",
+              "code": "plan_activity_status"
+            }
+          },
+          {
+            "id": "mov",
+            "widget": "text",
+            "label": {
+              "en": "Means of verification",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "plan"
+      }
+    ],
+    "hidden": []
+  }
+}

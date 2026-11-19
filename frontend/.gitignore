@@ -1,0 +1,4 @@
+# Playwright artefacts — traces, screenshots and reports from local runs.
+test-results/
+playwright-report/
+e2e/.auth/

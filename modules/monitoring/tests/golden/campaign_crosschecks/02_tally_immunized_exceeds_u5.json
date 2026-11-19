@@ -1,0 +1,176 @@
+{
+  "name": "Immunized exceeds children under 5",
+  "description": "The FR-M-050 worked example: household 23 reports 5 immunized against 4 children under 5. The message is quoted verbatim in the FRD.",
+  "tool": "rep07_tally",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-08-03",
+    "identifiers": {
+      "state": "Kano",
+      "lga": "Dala",
+      "ward": "Gwammaja",
+      "settlement": "Unguwar Rimi",
+      "team_code": "T-04",
+      "vaccinator_names": "A. Bello / H. Sani",
+      "recorder_name": "M. Yusuf",
+      "first_household_landmark": "Blue mosque, east gate",
+      "last_household_landmark": "Borehole junction"
+    },
+    "households": [
+      {
+        "n": 1,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 2,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 3,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 4,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 5,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 6,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 7,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 8,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 9,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 10,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 11,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 12,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 13,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 14,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 15,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 16,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 17,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 18,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 19,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 20,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 21,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 22,
+        "children_u5": 4,
+        "children_immunized": 4
+      },
+      {
+        "n": 23,
+        "children_u5": 4,
+        "children_immunized": 5
+      }
+    ],
+    "out_of_house": {
+      "streets": 4,
+      "parks": 0,
+      "schools": 6,
+      "water_points": 2,
+      "social_events": 1
+    },
+    "zero_dose": {
+      "months_0_11": 3,
+      "months_12_59": 2
+    },
+    "surveillance": {
+      "afp_cases_seen": 0,
+      "guinea_worm_seen": false
+    },
+    "vaccine_accountability": [
+      {
+        "vaccine": "nopv2",
+        "vials_received": 12,
+        "vials_used": 9,
+        "vials_returned": 3
+      },
+      {
+        "vaccine": "bopv",
+        "vials_received": 6,
+        "vials_used": 4,
+        "vials_returned": 2
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "IMMUNIZED_EXCEEDS_U5",
+        "path": "households/22/children_immunized",
+        "message": "Immunized cannot exceed children under 5 in household 23."
+      }
+    ]
+  }
+}

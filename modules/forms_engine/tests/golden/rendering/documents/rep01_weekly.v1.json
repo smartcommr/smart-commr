@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Weekly Field Report",
+  "properties": {
+    "community": {
+      "type": "string",
+      "description": "community id (optional — a weekly report is project-level)"
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "locations_covered": {
+      "type": "string"
+    },
+    "summary_of_activities": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planned_target": {
+      "type": "string"
+    },
+    "target_achieved": {
+      "type": "string"
+    },
+    "community_feedback": {
+      "type": "string"
+    },
+    "successes": {
+      "type": "string"
+    },
+    "mov": {
+      "type": "string"
+    },
+    "challenges": {
+      "type": "string"
+    },
+    "recommendations_next_week": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "period",
+    "summary_of_activities"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "REP-01",
+    "title": {
+      "en": "Weekly Field Report",
+      "ha": ""
+    },
+    "mode": "form",
+    "sections": [
+      {
+        "id": "report",
+        "label": {
+          "en": "Weekly report",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            },
+            "help": {
+              "en": "Leave blank for a project-wide week",
+              "ha": ""
+            }
+          },
+          {
+            "id": "period",
+            "widget": "date_range",
+            "label": {
+              "en": "Period (week)",
+              "ha": ""
+            },
+            "appearance": "week",
+            "help": {
+              "en": "Monday to Sunday",
+              "ha": ""
+            }
+          },
+          {
+            "id": "locations_covered",
+            "widget": "text",
+            "label": {
+              "en": "Locations covered",
+              "ha": ""
+            },
+            "help": {
+              "en": "Communities, wards or LGAs worked in this week",
+              "ha": ""
+            }
+          },
+          {
+            "id": "summary_of_activities",
+            "widget": "longtext",
+            "label": {
+              "en": "Summary of activities",
+              "ha": ""
+            }
+          },
+          {
+            "id": "planned_target",
+            "widget": "longtext",
+            "label": {
+              "en": "Planned target",
+              "ha": ""
+            }
+          },
+          {
+            "id": "target_achieved",
+            "widget": "longtext",
+            "label": {
+              "en": "Target achieved",
+              "ha": ""
+            }
+          },
+          {
+            "id": "community_feedback",
+            "widget": "longtext",
+            "label": {
+              "en": "Community feedback",
+              "ha": ""
+            }
+          },
+          {
+            "id": "successes",
+            "widget": "longtext",
+            "label": {
+              "en": "Successes",
+              "ha": ""
+            }
+          },
+          {
+            "id": "mov",
+            "widget": "longtext",
+            "label": {
+              "en": "Means of verification (MOV)",
+              "ha": ""
+            },
+            "help": {
+              "en": "Name the evidence; photos are attached on the web",
+              "ha": ""
+            }
+          },
+          {
+            "id": "challenges",
+            "widget": "longtext",
+            "label": {
+              "en": "Challenges",
+              "ha": ""
+            }
+          },
+          {
+            "id": "recommendations_next_week",
+            "widget": "longtext",
+            "label": {
+              "en": "Recommendations for next week",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "calendar"
+      }
+    ],
+    "hidden": []
+  }
+}

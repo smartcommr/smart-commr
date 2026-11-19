@@ -1,0 +1,37 @@
+{
+  "name": "Mixed — partial deficits, distinct ranking",
+  "description": "hf_functional applies + non-functional; sanitation basic (0.25); school_status half non-functional (0.5); water none-improved; vulnerable with missing population (0 → 0 deficit). Produces a strict, tie-free ranking.",
+  "weights": null,
+  "sections": {
+    "estimated_population": 0,
+    "hf_available": "yes",
+    "hf_functional": "non_functional",
+    "health_workers_available": "yes",
+    "access_to_services": "no",
+    "common_diseases": ["malaria"],
+    "safe_water_available": "yes",
+    "sanitation_status": "basic",
+    "water_reliability": "reliable",
+    "waste_disposal_ok": "no",
+    "water_sources": ["unprotected_well", "vendor"],
+    "schools_available": "yes",
+    "school_status": ["functional", "non_functional"],
+    "teachers_available": "no",
+    "learning_resources": "yes",
+    "food_available": "yes",
+    "roads_markets_access": "no",
+    "vulnerable_households": 0,
+    "economic_activities": ["salaried"],
+    "child_protection_concerns": "no",
+    "gbv_present": "no",
+    "protection_mechanisms": "yes",
+    "rights_awareness": "no",
+    "safety_security": "yes"
+  },
+  "expected": {
+    "sector_scores": { "health": 4.0, "wash": 3.5, "education": 3.0, "livelihood": 2.0, "protection": 1.0 },
+    "max_possible": { "health": 10.0, "wash": 10.0, "education": 8.0, "livelihood": 8.0, "protection": 10.0 },
+    "normalized": { "health": 0.4, "wash": 0.35, "education": 0.375, "livelihood": 0.25, "protection": 0.1 },
+    "suggested_ranking": ["health", "education", "wash", "livelihood", "protection"]
+  }
+}

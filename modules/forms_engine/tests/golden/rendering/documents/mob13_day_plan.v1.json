@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Detailed Implementation Plan — Day Plan",
+  "properties": {
+    "dip": {
+      "type": "string",
+      "description": "mobilization.DIPlan id from the cached dip_plans inbox payload"
+    },
+    "day_date": {
+      "type": "string",
+      "minLength": 1
+    },
+    "settlement_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "distance_from_meeting_point": {
+      "type": "string"
+    },
+    "estimated_travel_time": {
+      "type": "string"
+    },
+    "transport": {
+      "type": "string"
+    },
+    "settlement_profile": {
+      "type": "string"
+    },
+    "scattered_households": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        ""
+      ]
+    },
+    "scattered_household_heads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "head_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "head_name"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "high_risk": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        ""
+      ]
+    },
+    "start_point": {
+      "type": "string"
+    },
+    "via_midpoint": {
+      "type": "string"
+    },
+    "end_point": {
+      "type": "string"
+    },
+    "important_places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "team_meeting_point": {
+      "type": "string"
+    },
+    "social_event": {
+      "type": "string"
+    },
+    "households_planned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "vaccine_doses_required": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "vials_given": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "safety_boxes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "dip",
+    "day_date",
+    "settlement_name"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-13",
+    "title": {
+      "en": "Day Plan",
+      "ha": ""
+    },
+    "mode": "sectioned",
+    "sections": [
+      {
+        "id": "plan",
+        "label": {
+          "en": "Which plan, which day",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "dip",
+            "widget": "reference",
+            "label": {
+              "en": "Implementation plan",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "dip"
+            },
+            "help": {
+              "en": "The round your supervisor opened for your team",
+              "ha": ""
+            }
+          },
+          {
+            "id": "day_date",
+            "widget": "date",
+            "label": {
+              "en": "Date of implementation",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "calendar"
+      },
+      {
+        "id": "settlement",
+        "label": {
+          "en": "Settlement",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "settlement_name",
+            "widget": "text",
+            "label": {
+              "en": "Settlement / area name",
+              "ha": ""
+            }
+          },
+          {
+            "id": "distance_from_meeting_point",
+            "widget": "text",
+            "label": {
+              "en": "Distance from the take-off point",
+              "ha": ""
+            },
+            "help": {
+              "en": "e.g. 3 km",
+              "ha": ""
+            }
+          },
+          {
+            "id": "estimated_travel_time",
+            "widget": "text",
+            "label": {
+              "en": "Time required to reach it",
+              "ha": ""
+            },
+            "help": {
+              "en": "e.g. 45 minutes",
+              "ha": ""
+            }
+          },
+          {
+            "id": "transport",
+            "widget": "select_one",
+            "label": {
+              "en": "Means of transport",
+              "ha": ""
+            },
+            "appearance": "dropdown",
+            "options": {
+              "source": "option_list",
+              "code": "transport_type"
+            }
+          },
+          {
+            "id": "settlement_profile",
+            "widget": "longtext",
+            "label": {
+              "en": "Settlement profile",
+              "ha": ""
+            }
+          },
+          {
+            "id": "scattered_households",
+            "widget": "yes_no",
+            "label": {
+              "en": "Scattered households?",
+              "ha": ""
+            }
+          },
+          {
+            "id": "scattered_household_heads",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Household heads",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "head_name",
+            "visible_when": {
+              "field": "scattered_households",
+              "op": "eq",
+              "value": "yes"
+            },
+            "fields": [
+              {
+                "id": "head_name",
+                "widget": "text",
+                "label": {
+                  "en": "Household head",
+                  "ha": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "high_risk",
+            "widget": "yes_no",
+            "label": {
+              "en": "High-risk settlement?",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "village"
+      },
+      {
+        "id": "route",
+        "label": {
+          "en": "Route and meeting point",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "start_point",
+            "widget": "text",
+            "label": {
+              "en": "Start point landmark",
+              "ha": ""
+            }
+          },
+          {
+            "id": "via_midpoint",
+            "widget": "text",
+            "label": {
+              "en": "Via / midpoint",
+              "ha": ""
+            }
+          },
+          {
+            "id": "end_point",
+            "widget": "text",
+            "label": {
+              "en": "End point landmark",
+              "ha": ""
+            }
+          },
+          {
+            "id": "team_meeting_point",
+            "widget": "text",
+            "label": {
+              "en": "Team meeting point",
+              "ha": ""
+            }
+          },
+          {
+            "id": "social_event",
+            "widget": "text",
+            "label": {
+              "en": "Social event on the day",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "road"
+      },
+      {
+        "id": "places",
+        "label": {
+          "en": "Important places",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "important_places",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Places to visit",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "type",
+            "fields": [
+              {
+                "id": "type",
+                "widget": "select_one",
+                "label": {
+                  "en": "Place",
+                  "ha": ""
+                },
+                "appearance": "dropdown",
+                "options": {
+                  "source": "option_list",
+                  "code": "important_places"
+                }
+              },
+              {
+                "id": "details",
+                "widget": "text",
+                "label": {
+                  "en": "Details",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "map_pin"
+      },
+      {
+        "id": "targets",
+        "label": {
+          "en": "Targets for the day",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "households_planned",
+            "widget": "integer",
+            "label": {
+              "en": "Households planned",
+              "ha": ""
+            },
+            "keyboard": "numeric",
+            "constraints": {
+              "min": 0
+            }
+          },
+          {
+            "id": "vaccine_doses_required",
+            "widget": "integer",
+            "label": {
+              "en": "Vaccine doses required",
+              "ha": ""
+            },
+            "keyboard": "numeric",
+            "constraints": {
+              "min": 0
+            }
+          },
+          {
+            "id": "vials_given",
+            "widget": "integer",
+            "label": {
+              "en": "Vials given",
+              "ha": ""
+            },
+            "keyboard": "numeric",
+            "constraints": {
+              "min": 0
+            }
+          },
+          {
+            "id": "safety_boxes",
+            "widget": "integer",
+            "label": {
+              "en": "Safety boxes",
+              "ha": ""
+            },
+            "keyboard": "numeric",
+            "constraints": {
+              "min": 0
+            }
+          }
+        ],
+        "pictogram": "clipboard"
+      }
+    ],
+    "hidden": []
+  }
+}

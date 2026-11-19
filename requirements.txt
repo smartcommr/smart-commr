@@ -1,0 +1,40 @@
+# Core
+Django==5.1.6
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.4.0
+drf-spectacular==0.28.0
+django-filter==24.3
+django-cors-headers==4.6.0
+python-dotenv==1.0.1
+
+# Database / cache
+psycopg2-binary==2.9.11
+django-redis==5.4.0
+redis==5.2.1
+
+# Async work
+celery==5.4.0
+# celery 5.4 accepts any kombu < 6; kombu 5.7 needs redis-py >= 6.1 and crash-loops the
+# worker against redis==5.2.1 above. Pinned to the version every environment ran on.
+kombu==5.6.2
+django-celery-beat==2.7.0
+django-celery-results==2.5.1
+
+# IDs (UUIDv7 per W-BE-002)
+uuid-utils==0.10.0
+
+# Media (MinIO signed URLs per P-ADR-008)
+minio==7.2.15
+Pillow==11.1.0
+
+# Forms engine payload validation (P-ADR-004)
+jsonschema==4.23.0
+
+# Exports (W-SYS-030..032, W-MOB04-050)
+weasyprint==63.1
+openpyxl==3.1.5
+python-docx==1.2.0
+
+# Serving
+gunicorn==23.0.0
+whitenoise==6.8.2

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page {
+        size: A4;
+        margin: 2.2cm 2cm;
+        @bottom-center {
+          content: "Terms of Reference — {{ org.org_name }}";
+          font-size: 8pt;
+          color: #7a7a7a;
+        }
+      }
+      body {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        color: #21295c;
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+      .letterhead {
+        display: flex;
+        align-items: center;
+        border-bottom: 3px solid #21295c;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+      }
+      .letterhead img {
+        max-height: 64px;
+        max-width: 160px;
+        margin-right: 16px;
+      }
+      .org-name {
+        font-size: 18pt;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: 15pt;
+        margin: 0 0 4px;
+      }
+      .subtitle {
+        color: #1c7293;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+      .meta {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 18px;
+      }
+      .meta td {
+        padding: 4px 8px;
+        border: 1px solid #d9dceb;
+        font-size: 10pt;
+      }
+      .meta .label {
+        background: #f2f3f8;
+        font-weight: 600;
+        width: 32%;
+      }
+      h2 {
+        font-size: 12pt;
+        color: #065a82;
+        border-bottom: 1px solid #e0e3ef;
+        padding-bottom: 3px;
+        margin-top: 20px;
+      }
+      ul {
+        margin: 6px 0;
+        padding-left: 18px;
+      }
+      li {
+        margin-bottom: 3px;
+      }
+      .summary {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="letterhead">
+      {% if org.logo_url %}<img src="{{ org.logo_url }}" alt="logo" />{% endif %}
+      <div class="org-name">{{ org.org_name }}</div>
+    </div>
+
+    <h1>Terms of Reference</h1>
+    <div class="subtitle">{{ tor.position_title }}</div>
+
+    <table class="meta">
+      <tr><td class="label">Position title</td><td>{{ tor.position_title }}</td></tr>
+      <tr><td class="label">Employment type</td><td>{{ tor.employment_type }}</td></tr>
+      <tr><td class="label">Reports to</td><td>{{ tor.reports_to|default:"—" }}</td></tr>
+    </table>
+
+    {% if tor.job_summary %}
+    <h2>Job Summary</h2>
+    <div class="summary">{{ tor.job_summary }}</div>
+    {% endif %}
+
+    <h2>Key Responsibilities</h2>
+    <ul>
+      {% for item in tor.key_responsibilities %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+
+    {% if tor.skill_requirements %}
+    <h2>Skill Requirements</h2>
+    <div class="summary">{{ tor.skill_requirements }}</div>
+    {% endif %}
+  </body>
+</html>

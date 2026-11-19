@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ org_name }}{% endblock %}</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2933;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f7;padding:24px 0;">
+  <tr><td align="center">
+    <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border:1px solid #e1e4e8;border-radius:8px;">
+      <tr><td style="padding:20px 24px;border-bottom:1px solid #e1e4e8;font-size:14px;font-weight:600;color:#52606d;">{{ org_name }} · SMART CoMM-R</td></tr>
+      <tr><td style="padding:24px;font-size:15px;line-height:1.5;">
+        <p style="margin:0 0 16px;">Hello {{ recipient_name }},</p>
+        {% block content %}{% endblock %}
+      </td></tr>
+      <tr><td style="padding:16px 24px;border-top:1px solid #e1e4e8;font-size:12px;line-height:1.5;color:#7b8794;">
+        You receive this because of your role on {{ org_name }}'s SMART CoMM-R.
+        <a href="{{ settings_url }}" style="color:#52606d;">Notification settings</a> ·
+        <a href="{{ unsubscribe_url }}" style="color:#52606d;">Unsubscribe from these emails</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,24 @@
+-r requirements.txt
+
+pytest==8.3.4
+pytest-django==4.9.0
+pytest-cov==6.0.0
+factory-boy==3.3.1
+faker==33.3.1
+black==24.10.0
+flake8==7.1.1
+import-linter==2.1
+pre-commit==4.0.1
+django-extensions==3.2.3
+
+# The AI tier's optional preprocessing dependencies, installed for TESTS ONLY.
+#
+# They stay out of `requirements.txt` — the tier is opt-in and must not cost an
+# instance that never enables it (P-ADR-006). But CI installs this file, and without
+# OpenCV here every test of the OpenCV path *skips*: the deskew has never been
+# exercised in CI, and phase 39's page detection would not be either. That one guards
+# against a **data-loss** failure — cropping a sheet to its own printed table
+# discards the attendee rows written outside it — so a guard nobody runs is the wrong
+# trade for a 60 MB wheel in a cache.
+-r requirements-ai.txt
+ipython==8.31.0

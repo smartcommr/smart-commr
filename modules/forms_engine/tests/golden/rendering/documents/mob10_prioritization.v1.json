@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Community Needs Prioritization Tool",
+  "properties": {
+    "community": {
+      "type": "string"
+    },
+    "assessment": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "need": {
+            "type": "string"
+          },
+          "sector": {
+            "type": "string"
+          },
+          "negative_impact": {
+            "type": "string"
+          },
+          "actionable": {
+            "type": "string"
+          },
+          "resources": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "need",
+          "negative_impact",
+          "actionable",
+          "resources"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "community",
+    "items"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-10",
+    "title": {
+      "en": "Needs Prioritization",
+      "ha": ""
+    },
+    "mode": "wizard",
+    "sections": [
+      {
+        "id": "source",
+        "label": {
+          "en": "Source assessment",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            }
+          },
+          {
+            "id": "assessment",
+            "widget": "reference",
+            "label": {
+              "en": "Needs assessment",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "submission",
+              "tool": "mob09_needs"
+            }
+          }
+        ],
+        "pictogram": "link"
+      },
+      {
+        "id": "needs",
+        "label": {
+          "en": "Prioritize needs",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "items",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Needs",
+              "ha": ""
+            },
+            "appearance": "step_per_item",
+            "item_label_field": "need",
+            "fields": [
+              {
+                "id": "need",
+                "widget": "longtext",
+                "label": {
+                  "en": "Need",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "sector",
+                "widget": "select_one",
+                "label": {
+                  "en": "Sector",
+                  "ha": ""
+                },
+                "appearance": "dropdown",
+                "options": {
+                  "source": "option_list",
+                  "code": "priority_sectors"
+                }
+              },
+              {
+                "id": "negative_impact",
+                "widget": "select_one",
+                "label": {
+                  "en": "Negative impact",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "impact_level"
+                }
+              },
+              {
+                "id": "actionable",
+                "widget": "select_one",
+                "label": {
+                  "en": "Actionable by community?",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "actionable"
+                }
+              },
+              {
+                "id": "resources",
+                "widget": "select_one",
+                "label": {
+                  "en": "Resources",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "resource_availability"
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "ranking"
+      }
+    ],
+    "hidden": []
+  }
+}

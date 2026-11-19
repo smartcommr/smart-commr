@@ -1,0 +1,37 @@
+{
+  "name": "Best case — fully provisioned",
+  "description": "hf_available=yes so hf_functional applies (functional → 0) and HEALTH max_possible = 10. No deficits anywhere; all sectors normalize to 0.0.",
+  "weights": null,
+  "sections": {
+    "estimated_population": 100,
+    "hf_available": "yes",
+    "hf_functional": "functional",
+    "health_workers_available": "yes",
+    "access_to_services": "yes",
+    "common_diseases": ["malaria", "tb"],
+    "safe_water_available": "yes",
+    "sanitation_status": "improved",
+    "water_reliability": "reliable",
+    "waste_disposal_ok": "yes",
+    "water_sources": ["piped", "borehole"],
+    "schools_available": "yes",
+    "school_status": ["functional", "partially_functional"],
+    "teachers_available": "yes",
+    "learning_resources": "yes",
+    "food_available": "yes",
+    "roads_markets_access": "yes",
+    "vulnerable_households": 5,
+    "economic_activities": ["agriculture", "trading"],
+    "child_protection_concerns": "no",
+    "gbv_present": "no",
+    "protection_mechanisms": "yes",
+    "rights_awareness": "yes",
+    "safety_security": "yes"
+  },
+  "expected": {
+    "sector_scores": { "health": 0.0, "wash": 0.0, "education": 0.0, "livelihood": 0.0, "protection": 0.0 },
+    "max_possible": { "health": 10.0, "wash": 10.0, "education": 8.0, "livelihood": 8.0, "protection": 10.0 },
+    "normalized": { "health": 0.0, "wash": 0.0, "education": 0.0, "livelihood": 0.0, "protection": 0.0 },
+    "suggested_ranking": ["health", "wash", "education", "livelihood", "protection"]
+  }
+}

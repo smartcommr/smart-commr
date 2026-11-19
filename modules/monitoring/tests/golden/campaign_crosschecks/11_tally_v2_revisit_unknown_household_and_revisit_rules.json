@@ -1,0 +1,120 @@
+{
+  "name": "Revisit of an unflagged household; the M-REP-003 pair on the tally",
+  "description": "Revisit row 1 names household 1, which missed no child; row 2 revisits household 2 (flagged) but carries no date; row 3 says not revisited yet gives an outcome.",
+  "tool": "rep07_tally",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-09-19",
+    "identifiers": {
+      "state": "Kano",
+      "lga": "Dala",
+      "ward": "Gwammaja",
+      "settlement": "Unguwar Rimi",
+      "team_code": "T-04",
+      "vaccinator_names": "A. Bello / H. Sani",
+      "recorder_name": "M. Yusuf",
+      "first_household_landmark": "Blue mosque, east gate",
+      "last_household_landmark": "Borehole junction"
+    },
+    "households": [
+      {
+        "n": 1,
+        "children_u5": 3,
+        "children_immunized": 3,
+        "zero_dose_0_11": 0,
+        "zero_dose_12_59": 0,
+        "children_absent": 0,
+        "children_noncompliant": 0
+      },
+      {
+        "n": 2,
+        "children_u5": 3,
+        "children_immunized": 1,
+        "zero_dose_0_11": 0,
+        "zero_dose_12_59": 0,
+        "children_absent": 2,
+        "children_noncompliant": 0,
+        "absent_reason_code": "school"
+      },
+      {
+        "n": 3,
+        "children_u5": 2,
+        "children_immunized": 0,
+        "zero_dose_0_11": 0,
+        "zero_dose_12_59": 0,
+        "children_absent": 0,
+        "children_noncompliant": 2,
+        "noncompliance_reason_code": "religious_belief"
+      }
+    ],
+    "out_of_house_sites": [
+      {
+        "n": 1,
+        "site_type": "motor_park",
+        "children_immunized": 7
+      },
+      {
+        "n": 2,
+        "site_type": "school",
+        "children_immunized": 12
+      }
+    ],
+    "revisits": [
+      {
+        "household_number": "1",
+        "revisited": "yes",
+        "revisit_date": "2026-09-19",
+        "children_immunized_on_revisit": 1
+      },
+      {
+        "household_number": "2",
+        "revisited": "yes",
+        "children_immunized_on_revisit": 2
+      },
+      {
+        "household_number": "3",
+        "revisited": "no",
+        "children_immunized_on_revisit": 1
+      }
+    ],
+    "surveillance": {
+      "afp_cases_seen": 0,
+      "guinea_worm_seen": false
+    },
+    "vaccine_accountability": [
+      {
+        "vaccine": "nopv2",
+        "vials_received": 12,
+        "vials_used": 9,
+        "vials_returned": 3
+      },
+      {
+        "vaccine": "bopv",
+        "vials_received": 6,
+        "vials_used": 4,
+        "vials_returned": 2
+      }
+    ],
+    "supervisor_visits": []
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "REVISIT_UNKNOWN_HOUSEHOLD",
+        "path": "revisits/0/household_number",
+        "message": "Household 1 was not flagged absent or non-compliant on this tally — record the children missed on its card, or remove the revisit."
+      },
+      {
+        "code": "REVISIT_DATE_REQUIRED",
+        "path": "revisits/1/revisit_date",
+        "message": "Enter the revisit date for household 2 — it is marked revisited."
+      },
+      {
+        "code": "REVISIT_FIELDS_WITHOUT_REVISIT",
+        "path": "revisits/2/children_immunized_on_revisit",
+        "message": "Revisit details are only recorded once 'Revisited' is Yes — household 3."
+      }
+    ]
+  }
+}

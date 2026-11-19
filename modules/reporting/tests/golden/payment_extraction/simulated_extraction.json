@@ -1,0 +1,112 @@
+{
+  "_comment": [
+    "A pinned VLM response for a photographed REP-03 payment sheet (W-REP-014).",
+    "Authored, not captured: every row carries one documented failure mode, so the",
+    "validators and the commit gate are exercised against the errors this feature",
+    "actually has rather than against a clean page nobody learns anything from.",
+    "",
+    "row 1  clean, and on the attendance — the control case.",
+    "row 2  account number of 9 digits: a dropped digit. INVALID_NUBAN. This is the",
+    "       one that sends money to nobody, or to somebody else entirely.",
+    "row 3  amount 45000 where the page says 4,500 — a digit read wrong in a row that",
+    "       is otherwise perfectly valid. NO format rule can catch it; only the",
+    "       sheet's own naira total disagrees, which is why stated_amount exists.",
+    "row 4  a name nobody on the attendance carries. NOT_ON_ATTENDANCE.",
+    "row 5  same name and account as row 1. DUPLICATE_IN_SHEET.",
+    "row 6  illegible amount, returned as null at 0.0 confidence. MISSING_REQUIRED,",
+    "       which the commit gate refuses outright rather than merely flagging.",
+    "",
+    "header stated_total 6 matches the six rows, so ROW_COUNT_MISMATCH does not fire;",
+    "       stated_amount 22500 is what the page itself adds up to, while the",
+    "       transcribed rows sum to 63000 because of row 3 — so TOTAL_AMOUNT_MISMATCH",
+    "       does. That flag is the whole argument for reading both totals.",
+    "",
+    "Confidence is 1.00 on almost every cell ON PURPOSE. Phase 23 measured the",
+    "placeholder VLM reporting full confidence on cells it read wrong, so a fixture",
+    "with honest confidences would be testing a model nobody has."
+  ],
+  "header": {
+    "stated_total": {"value": 6, "confidence": 1.0},
+    "stated_amount": {"value": 22500, "confidence": 1.0}
+  },
+  "rows": [
+    {
+      "index": 0,
+      "cells": {
+        "full_name": {"value": "Aisha Bello", "confidence": 1.0},
+        "designation": {"value": "WDC chair", "confidence": 1.0},
+        "phone": {"value": "08031234567", "confidence": 1.0},
+        "account_name": {"value": "Aisha Bello", "confidence": 1.0},
+        "account_number": {"value": "0123456789", "confidence": 1.0},
+        "bank_name": {"value": "Zenith Bank", "confidence": 1.0},
+        "amount": {"value": 4500, "confidence": 1.0},
+        "signature_present": {"value": true, "confidence": 1.0}
+      }
+    },
+    {
+      "index": 1,
+      "cells": {
+        "full_name": {"value": "Musa Yusuf", "confidence": 1.0},
+        "designation": {"value": "Mobilizer", "confidence": 1.0},
+        "phone": {"value": "08039876543", "confidence": 1.0},
+        "account_name": {"value": "Musa Yusuf", "confidence": 1.0},
+        "account_number": {"value": "012345678", "confidence": 1.0},
+        "bank_name": {"value": "First Bank", "confidence": 1.0},
+        "amount": {"value": 4500, "confidence": 1.0},
+        "signature_present": {"value": true, "confidence": 1.0}
+      }
+    },
+    {
+      "index": 2,
+      "cells": {
+        "full_name": {"value": "Hauwa Sani", "confidence": 1.0},
+        "designation": {"value": "Volunteer", "confidence": 1.0},
+        "phone": {"value": "08031112222", "confidence": 1.0},
+        "account_name": {"value": "Hauwa Sani", "confidence": 1.0},
+        "account_number": {"value": "9876543210", "confidence": 1.0},
+        "bank_name": {"value": "UBA", "confidence": 1.0},
+        "amount": {"value": 45000, "confidence": 1.0},
+        "signature_present": {"value": true, "confidence": 1.0}
+      }
+    },
+    {
+      "index": 3,
+      "cells": {
+        "full_name": {"value": "Ibrahim Lawal", "confidence": 1.0},
+        "designation": {"value": "Driver", "confidence": 1.0},
+        "phone": {"value": "08035556666", "confidence": 1.0},
+        "account_name": {"value": "Ibrahim Lawal", "confidence": 1.0},
+        "account_number": {"value": "5555666677", "confidence": 1.0},
+        "bank_name": {"value": "GTB", "confidence": 1.0},
+        "amount": {"value": 4500, "confidence": 1.0},
+        "signature_present": {"value": true, "confidence": 1.0}
+      }
+    },
+    {
+      "index": 4,
+      "cells": {
+        "full_name": {"value": "Aisha Bello", "confidence": 1.0},
+        "designation": {"value": "WDC chair", "confidence": 1.0},
+        "phone": {"value": "08031234567", "confidence": 1.0},
+        "account_name": {"value": "Aisha Bello", "confidence": 1.0},
+        "account_number": {"value": "0123456789", "confidence": 1.0},
+        "bank_name": {"value": "Zenith Bank", "confidence": 1.0},
+        "amount": {"value": 4500, "confidence": 1.0},
+        "signature_present": {"value": false, "confidence": 0.62}
+      }
+    },
+    {
+      "index": 5,
+      "cells": {
+        "full_name": {"value": "Fatima Garba", "confidence": 1.0},
+        "designation": {"value": "Volunteer", "confidence": 1.0},
+        "phone": {"value": "08037778888", "confidence": 1.0},
+        "account_name": {"value": "Fatima Garba", "confidence": 1.0},
+        "account_number": {"value": "1234509876", "confidence": 1.0},
+        "bank_name": {"value": "Access", "confidence": 1.0},
+        "amount": {"value": null, "confidence": 0.0},
+        "signature_present": {"value": true, "confidence": 1.0}
+      }
+    }
+  ]
+}

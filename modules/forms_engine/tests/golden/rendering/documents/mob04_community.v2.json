@@ -1,0 +1,606 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Community Mapping Tool",
+  "properties": {
+    "state": {
+      "type": "string"
+    },
+    "lga": {
+      "type": "string"
+    },
+    "ward": {
+      "type": "string"
+    },
+    "settlement": {
+      "type": "string"
+    },
+    "settlement_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimated_population": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accessibility_status": {
+      "type": "string"
+    },
+    "security_situation": {
+      "type": "string"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "accuracy_m": {
+          "type": "number"
+        },
+        "captured_at": {
+          "type": "string"
+        }
+      }
+    },
+    "structures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "structure_type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "functional": {
+            "type": "boolean"
+          },
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "structure_type"
+        ]
+      }
+    },
+    "road_accessibility": {
+      "type": "string",
+      "description": "Whether the community is reachable by road."
+    },
+    "transport_means": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "nearby_communities": {
+      "type": "string"
+    },
+    "influencers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title_role": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "influence_level": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "org_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "org_type": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "org_name"
+        ]
+      }
+    },
+    "volunteer_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "priority_needs": {
+      "type": "object",
+      "properties": {
+        "health": {
+          "type": "string"
+        },
+        "education": {
+          "type": "string"
+        },
+        "wash": {
+          "type": "string"
+        },
+        "livelihoods": {
+          "type": "string"
+        },
+        "protection": {
+          "type": "string"
+        },
+        "others": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "state",
+    "lga",
+    "ward",
+    "settlement_name",
+    "accessibility_status",
+    "security_situation"
+  ],
+  "additionalProperties": false,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-04",
+    "title": {
+      "en": "Community Mapping",
+      "ha": ""
+    },
+    "mode": "sectioned",
+    "sections": [
+      {
+        "id": "profile",
+        "label": {
+          "en": "Community profile",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "state",
+            "widget": "reference",
+            "label": {
+              "en": "State",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "state"
+            }
+          },
+          {
+            "id": "lga",
+            "widget": "reference",
+            "label": {
+              "en": "LGA",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "lga",
+              "parent_field": "state"
+            }
+          },
+          {
+            "id": "ward",
+            "widget": "reference",
+            "label": {
+              "en": "Ward",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "ward",
+              "parent_field": "lga"
+            }
+          },
+          {
+            "id": "settlement",
+            "widget": "reference",
+            "label": {
+              "en": "Existing settlement",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "settlement",
+              "parent_field": "ward"
+            },
+            "help": {
+              "en": "Pick if already registered",
+              "ha": ""
+            }
+          },
+          {
+            "id": "settlement_name",
+            "widget": "text",
+            "label": {
+              "en": "Community name",
+              "ha": ""
+            }
+          },
+          {
+            "id": "estimated_population",
+            "widget": "integer",
+            "label": {
+              "en": "Estimated population",
+              "ha": ""
+            },
+            "keyboard": "numeric",
+            "constraints": {
+              "min": 0
+            }
+          },
+          {
+            "id": "accessibility_status",
+            "widget": "select_one",
+            "label": {
+              "en": "Accessibility",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "accessibility_status"
+            }
+          },
+          {
+            "id": "security_situation",
+            "widget": "select_one",
+            "label": {
+              "en": "Security situation",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "security_situation"
+            }
+          },
+          {
+            "id": "location",
+            "widget": "geo_point",
+            "label": {
+              "en": "GPS location",
+              "ha": ""
+            },
+            "constraints": {
+              "accuracy_m": 50
+            }
+          }
+        ],
+        "pictogram": "village"
+      },
+      {
+        "id": "structures",
+        "label": {
+          "en": "Key structures & institutions",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "structures",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Structures",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "description",
+            "fields": [
+              {
+                "id": "structure_type",
+                "widget": "select_one",
+                "label": {
+                  "en": "Structure type",
+                  "ha": ""
+                },
+                "appearance": "dropdown",
+                "options": {
+                  "source": "option_list",
+                  "code": "structure_type"
+                }
+              },
+              {
+                "id": "description",
+                "widget": "text",
+                "label": {
+                  "en": "Description",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "functional",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Functional?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "location",
+                "widget": "text",
+                "label": {
+                  "en": "Location",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "building"
+      },
+      {
+        "id": "transport",
+        "label": {
+          "en": "Accessibility & transport",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "road_accessibility",
+            "widget": "select_one",
+            "label": {
+              "en": "Road accessibility",
+              "ha": ""
+            },
+            "appearance": "dropdown",
+            "options": {
+              "source": "option_list",
+              "code": "yes_no"
+            }
+          },
+          {
+            "id": "transport_means",
+            "widget": "select_multi",
+            "label": {
+              "en": "Means of transport",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "transport_type"
+            }
+          }
+        ],
+        "pictogram": "road"
+      },
+      {
+        "id": "catchment",
+        "label": {
+          "en": "Catchment area",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "nearby_communities",
+            "widget": "longtext",
+            "label": {
+              "en": "Nearby communities",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "map"
+      },
+      {
+        "id": "influencers",
+        "label": {
+          "en": "Gatekeepers & influencers",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "influencers",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Influencers",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "name",
+            "fields": [
+              {
+                "id": "name",
+                "widget": "text",
+                "label": {
+                  "en": "Name",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "title_role",
+                "widget": "text",
+                "label": {
+                  "en": "Title / role",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "contact",
+                "widget": "phone",
+                "label": {
+                  "en": "Contact",
+                  "ha": ""
+                },
+                "keyboard": "phone"
+              },
+              {
+                "id": "influence_level",
+                "widget": "select_one",
+                "label": {
+                  "en": "Influence level",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "influencer_influence_level"
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "leader"
+      },
+      {
+        "id": "organizations",
+        "label": {
+          "en": "CBOs, FBOs & volunteers",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "organizations",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Organizations",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "org_name",
+            "fields": [
+              {
+                "id": "org_name",
+                "widget": "text",
+                "label": {
+                  "en": "Organization name",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "org_type",
+                "widget": "select_one",
+                "label": {
+                  "en": "Type",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "community_org_type"
+                }
+              },
+              {
+                "id": "active",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Active?",
+                  "ha": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "volunteer_count",
+            "widget": "integer",
+            "label": {
+              "en": "Number of volunteers",
+              "ha": ""
+            },
+            "keyboard": "numeric",
+            "constraints": {
+              "min": 0
+            }
+          }
+        ],
+        "pictogram": "group"
+      },
+      {
+        "id": "needs",
+        "label": {
+          "en": "Community priority needs",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "priority_needs",
+            "widget": "group",
+            "label": {
+              "en": "Key issues per sector",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "health",
+                "widget": "longtext",
+                "label": {
+                  "en": "Health",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "education",
+                "widget": "longtext",
+                "label": {
+                  "en": "Education",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "wash",
+                "widget": "longtext",
+                "label": {
+                  "en": "WASH",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "livelihoods",
+                "widget": "longtext",
+                "label": {
+                  "en": "Livelihoods",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "protection",
+                "widget": "longtext",
+                "label": {
+                  "en": "Protection",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "others",
+                "widget": "longtext",
+                "label": {
+                  "en": "Others",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "needs"
+      }
+    ],
+    "hidden": []
+  }
+}

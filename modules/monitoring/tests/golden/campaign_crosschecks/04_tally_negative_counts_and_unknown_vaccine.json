@@ -1,0 +1,81 @@
+{
+  "name": "Negative counters and an unknown vaccine",
+  "description": "Corrupt or tampered payload: negative household, out-of-house, AFP and vial counters plus a vaccine code outside vaccine_types. Note household 1 trips two rules — a negative under-5 count is also exceeded by its immunized count.",
+  "tool": "rep07_tally",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-08-03",
+    "identifiers": {
+      "state": "Kano",
+      "lga": "Dala",
+      "ward": "Gwammaja",
+      "settlement": "Unguwar Rimi",
+      "team_code": "T-04",
+      "vaccinator_names": "A. Bello / H. Sani",
+      "recorder_name": "M. Yusuf",
+      "first_household_landmark": "Blue mosque, east gate",
+      "last_household_landmark": "Borehole junction"
+    },
+    "households": [
+      {
+        "n": 1,
+        "children_u5": -2,
+        "children_immunized": 1
+      }
+    ],
+    "out_of_house": {
+      "streets": -1
+    },
+    "zero_dose": {
+      "months_0_11": 0,
+      "months_12_59": 0
+    },
+    "surveillance": {
+      "afp_cases_seen": -3,
+      "guinea_worm_seen": true
+    },
+    "vaccine_accountability": [
+      {
+        "vaccine": "opv0",
+        "vials_received": 4,
+        "vials_used": -1,
+        "vials_returned": 0
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "NEGATIVE_COUNT",
+        "path": "households/0/children_u5",
+        "message": "Children under 5 cannot be negative in household 1."
+      },
+      {
+        "code": "IMMUNIZED_EXCEEDS_U5",
+        "path": "households/0/children_immunized",
+        "message": "Immunized cannot exceed children under 5 in household 1."
+      },
+      {
+        "code": "NEGATIVE_COUNT",
+        "path": "out_of_house/streets",
+        "message": "Children immunized on streets cannot be negative."
+      },
+      {
+        "code": "NEGATIVE_COUNT",
+        "path": "surveillance/afp_cases_seen",
+        "message": "AFP cases seen cannot be negative."
+      },
+      {
+        "code": "UNKNOWN_VACCINE",
+        "path": "vaccine_accountability/0/vaccine",
+        "message": "'opv0' is not a known vaccine type."
+      },
+      {
+        "code": "NEGATIVE_COUNT",
+        "path": "vaccine_accountability/0/vials_used",
+        "message": "Vials used cannot be negative for opv0."
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+# Django MEDIA_ROOT (BASE_DIR/media); root-anchored so it does not swallow frontend/src/features/media/
+/media/
+
+# Environment
+envs/.env
+envs/.env.*
+!envs/.env.example
+!envs/.env.middleware.example
+.env
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.DS_Store
+
+# Testing
+.coverage
+coverage.xml
+htmlcov/
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# Frontend (React / Vite / TS)
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Docker
+*.pid
+
+# Runtime logs (keep the dir via .gitkeep)
+logs/*.log
+logs/*.log.*
+
+# A tool run from the repository root leaves a cache here; nothing at the root is
+# a Node project (the frontend has its own).
+/node_modules/

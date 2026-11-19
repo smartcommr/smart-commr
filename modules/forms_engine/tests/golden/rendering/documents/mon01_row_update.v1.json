@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Implementation Tracker Row Update",
+  "properties": {
+    "tracker": {
+      "type": "string",
+      "description": "ImplementationTracker id"
+    },
+    "row_id": {
+      "type": "string",
+      "description": "target row_id (UUIDv7)"
+    },
+    "row_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "changes": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "tracker",
+    "row_id",
+    "row_version",
+    "changes"
+  ],
+  "additionalProperties": false,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MON-01",
+    "title": {
+      "en": "Tracker Row Update",
+      "ha": ""
+    },
+    "mode": "system",
+    "sections": [],
+    "hidden": [
+      "tracker",
+      "row_id",
+      "row_version",
+      "changes"
+    ]
+  }
+}

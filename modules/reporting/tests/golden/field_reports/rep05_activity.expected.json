@@ -1,0 +1,90 @@
+{
+  "template": "activity",
+  "period_start": "2026-09-08",
+  "period_end": "2026-09-14",
+  "title": "Household sensitisation drive",
+  "prepared_by": "<session user>",
+  "scope": {
+    "activity_source": "action_plan",
+    "activity_title_reported": "Household sensitisation drive",
+    "start_date": "2026-09-10",
+    "end_date": "2026-09-11",
+    "status": "completed"
+  },
+  "sections": {
+    "intro_overview": {
+      "text": "<p>Two-day drive across the settlement.</p>",
+      "field_authored": true
+    },
+    "activity_brief": {
+      "text": "<p>Objective: raise awareness of the measles campaign among caregivers.</p>",
+      "field_authored": true
+    },
+    "results_accomplishments": {
+      "text": "<p>All planned compounds visited.</p>",
+      "field_authored": true
+    },
+    "challenges_mitigation": {
+      "text": "<p>Some compounds locked; revisited in the evening.</p>",
+      "field_authored": true
+    },
+    "lessons_recommendations": {
+      "text": "<p>Evening visits reach more caregivers.</p>",
+      "field_authored": true
+    },
+    "unintended_outcomes": {
+      "text": "<p>A neighbouring settlement asked for the same drive.</p>",
+      "field_authored": true
+    },
+    "means_of_verification": {
+      "text": "",
+      "field_authored": false
+    }
+  },
+  "overrides": {
+    "budget.amount_budgeted": {
+      "value": 150000,
+      "justified": false
+    },
+    "budget.amount_spent": {
+      "value": 132500,
+      "justified": false
+    },
+    "gesi.matrix.disability.female": {
+      "value": 2,
+      "justified": true
+    },
+    "gesi.matrix.disability.male": {
+      "value": 1,
+      "justified": true
+    },
+    "gesi.matrix.non_disability.female": {
+      "value": 18,
+      "justified": true
+    },
+    "gesi.matrix.non_disability.male": {
+      "value": 12,
+      "justified": true
+    },
+    "gesi.total": {
+      "value": 33,
+      "justified": true
+    },
+    "header.status": {
+      "value": "completed",
+      "justified": false
+    }
+  },
+  "field_grids": {
+    "next_steps": [
+      {
+        "activity": "Revisit locked compounds",
+        "dri": "Team lead",
+        "timeline": "Next week"
+      },
+      {
+        "activity": "Share photos with the WDC"
+      }
+    ]
+  }
+}

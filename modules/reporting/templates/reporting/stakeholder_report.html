@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page {
+        size: A4;
+        margin: 2cm;
+        @bottom-center {
+          content: "Influence–Interest Analysis — {{ org.org_name }}";
+          font-size: 8pt;
+          color: #7a7a7a;
+        }
+      }
+      body {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        color: #21295c;
+        font-size: 9.5pt;
+        line-height: 1.4;
+      }
+      .letterhead {
+        display: flex;
+        align-items: center;
+        border-bottom: 3px solid #21295c;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+      .letterhead img {
+        max-height: 56px;
+        max-width: 150px;
+        margin-right: 16px;
+      }
+      .org-name {
+        font-size: 17pt;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: 14pt;
+        margin: 0 0 2px;
+      }
+      .subtitle {
+        color: #1c7293;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      h2 {
+        font-size: 11.5pt;
+        color: #065a82;
+        margin-top: 18px;
+        margin-bottom: 6px;
+      }
+      table.grid {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 6px;
+      }
+      table.grid th,
+      table.grid td {
+        border: 1px solid #d9dceb;
+        padding: 4px 6px;
+        text-align: left;
+        vertical-align: top;
+      }
+      table.grid th {
+        background: #f2f3f8;
+        font-size: 8.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .empty {
+        color: #7a7a7a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="letterhead">
+      {% if org.logo_url %}<img src="{{ org.logo_url }}" alt="logo" />{% endif %}
+      <div class="org-name">{{ org.org_name }}</div>
+    </div>
+
+    <h1>Stakeholder Influence–Interest Analysis</h1>
+    <div class="subtitle">{{ community_name|default:"Community" }} · {{ total }} stakeholder{{ total|pluralize }}</div>
+
+    {% for group in groups %}
+    <h2>{{ group.label }} <span style="font-weight: 400; color: #7a7a7a;">({{ group.rows|length }})</span></h2>
+    {% if group.rows %}
+    <table class="grid">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Influence</th>
+          <th>Interest</th>
+          <th>{{ group.prompt }}</th>
+          <th>Engagement strategy</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in group.rows %}
+        <tr>
+          <td>{{ r.name }}</td>
+          <td>{{ r.role_in_community|default:r.title_designation|default:"—" }}</td>
+          <td>{{ r.influence_label }}</td>
+          <td>{{ r.interest_label }}</td>
+          <td>{{ r.reason|default:"—" }}</td>
+          <td>{{ r.engagement_labels }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No stakeholders in this quadrant.</p>
+    {% endif %}
+    {% endfor %}
+  </body>
+</html>

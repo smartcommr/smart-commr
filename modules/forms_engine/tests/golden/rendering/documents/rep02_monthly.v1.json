@@ -1,0 +1,513 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Monthly Narrative Report",
+  "properties": {
+    "community": {
+      "type": "string",
+      "description": "community id (optional — a monthly report is project-level)"
+    },
+    "basic_info": {
+      "type": "object",
+      "properties": {
+        "reporting_month": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "location": {
+          "type": "string"
+        },
+        "prepared_by_name": {
+          "type": "string"
+        },
+        "prepared_by_role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reporting_month"
+      ],
+      "additionalProperties": true
+    },
+    "introduction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "activity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "location": {
+            "type": "string"
+          },
+          "participants": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "activity"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "program_performance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "indicator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string"
+          },
+          "achieved": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "indicator"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "program_performance_notes": {
+      "type": "string"
+    },
+    "outcomes": {
+      "type": "string"
+    },
+    "challenges": {
+      "type": "string"
+    },
+    "lessons_learned": {
+      "type": "string"
+    },
+    "recommendations_next_steps": {
+      "type": "string"
+    },
+    "photos_materials": {
+      "type": "string"
+    },
+    "sign_off": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "basic_info",
+    "introduction"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "REP-02",
+    "title": {
+      "en": "Monthly Narrative Report",
+      "ha": ""
+    },
+    "mode": "sectioned",
+    "sections": [
+      {
+        "id": "basic_info",
+        "label": {
+          "en": "Basic information",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            },
+            "help": {
+              "en": "Leave blank for a project-wide month",
+              "ha": ""
+            }
+          },
+          {
+            "id": "basic_info",
+            "widget": "group",
+            "label": {
+              "en": "Basic information",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "reporting_month",
+                "widget": "date",
+                "label": {
+                  "en": "Reporting month",
+                  "ha": ""
+                },
+                "appearance": "month"
+              },
+              {
+                "id": "location",
+                "widget": "text",
+                "label": {
+                  "en": "Location",
+                  "ha": ""
+                },
+                "help": {
+                  "en": "Community, LGA or region",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "prepared_by_name",
+                "widget": "text",
+                "label": {
+                  "en": "Prepared by — name",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "prepared_by_role",
+                "widget": "text",
+                "label": {
+                  "en": "Prepared by — role",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "clipboard"
+      },
+      {
+        "id": "introduction",
+        "label": {
+          "en": "Introduction",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "introduction",
+            "widget": "longtext",
+            "label": {
+              "en": "Introduction",
+              "ha": ""
+            },
+            "help": {
+              "en": "The month's highlights, major accomplishments and general progress",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "speech"
+      },
+      {
+        "id": "activities",
+        "label": {
+          "en": "Program activities",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "activities",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Activities",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "activity",
+            "fields": [
+              {
+                "id": "activity",
+                "widget": "text",
+                "label": {
+                  "en": "Activity",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "date",
+                "widget": "date",
+                "label": {
+                  "en": "Date",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "location",
+                "widget": "text",
+                "label": {
+                  "en": "Location",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "participants",
+                "widget": "integer",
+                "label": {
+                  "en": "Participants",
+                  "ha": ""
+                },
+                "keyboard": "numeric",
+                "constraints": {
+                  "min": 0
+                }
+              },
+              {
+                "id": "description",
+                "widget": "longtext",
+                "label": {
+                  "en": "Description",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "checklist"
+      },
+      {
+        "id": "performance",
+        "label": {
+          "en": "Program performance",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "program_performance",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Targets vs achievement",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "indicator",
+            "fields": [
+              {
+                "id": "indicator",
+                "widget": "text",
+                "label": {
+                  "en": "Indicator",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "target",
+                "widget": "text",
+                "label": {
+                  "en": "Target",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "achieved",
+                "widget": "text",
+                "label": {
+                  "en": "Achieved",
+                  "ha": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "program_performance_notes",
+            "widget": "longtext",
+            "label": {
+              "en": "Notes on performance",
+              "ha": ""
+            },
+            "help": {
+              "en": "Set target versus achievement",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "ranking"
+      },
+      {
+        "id": "outcomes",
+        "label": {
+          "en": "Outcomes",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "outcomes",
+            "widget": "longtext",
+            "label": {
+              "en": "Outcomes",
+              "ha": ""
+            },
+            "help": {
+              "en": "The results of the activities",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "needs"
+      },
+      {
+        "id": "challenges",
+        "label": {
+          "en": "Challenges encountered",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "challenges",
+            "widget": "longtext",
+            "label": {
+              "en": "Challenges",
+              "ha": ""
+            },
+            "help": {
+              "en": "Difficulties faced during implementation",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "problem"
+      },
+      {
+        "id": "lessons",
+        "label": {
+          "en": "Lessons learned",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "lessons_learned",
+            "widget": "longtext",
+            "label": {
+              "en": "Lessons learned",
+              "ha": ""
+            },
+            "help": {
+              "en": "What worked well and what could be improved",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "training"
+      },
+      {
+        "id": "recommendations",
+        "label": {
+          "en": "Recommendations and next steps",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "recommendations_next_steps",
+            "widget": "longtext",
+            "label": {
+              "en": "Recommendations and next steps",
+              "ha": ""
+            },
+            "help": {
+              "en": "Actions for the upcoming month",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "link"
+      },
+      {
+        "id": "materials",
+        "label": {
+          "en": "Photos and supporting materials",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "photos_materials",
+            "widget": "longtext",
+            "label": {
+              "en": "Supporting materials",
+              "ha": ""
+            },
+            "help": {
+              "en": "List photos, flyers, attendance sheets; attach the files on the web",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "clipboard"
+      },
+      {
+        "id": "sign_off",
+        "label": {
+          "en": "Sign-off",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "sign_off",
+            "widget": "group",
+            "label": {
+              "en": "Sign-off",
+              "ha": ""
+            },
+            "fields": [
+              {
+                "id": "name",
+                "widget": "text",
+                "label": {
+                  "en": "Name",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "role",
+                "widget": "text",
+                "label": {
+                  "en": "Role",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "date",
+                "widget": "date",
+                "label": {
+                  "en": "Date",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "signature"
+      }
+    ],
+    "hidden": []
+  }
+}

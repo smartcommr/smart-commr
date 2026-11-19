@@ -1,0 +1,78 @@
+{
+  "name": "Unknown site type, negative site count",
+  "description": "Site 1 names a code not in out_of_house_site_types; site 2 records a negative count. Household rows are clean.",
+  "tool": "rep07_tally",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-09-19",
+    "identifiers": {
+      "state": "Kano",
+      "lga": "Dala",
+      "ward": "Gwammaja",
+      "settlement": "Unguwar Rimi",
+      "team_code": "T-04",
+      "vaccinator_names": "A. Bello / H. Sani",
+      "recorder_name": "M. Yusuf",
+      "first_household_landmark": "Blue mosque, east gate",
+      "last_household_landmark": "Borehole junction"
+    },
+    "households": [
+      {
+        "n": 1,
+        "children_u5": 2,
+        "children_immunized": 2,
+        "zero_dose_0_11": 0,
+        "zero_dose_12_59": 0,
+        "children_absent": 0,
+        "children_noncompliant": 0
+      }
+    ],
+    "out_of_house_sites": [
+      {
+        "n": 1,
+        "site_type": "mosque",
+        "children_immunized": 3
+      },
+      {
+        "n": 2,
+        "site_type": "street",
+        "children_immunized": -1
+      }
+    ],
+    "revisits": [],
+    "surveillance": {
+      "afp_cases_seen": 0,
+      "guinea_worm_seen": false
+    },
+    "vaccine_accountability": [
+      {
+        "vaccine": "nopv2",
+        "vials_received": 12,
+        "vials_used": 9,
+        "vials_returned": 3
+      },
+      {
+        "vaccine": "bopv",
+        "vials_received": 6,
+        "vials_used": 4,
+        "vials_returned": 2
+      }
+    ],
+    "supervisor_visits": []
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "UNKNOWN_SITE_TYPE",
+        "path": "out_of_house_sites/0/site_type",
+        "message": "'mosque' is not a known site type."
+      },
+      {
+        "code": "NEGATIVE_COUNT",
+        "path": "out_of_house_sites/1/children_immunized",
+        "message": "Children immunized cannot be negative at site 2."
+      }
+    ]
+  }
+}

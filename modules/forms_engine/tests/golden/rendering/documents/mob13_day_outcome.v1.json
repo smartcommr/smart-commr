@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Day Plan Outcome",
+  "properties": {
+    "dip_day": {
+      "type": "string",
+      "description": "mobilization.DIPDayPlan id from the cached dip_schedule"
+    },
+    "outcome_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "achieved",
+        "partially_achieved",
+        "not_achieved"
+      ]
+    },
+    "reason_code": {
+      "type": "string",
+      "description": "day_outcome_reasons item code; required unless achieved (checked server-side)"
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "dip_day",
+    "outcome_version",
+    "status"
+  ],
+  "additionalProperties": false,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-13",
+    "title": {
+      "en": "Day Plan Outcome",
+      "ha": ""
+    },
+    "mode": "system",
+    "sections": [],
+    "hidden": [
+      "dip_day",
+      "outcome_version",
+      "status",
+      "reason_code",
+      "comment"
+    ]
+  }
+}

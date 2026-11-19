@@ -1,0 +1,93 @@
+{
+  "name": "Missed exceeds unimmunized; reasons required",
+  "description": "Household 1: 1 absent + 1 non-compliant against 4 under-5 with 3 immunized (only one child unimmunized) — and neither reason chosen. Household 2 is fine: 1 absent with a reason. Order: arithmetic first, then the absent reason, then the non-compliance reason.",
+  "tool": "rep07_tally",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-09-19",
+    "identifiers": {
+      "state": "Kano",
+      "lga": "Dala",
+      "ward": "Gwammaja",
+      "settlement": "Unguwar Rimi",
+      "team_code": "T-04",
+      "vaccinator_names": "A. Bello / H. Sani",
+      "recorder_name": "M. Yusuf",
+      "first_household_landmark": "Blue mosque, east gate",
+      "last_household_landmark": "Borehole junction"
+    },
+    "households": [
+      {
+        "n": 1,
+        "children_u5": 4,
+        "children_immunized": 3,
+        "zero_dose_0_11": 0,
+        "zero_dose_12_59": 0,
+        "children_absent": 1,
+        "children_noncompliant": 1
+      },
+      {
+        "n": 2,
+        "children_u5": 2,
+        "children_immunized": 1,
+        "zero_dose_0_11": 0,
+        "zero_dose_12_59": 0,
+        "children_absent": 1,
+        "children_noncompliant": 0,
+        "absent_reason_code": "market"
+      }
+    ],
+    "out_of_house_sites": [
+      {
+        "n": 1,
+        "site_type": "motor_park",
+        "children_immunized": 7
+      },
+      {
+        "n": 2,
+        "site_type": "school",
+        "children_immunized": 12
+      }
+    ],
+    "revisits": [],
+    "surveillance": {
+      "afp_cases_seen": 0,
+      "guinea_worm_seen": false
+    },
+    "vaccine_accountability": [
+      {
+        "vaccine": "nopv2",
+        "vials_received": 12,
+        "vials_used": 9,
+        "vials_returned": 3
+      },
+      {
+        "vaccine": "bopv",
+        "vials_received": 6,
+        "vials_used": 4,
+        "vials_returned": 2
+      }
+    ],
+    "supervisor_visits": []
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "MISSED_EXCEEDS_UNIMMUNIZED",
+        "path": "households/0/children_absent",
+        "message": "Absent plus non-compliant children (1 + 1) cannot exceed the children not immunized (1) in household 1."
+      },
+      {
+        "code": "MISSED_REASON_REQUIRED",
+        "path": "households/0/absent_reason_code",
+        "message": "Choose why the children were absent in household 1."
+      },
+      {
+        "code": "MISSED_REASON_REQUIRED",
+        "path": "households/0/noncompliance_reason_code",
+        "message": "Choose the reason for non-compliance in household 1."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Vials used plus returned exceed received",
+  "description": "Vaccine accountability broken: nOPV2 reports 5 used + 3 returned against 6 vials received.",
+  "tool": "rep07_tally",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-08-03",
+    "identifiers": {
+      "state": "Kano",
+      "lga": "Dala",
+      "ward": "Gwammaja",
+      "settlement": "Unguwar Rimi",
+      "team_code": "T-04",
+      "vaccinator_names": "A. Bello / H. Sani",
+      "recorder_name": "M. Yusuf",
+      "first_household_landmark": "Blue mosque, east gate",
+      "last_household_landmark": "Borehole junction"
+    },
+    "households": [
+      {
+        "n": 1,
+        "children_u5": 3,
+        "children_immunized": 3
+      },
+      {
+        "n": 2,
+        "children_u5": 5,
+        "children_immunized": 2
+      }
+    ],
+    "out_of_house": {
+      "streets": 4,
+      "parks": 0,
+      "schools": 6,
+      "water_points": 2,
+      "social_events": 1
+    },
+    "zero_dose": {
+      "months_0_11": 3,
+      "months_12_59": 2
+    },
+    "surveillance": {
+      "afp_cases_seen": 0,
+      "guinea_worm_seen": false
+    },
+    "vaccine_accountability": [
+      {
+        "vaccine": "nopv2",
+        "vials_received": 6,
+        "vials_used": 5,
+        "vials_returned": 3
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "VIALS_EXCEED_RECEIVED",
+        "path": "vaccine_accountability/0/vials_used",
+        "message": "Vials used plus returned (5 + 3) cannot exceed vials received (6) for nOPV2."
+      }
+    ]
+  }
+}

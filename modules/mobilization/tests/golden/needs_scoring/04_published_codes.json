@@ -1,0 +1,73 @@
+{
+  "name": "Published codes — improved water recognised",
+  "description": "Every code here is one the published option lists actually emit (piped_water/sachet_water, not piped/sachet; school_status as the multi-select the document publishes). Pins D1 and D2 together: the improved-water constant used to name codes no option list produces, so WASH scored a full water deficit on good supply, and school_status was read from a single code so Education ignored the answer. Every other fixture in this corpus uses codes that cannot reach here from a real device, which is why the corpus could not catch either defect.",
+  "weights": null,
+  "sections": {
+    "estimated_population": 4200,
+    "hf_available": "no",
+    "health_workers_available": "no",
+    "access_to_services": "no",
+    "common_diseases": [
+      "malaria",
+      "cholera",
+      "measles"
+    ],
+    "safe_water_available": "yes",
+    "sanitation_status": "basic",
+    "water_reliability": "reliable",
+    "waste_disposal_ok": "yes",
+    "water_sources": [
+      "piped_water",
+      "sachet_water"
+    ],
+    "schools_available": "yes",
+    "school_status": [
+      "functional",
+      "partially_functional"
+    ],
+    "teachers_available": "yes",
+    "learning_resources": "no",
+    "food_available": "yes",
+    "roads_markets_access": "yes",
+    "vulnerable_households": 120,
+    "economic_activities": [
+      "agriculture",
+      "trading"
+    ],
+    "child_protection_concerns": "yes",
+    "gbv_present": "no",
+    "protection_mechanisms": "no",
+    "rights_awareness": "no",
+    "safety_security": "yes"
+  },
+  "expected": {
+    "sector_scores": {
+      "health": 8.0,
+      "wash": 0.5,
+      "education": 1.0,
+      "livelihood": 0.0,
+      "protection": 5.0
+    },
+    "max_possible": {
+      "health": 8.0,
+      "wash": 10.0,
+      "education": 8.0,
+      "livelihood": 8.0,
+      "protection": 10.0
+    },
+    "normalized": {
+      "health": 1.0,
+      "wash": 0.05,
+      "education": 0.125,
+      "livelihood": 0.0,
+      "protection": 0.5
+    },
+    "suggested_ranking": [
+      "health",
+      "protection",
+      "education",
+      "wash",
+      "livelihood"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "template": "weekly",
+  "period_start": "2026-09-07",
+  "period_end": "2026-09-13",
+  "title": "Weekly report · week of 2026-09-07",
+  "prepared_by": "<session user>",
+  "scope": {},
+  "sections": {
+    "summary_of_activities": {"text": "<p>Held two community dialogues and supported the ward committee meeting.</p><p>Visited the primary health centre with the WDC chair.</p>", "field_authored": true},
+    "community_feedback": {"text": "<p>Caregivers asked for weekend sessions.</p>", "field_authored": true},
+    "successes": {"text": "<p>Traditional leader endorsed the campaign publicly.</p>", "field_authored": true},
+    "challenges": {"text": "<p>Rain delayed the second dialogue by a day.</p>", "field_authored": true},
+    "recommendations_next_week": {"text": "<p>Schedule a weekend session in Kofar Mata.</p>", "field_authored": true},
+    "planned_target": {"text": "<p>Two dialogues and one committee meeting.</p>", "field_authored": true},
+    "target_achieved": {"text": "<p>Both dialogues held; committee meeting held on Thursday.</p>", "field_authored": true},
+    "means_of_verification": {"text": "<p>Attendance sheets for both dialogues; committee minutes.</p>", "field_authored": true}
+  },
+  "overrides": {
+    "locations_covered.names": {"value": ["Unguwar Rimi", "Rijiyar Lemo", "Kofar Mata"], "justified": false}
+  },
+  "field_grids": {}
+}

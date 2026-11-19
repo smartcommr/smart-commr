@@ -1,0 +1,36 @@
+{
+  "name": "Worst case — no facilities, all deficits",
+  "description": "Every applicable indicator at maximum deficit. hf_available=no excludes hf_functional from HEALTH max_possible (conditional). All sectors normalize to 1.0; ranking falls to canonical order.",
+  "weights": null,
+  "sections": {
+    "estimated_population": 100,
+    "hf_available": "no",
+    "health_workers_available": "no",
+    "access_to_services": "no",
+    "common_diseases": ["malaria", "tb", "cholera"],
+    "safe_water_available": "no",
+    "sanitation_status": "open_defecation",
+    "water_reliability": "unreliable",
+    "waste_disposal_ok": "no",
+    "water_sources": ["surface", "unprotected_well"],
+    "schools_available": "no",
+    "school_status": ["non_functional", "closed_permanently"],
+    "teachers_available": "no",
+    "learning_resources": "no",
+    "food_available": "no",
+    "roads_markets_access": "no",
+    "vulnerable_households": 50,
+    "economic_activities": ["unemployed"],
+    "child_protection_concerns": "yes",
+    "gbv_present": "yes",
+    "protection_mechanisms": "no",
+    "rights_awareness": "no",
+    "safety_security": "no"
+  },
+  "expected": {
+    "sector_scores": { "health": 8.0, "wash": 10.0, "education": 8.0, "livelihood": 8.0, "protection": 10.0 },
+    "max_possible": { "health": 8.0, "wash": 10.0, "education": 8.0, "livelihood": 8.0, "protection": 10.0 },
+    "normalized": { "health": 1.0, "wash": 1.0, "education": 1.0, "livelihood": 1.0, "protection": 1.0 },
+    "suggested_ranking": ["health", "wash", "education", "livelihood", "protection"]
+  }
+}

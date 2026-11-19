@@ -1,0 +1,2780 @@
+{
+  "_meta": {
+    "source": "SMART CoMM-R Web SRD Appendix A (Mobilization) + Reporting Addendum v1.2 §5 (Monitoring & Reporting delta)",
+    "note": "Submissions store item `code`, never labels (W-SYS-013). is_system lists are relabel-only. Scoring-critical item codes (sanitation_status, school_status, impact/influence/interest) are pinned here and must be reconciled with the Phase 8 golden fixtures before scoring lands. | v1.2 delta: supervision_status/supervision_focus_areas (MON-02, fixed), vaccine_types (REP-07 accountability), noncompliance_reason_codes (REP-06 — placeholder, eHA to confirm, editable without redeploy). regulatory_authorities_seed is a registry, seeded separately by seed_option_lists. | phase 45: day_outcome_reasons (MOB-13 day outcome, W-MOB13-060 — placeholder codes, eHA to confirm, editable without redeploy). | phase 47: child_absent_reason_codes, revisit_intervener_codes, out_of_house_site_types, and noncompliance_reason_codes filled from the IPD NC-1 form's own code tables (E1 1–6, E2 1–9, I 1–4) — closes ADD-REP Open Item 1; the placeholder code is retired, not deleted. | screening discipline: disciplines (MOB-02 v3, the field of study behind a qualification — admin-editable, add a discipline without redeploy)."
+  },
+  "lists": [
+    {
+      "code": "yes_no",
+      "name": "Yes / No",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "yes",
+          "label_en": "Yes",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "no",
+          "label_en": "No",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "sex",
+      "name": "Sex",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "male",
+          "label_en": "Male",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "female",
+          "label_en": "Female",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "age_category",
+      "name": "Age Category",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "18_24_years",
+          "label_en": "18-24 years",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "25_34_years",
+          "label_en": "25-34 years",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "35_44_years",
+          "label_en": "35-44 years",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "45_54_years",
+          "label_en": "45-54 years",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "55_64_years",
+          "label_en": "55-64 years",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "65_plus_years",
+          "label_en": "65+ years",
+          "sort_order": 5,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "employment_type",
+      "name": "Employment Type",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "full_time",
+          "label_en": "Full-Time",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "contract",
+          "label_en": "Contract",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "qualifications",
+      "name": "Qualifications",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "ssce",
+          "label_en": "SSCE",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "nce_ond",
+          "label_en": "NCE/OND",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "hnd_bsc",
+          "label_en": "HND/BSC",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "post_graduate",
+          "label_en": "Post Graduate (PDG/MSC)",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "others",
+          "label_en": "Others",
+          "sort_order": 4,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "disciplines",
+      "name": "Disciplines",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "engineering",
+          "label_en": "Engineering",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "mathematics",
+          "label_en": "Mathematics",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "statistics",
+          "label_en": "Statistics",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "physics",
+          "label_en": "Physics",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "chemistry",
+          "label_en": "Chemistry",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "biology",
+          "label_en": "Biology",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "microbiology",
+          "label_en": "Microbiology",
+          "sort_order": 6,
+          "is_system": false
+        },
+        {
+          "code": "biochemistry",
+          "label_en": "Biochemistry",
+          "sort_order": 7,
+          "is_system": false
+        },
+        {
+          "code": "computer_science",
+          "label_en": "Computer Science",
+          "sort_order": 8,
+          "is_system": false
+        },
+        {
+          "code": "mbbs",
+          "label_en": "Medicine and Surgery (MBBS)",
+          "sort_order": 9,
+          "is_system": false
+        },
+        {
+          "code": "pharmacy",
+          "label_en": "Pharmacy",
+          "sort_order": 10,
+          "is_system": false
+        },
+        {
+          "code": "nursing",
+          "label_en": "Nursing / Midwifery",
+          "sort_order": 11,
+          "is_system": false
+        },
+        {
+          "code": "public_health",
+          "label_en": "Public Health",
+          "sort_order": 12,
+          "is_system": false
+        },
+        {
+          "code": "community_health",
+          "label_en": "Community Health (CHEW/CHO)",
+          "sort_order": 13,
+          "is_system": false
+        },
+        {
+          "code": "medical_laboratory_science",
+          "label_en": "Medical Laboratory Science",
+          "sort_order": 14,
+          "is_system": false
+        },
+        {
+          "code": "environmental_health",
+          "label_en": "Environmental Health",
+          "sort_order": 15,
+          "is_system": false
+        },
+        {
+          "code": "agriculture",
+          "label_en": "Agriculture",
+          "sort_order": 16,
+          "is_system": false
+        },
+        {
+          "code": "economics",
+          "label_en": "Economics",
+          "sort_order": 17,
+          "is_system": false
+        },
+        {
+          "code": "accounting",
+          "label_en": "Accounting",
+          "sort_order": 18,
+          "is_system": false
+        },
+        {
+          "code": "business_administration",
+          "label_en": "Business Administration",
+          "sort_order": 19,
+          "is_system": false
+        },
+        {
+          "code": "sociology",
+          "label_en": "Sociology",
+          "sort_order": 20,
+          "is_system": false
+        },
+        {
+          "code": "psychology",
+          "label_en": "Psychology",
+          "sort_order": 21,
+          "is_system": false
+        },
+        {
+          "code": "social_work",
+          "label_en": "Social Work",
+          "sort_order": 22,
+          "is_system": false
+        },
+        {
+          "code": "political_science",
+          "label_en": "Political Science",
+          "sort_order": 23,
+          "is_system": false
+        },
+        {
+          "code": "geography",
+          "label_en": "Geography",
+          "sort_order": 24,
+          "is_system": false
+        },
+        {
+          "code": "mass_communication",
+          "label_en": "Mass Communication",
+          "sort_order": 25,
+          "is_system": false
+        },
+        {
+          "code": "education",
+          "label_en": "Education",
+          "sort_order": 26,
+          "is_system": false
+        },
+        {
+          "code": "english_languages",
+          "label_en": "English / Languages",
+          "sort_order": 27,
+          "is_system": false
+        },
+        {
+          "code": "law",
+          "label_en": "Law",
+          "sort_order": 28,
+          "is_system": false
+        },
+        {
+          "code": "other",
+          "label_en": "Other",
+          "sort_order": 29,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "trainings",
+      "name": "Trainings",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "community_mobilization",
+          "label_en": "Community Mobilization",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "m_and_e",
+          "label_en": "Monitoring and Evaluation",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "stakeholder_engagement",
+          "label_en": "Stakeholder Engagement & Management",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "program_management",
+          "label_en": "Program Management",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "report_writing",
+          "label_en": "Report Writing and Documentation",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "strategic_planning",
+          "label_en": "Strategic Planning",
+          "sort_order": 5,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "languages_spoken",
+      "name": "Languages Spoken",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "hausa",
+          "label_en": "Hausa",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "igbo",
+          "label_en": "Igbo",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "yoruba",
+          "label_en": "Yoruba",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "pidgin",
+          "label_en": "Pidgin English",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "fulfulde",
+          "label_en": "Fulfulde",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "english",
+          "label_en": "English",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "others",
+          "label_en": "Others",
+          "sort_order": 6,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "core_skills",
+      "name": "Core Skills",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "information_technology",
+          "label_en": "Information Technology",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "inter_personal_communication",
+          "label_en": "Inter-Personal Communication",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "decision_making",
+          "label_en": "Decision Making",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "analytical_skills",
+          "label_en": "Analytical Skills",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "problem_solving",
+          "label_en": "Problem Solving Skills",
+          "sort_order": 4,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "it_skills",
+      "name": "IT Skills",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "ms_word",
+          "label_en": "MS Word",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "ms_excel",
+          "label_en": "MS Excel",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "ms_powerpoint",
+          "label_en": "MS PowerPoint",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "data_applications",
+      "name": "Data Applications",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "kobo_collect",
+          "label_en": "Kobo Collect",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "commcare",
+          "label_en": "COMM-CARE",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "survey_cto",
+          "label_en": "Survey CTO",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "odk",
+          "label_en": "ODK",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "dhis",
+          "label_en": "DHIS",
+          "sort_order": 4,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "experience_band",
+      "name": "Experience Band",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "1-5",
+          "label_en": "1-5 Years",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "5-10",
+          "label_en": "5-10 Years",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "10-15",
+          "label_en": "10-15 Years",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "15-20",
+          "label_en": "15-20 Years",
+          "sort_order": 3,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "registration_type",
+      "name": "Registration Type",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "business_name",
+          "label_en": "Business name",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "private_company",
+          "label_en": "Private company (LTD)",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "public_company",
+          "label_en": "Public company (Plc)",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "company_limited_by_guarantee",
+          "label_en": "Company limited by Guarantee (Ltd/Gte)",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "incorporated_trustees",
+          "label_en": "Incorporated Trustees",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "limited_liability_partnership",
+          "label_en": "Limited Liability Partnership (LLP)",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "limited_partnership",
+          "label_en": "Limited Partnership",
+          "sort_order": 6,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "board_roles",
+      "name": "Board Roles",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "chairman_of_the_board",
+          "label_en": "Chairman of the Board",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "secretary_of_the_board",
+          "label_en": "Secretary of the Board",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "trustee_member",
+          "label_en": "Trustee Member",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "executive_roles",
+      "name": "Executive Roles",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "legal_adviser",
+          "label_en": "Legal Adviser",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "board_of_trustees",
+          "label_en": "Board of Trustees (BoT)",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "board_of_directors",
+          "label_en": "Board of Directors",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "executive_director_ceo",
+          "label_en": "Executive Director/CEO",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "program_director_country_lead",
+          "label_en": "Program Director/Country Lead",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "chief_finance_officer",
+          "label_en": "Chief Finance Officer",
+          "sort_order": 5,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "governance_documents",
+      "name": "Governance Documents",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "constitution",
+          "label_en": "Constitution",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "memorandum",
+          "label_en": "Memorandum",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "articles_of_association",
+          "label_en": "Articles of Association",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "cac_status_report",
+          "label_en": "CAC Status Report",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "terms_of_reference",
+          "label_en": "Terms of Reference (ToR)",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "delegation_of_authority_matrix",
+          "label_en": "Delegation of Authority Matrix (DoA)",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "code_of_conduct_ethics",
+          "label_en": "Code of Conduct/Ethics",
+          "sort_order": 6,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "licenses_permits",
+      "name": "Licenses & Permits",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "cac_certificate_of_incorporation_status_report",
+          "label_en": "CAC Certificate of Incorporation/Status Report",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "tax_identification_number",
+          "label_en": "Tax Identification Number (TIN)",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "tax_clearance_certificate",
+          "label_en": "Tax Clearance Certificate (TCC)",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "other",
+          "label_en": "Other",
+          "sort_order": 3,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "thematic_areas",
+      "name": "Thematic Areas",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "health",
+          "label_en": "Health",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "wash",
+          "label_en": "WASH",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "humanitarian",
+          "label_en": "Humanitarian",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "education",
+          "label_en": "Education",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "security",
+          "label_en": "Security",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "climate_environment",
+          "label_en": "Climate/Environment",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "others",
+          "label_en": "Others",
+          "sort_order": 6,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "target_population",
+      "name": "Target Population",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "youth",
+          "label_en": "Youth",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "women",
+          "label_en": "Women",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "children",
+          "label_en": "Children",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "rural_communities",
+          "label_en": "Rural Communities",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "people_with_disabilities",
+          "label_en": "People with Disabilities (PWD)",
+          "sort_order": 4,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "accessibility_status",
+      "name": "Accessibility Status",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "hard_to_reach",
+          "label_en": "Hard to reach",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "easy_access",
+          "label_en": "Easy access",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "accessible",
+          "label_en": "Accessible",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "riverine",
+          "label_en": "Riverine",
+          "sort_order": 3,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "road_accessibility",
+      "name": "Road Accessibility",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "all_season",
+          "label_en": "Motorable all year",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "dry_season_only",
+          "label_en": "Motorable in dry season only",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "footpath_only",
+          "label_en": "Footpath only",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "waterway",
+          "label_en": "Reachable by water only",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "no_access",
+          "label_en": "No road access",
+          "sort_order": 4,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "security_situation",
+      "name": "Security Situation",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "stable",
+          "label_en": "Stable",
+          "label_ha": "Kwanciyar hankali",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "tense",
+          "label_en": "Tense / watchful",
+          "label_ha": "Ɗan tashin hankali",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "conflict_prone",
+          "label_en": "Conflict-prone",
+          "label_ha": "Mai saurin rikici",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "inaccessible",
+          "label_en": "Inaccessible (insecurity)",
+          "label_ha": "Ba a iya shiga saboda rashin tsaro",
+          "sort_order": 3,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "structure_type",
+      "name": "Structure Type",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "health_facilities",
+          "label_en": "Health Facilities",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "traditional_institutions",
+          "label_en": "Traditional Institutions",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "religious_institution",
+          "label_en": "Religious Institution",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "security_agent_vigilante_group",
+          "label_en": "Security Agent/Vigilante group",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "schools",
+          "label_en": "Schools",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "markets_and_days",
+          "label_en": "Markets & Days",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "financial_institutions",
+          "label_en": "Financial Institutions",
+          "sort_order": 6,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "influencer_influence_level",
+      "name": "Influencer Influence Level",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "high_influence",
+          "label_en": "High-Influence",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "low_influence",
+          "label_en": "Low-Influence",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "community_org_type",
+      "name": "Community Organisation Type",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "cbo",
+          "label_en": "CBO",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "fbo",
+          "label_en": "FBO",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "priority_sectors",
+      "name": "Priority Sectors",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "health",
+          "label_en": "Health",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "education",
+          "label_en": "Education",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "wash",
+          "label_en": "WASH",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "livelihoods",
+          "label_en": "Livelihoods",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "protection",
+          "label_en": "Protection",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "others",
+          "label_en": "Others",
+          "sort_order": 5,
+          "is_system": false
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "influence_level",
+      "name": "Influence Level",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "high",
+          "label_en": "High",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "low",
+          "label_en": "Low",
+          "sort_order": 1,
+          "is_system": true
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "interest_level",
+      "name": "Interest Level",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "high",
+          "label_en": "High",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "low",
+          "label_en": "Low",
+          "sort_order": 1,
+          "is_system": true
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "engagement_strategy",
+      "name": "Engagement Strategy",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "meetings",
+          "label_en": "Meetings",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "awareness_sensitization",
+          "label_en": "Awareness/Sensitization",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "mobilization",
+          "label_en": "Mobilization",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "demand_creation",
+          "label_en": "Demand Creation",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "media_engagement",
+          "label_en": "Media engagement",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "others",
+          "label_en": "Others",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "awareness",
+          "label_en": "Awareness / sensitization (legacy code)",
+          "sort_order": 900,
+          "active": false
+        },
+        {
+          "code": "media",
+          "label_en": "Media engagement (legacy code)",
+          "sort_order": 901,
+          "active": false
+        }
+      ]
+    },
+    {
+      "code": "resource_functional_status",
+      "name": "Resource Functional Status",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "functional",
+          "label_en": "Functional",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "non_functional",
+          "label_en": "Non-Functional",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "plan_activity_status",
+      "name": "Plan Activity Status",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "planned",
+          "label_en": "Planned",
+          "sort_order": 0,
+          "is_system": false,
+          "label_ha": "An shirya"
+        },
+        {
+          "code": "ongoing",
+          "label_en": "Ongoing",
+          "sort_order": 1,
+          "is_system": false,
+          "label_ha": "Ana ci gaba"
+        },
+        {
+          "code": "completed",
+          "label_en": "Completed",
+          "sort_order": 2,
+          "is_system": false,
+          "label_ha": "An kammala"
+        }
+      ]
+    },
+    {
+      "code": "common_diseases",
+      "name": "Common Diseases",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "malaria",
+          "label_en": "Malaria",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "tuberculosis",
+          "label_en": "Tuberculosis",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "hiv_aids",
+          "label_en": "HIV/AIDS",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "cholera",
+          "label_en": "Cholera",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "lassa_fever",
+          "label_en": "Lassa Fever",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "measles",
+          "label_en": "Measles",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "yellow_fever",
+          "label_en": "Yellow Fever",
+          "sort_order": 6,
+          "is_system": false
+        },
+        {
+          "code": "meningitis",
+          "label_en": "Meningitis",
+          "sort_order": 7,
+          "is_system": false
+        },
+        {
+          "code": "hepatitis",
+          "label_en": "Hepatitis",
+          "sort_order": 8,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "facility_functionality",
+      "name": "Facility Functionality",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "functional",
+          "label_en": "Functional",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "non_functional",
+          "label_en": "Non-functional",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "sanitation_status",
+      "name": "Sanitation Status",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "improved",
+          "label_en": "Improved sanitation",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "basic",
+          "label_en": "Basic sanitation",
+          "sort_order": 1,
+          "is_system": true
+        },
+        {
+          "code": "limited",
+          "label_en": "Limited sanitation",
+          "sort_order": 2,
+          "is_system": true
+        },
+        {
+          "code": "unimproved",
+          "label_en": "Unimproved sanitation",
+          "sort_order": 3,
+          "is_system": true
+        },
+        {
+          "code": "open_defecation",
+          "label_en": "Open defecation",
+          "sort_order": 4,
+          "is_system": true
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "water_sources",
+      "name": "Water Sources",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "piped_water",
+          "label_en": "Piped water",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "borehole",
+          "label_en": "Borehole",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "protected_well",
+          "label_en": "Protected well",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "unprotected_well",
+          "label_en": "Unprotected well",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "spring",
+          "label_en": "Spring",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "rainwater",
+          "label_en": "Rainwater",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "vendor_water",
+          "label_en": "Vendor water",
+          "sort_order": 6,
+          "is_system": false
+        },
+        {
+          "code": "sachet_water",
+          "label_en": "Sachet water",
+          "sort_order": 7,
+          "is_system": false
+        },
+        {
+          "code": "bottled_water",
+          "label_en": "Bottled water",
+          "sort_order": 8,
+          "is_system": false
+        },
+        {
+          "code": "surface_water",
+          "label_en": "Surface water",
+          "sort_order": 9,
+          "is_system": false
+        },
+        {
+          "code": "other",
+          "label_en": "Other",
+          "sort_order": 10,
+          "is_system": false
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "water_reliability",
+      "name": "Water Reliability",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "reliable",
+          "label_en": "Reliable",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "unreliable",
+          "label_en": "Unreliable",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "school_status",
+      "name": "School Status",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "functional",
+          "label_en": "Functional",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "partially_functional",
+          "label_en": "Partially Functional",
+          "sort_order": 1,
+          "is_system": true
+        },
+        {
+          "code": "non_functional",
+          "label_en": "Non-Functional",
+          "sort_order": 2,
+          "is_system": true
+        },
+        {
+          "code": "closed_temporarily",
+          "label_en": "Closed Temporarily",
+          "sort_order": 3,
+          "is_system": true
+        },
+        {
+          "code": "closed_permanently",
+          "label_en": "Closed Permanently",
+          "sort_order": 4,
+          "is_system": true
+        },
+        {
+          "code": "under_construction",
+          "label_en": "Under Construction",
+          "sort_order": 5,
+          "is_system": true
+        },
+        {
+          "code": "under_renovation",
+          "label_en": "Under Renovation/Rehabilitation",
+          "sort_order": 6,
+          "is_system": true
+        },
+        {
+          "code": "relocated",
+          "label_en": "Relocated",
+          "sort_order": 7,
+          "is_system": true
+        },
+        {
+          "code": "damaged",
+          "label_en": "Damaged by Disaster/Conflict",
+          "sort_order": 8,
+          "is_system": true
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "economic_activities",
+      "name": "Economic Activities",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "agriculture",
+          "label_en": "Agriculture (Crop Farming)",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "livestock",
+          "label_en": "Livestock",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "fishing",
+          "label_en": "Fishing",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "trading",
+          "label_en": "Trading",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "salaried_employment",
+          "label_en": "Salaried Employment",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "skilled_labour_artisan",
+          "label_en": "Skilled Labour/Artisan",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "small_business",
+          "label_en": "Small Business",
+          "sort_order": 6,
+          "is_system": false
+        },
+        {
+          "code": "mining",
+          "label_en": "Mining",
+          "sort_order": 7,
+          "is_system": false
+        },
+        {
+          "code": "oil_and_gas",
+          "label_en": "Oil & Gas",
+          "sort_order": 8,
+          "is_system": false
+        },
+        {
+          "code": "unemployed",
+          "label_en": "Unemployed",
+          "sort_order": 9,
+          "is_system": false
+        },
+        {
+          "code": "other",
+          "label_en": "Other",
+          "sort_order": 10,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "food_sources",
+      "name": "Food Sources",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "own_crop_production",
+          "label_en": "Own Crop Production",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "own_livestock_production",
+          "label_en": "Own Livestock Production",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "fishing_aquaculture",
+          "label_en": "Fishing/Aquaculture",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "hunting_gathering",
+          "label_en": "Hunting/Gathering",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "purchased_from_market",
+          "label_en": "Purchased from Market",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "food_assistance_relief_support",
+          "label_en": "Food Assistance/Relief Support",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "school_feeding_programme",
+          "label_en": "School Feeding Programme",
+          "sort_order": 6,
+          "is_system": false
+        },
+        {
+          "code": "gifts",
+          "label_en": "Gifts",
+          "sort_order": 7,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "impact_level",
+      "name": "Impact Level",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "low",
+          "label_en": "Low",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "medium",
+          "label_en": "Medium",
+          "sort_order": 1,
+          "is_system": true
+        },
+        {
+          "code": "high",
+          "label_en": "High",
+          "sort_order": 2,
+          "is_system": true
+        }
+      ]
+    },
+    {
+      "code": "actionable",
+      "name": "Actionable",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "yes",
+          "label_en": "Yes",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "no",
+          "label_en": "No",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "resource_availability",
+      "name": "Resource Availability",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "available",
+          "label_en": "Available",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "need",
+          "label_en": "Need",
+          "sort_order": 1,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "problem_category",
+      "name": "Problem Category",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "social",
+          "label_en": "Social",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "institutional",
+          "label_en": "Institutional",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "technical",
+          "label_en": "Technical",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "priority_level",
+      "name": "Priority Level",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "high",
+          "label_en": "High",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "medium",
+          "label_en": "Medium",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "low",
+          "label_en": "Low",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "dip_round_type",
+      "name": "DIP Round Type",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "ipd",
+          "label_en": "IPD",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "sipd",
+          "label_en": "SIPD",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "mop_up",
+          "label_en": "Mop-up",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "transport_type",
+      "name": "Transport Type",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "walk",
+          "label_en": "Walk",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "motorcycle",
+          "label_en": "Motorcycle",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "car",
+          "label_en": "Car",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "keke_napep",
+          "label_en": "Keke napep",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "jeep",
+          "label_en": "Jeep",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "boat",
+          "label_en": "Boat",
+          "sort_order": 5,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "important_places",
+      "name": "Important Places",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "school_quranic",
+          "label_en": "School - Quranic",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "school_islamic",
+          "label_en": "School - Islamic",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "school_nursery",
+          "label_en": "School - Nursery",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "school_primary",
+          "label_en": "School - Primary",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "market",
+          "label_en": "Market",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "mosque",
+          "label_en": "Mosque",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "church",
+          "label_en": "Church",
+          "sort_order": 6,
+          "is_system": false
+        },
+        {
+          "code": "motor_park",
+          "label_en": "Motor Park",
+          "sort_order": 7,
+          "is_system": false
+        },
+        {
+          "code": "playground",
+          "label_en": "Playground",
+          "sort_order": 8,
+          "is_system": false
+        },
+        {
+          "code": "water_point",
+          "label_en": "Water Point",
+          "sort_order": 9,
+          "is_system": false
+        },
+        {
+          "code": "private_clinic",
+          "label_en": "Private Clinic",
+          "sort_order": 10,
+          "is_system": false
+        },
+        {
+          "code": "government_clinic",
+          "label_en": "Government Clinic",
+          "sort_order": 11,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "market_frequency",
+      "name": "Market Frequency",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "weekly",
+          "label_en": "Weekly",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "daily",
+          "label_en": "Daily",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "evening",
+          "label_en": "Evening",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "mobilization_strategies",
+      "name": "Mobilization Strategies",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "meeting",
+          "label_en": "Meeting",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "community_dialogue",
+          "label_en": "Community dialogue",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "sensitization",
+          "label_en": "Sensitization",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "engagement",
+          "label_en": "Engagement",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "advocacy",
+          "label_en": "Advocacy",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "communication",
+          "label_en": "Communication",
+          "sort_order": 5,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "advocacy_stakeholder_type",
+      "name": "Advocacy Stakeholder Type",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "government",
+          "label_en": "Government",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "ngo",
+          "label_en": "NGO",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "donor_organisation",
+          "label_en": "Donor organisation",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "individual",
+          "label_en": "Individual",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "donor",
+          "label_en": "Donor organisation (legacy code)",
+          "sort_order": 900,
+          "active": false
+        }
+      ]
+    },
+    {
+      "code": "advocacy_method",
+      "name": "Advocacy Method",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "meeting",
+          "label_en": "Meeting",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "memo",
+          "label_en": "Memo",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "event",
+          "label_en": "Event",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "others",
+          "label_en": "Others",
+          "sort_order": 3,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "progress_status",
+      "name": "Progress Status",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "pending",
+          "label_en": "Pending",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "ongoing",
+          "label_en": "Ongoing",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "completed",
+          "label_en": "Completed",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "communication_channels",
+      "name": "Communication Channels",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "radio",
+          "label_en": "Radio",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "television",
+          "label_en": "Television",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "sms_text_messages",
+          "label_en": "SMS/Text Messages",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "phone_calls",
+          "label_en": "Phone Calls",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "whatsapp",
+          "label_en": "WhatsApp",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "social_media",
+          "label_en": "Social Media",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "community_meetings",
+          "label_en": "Community Meetings",
+          "sort_order": 6,
+          "is_system": false
+        },
+        {
+          "code": "traditional_leaders",
+          "label_en": "Traditional Leaders",
+          "sort_order": 7,
+          "is_system": false
+        },
+        {
+          "code": "religious_leaders",
+          "label_en": "Religious Leaders",
+          "sort_order": 8,
+          "is_system": false
+        },
+        {
+          "code": "community_health_worker",
+          "label_en": "Community Health Worker",
+          "sort_order": 9,
+          "is_system": false
+        },
+        {
+          "code": "door_to_door_mobilization",
+          "label_en": "Door-to-Door Mobilization",
+          "sort_order": 10,
+          "is_system": false
+        },
+        {
+          "code": "other",
+          "label_en": "Other",
+          "sort_order": 11,
+          "is_system": false
+        },
+        {
+          "code": "sms",
+          "label_en": "SMS (legacy code)",
+          "sort_order": 900,
+          "active": false
+        },
+        {
+          "code": "phone_call",
+          "label_en": "Phone calls (legacy code)",
+          "sort_order": 901,
+          "active": false
+        },
+        {
+          "code": "community_meeting",
+          "label_en": "Community meetings (legacy code)",
+          "sort_order": 902,
+          "active": false
+        },
+        {
+          "code": "religious_leader",
+          "label_en": "Religious leaders (legacy code)",
+          "sort_order": 903,
+          "active": false
+        },
+        {
+          "code": "traditional_leader",
+          "label_en": "Traditional leaders (legacy code)",
+          "sort_order": 904,
+          "active": false
+        },
+        {
+          "code": "door_to_door",
+          "label_en": "Door-to-Door Mobilization (legacy code)",
+          "sort_order": 905,
+          "active": false
+        }
+      ]
+    },
+    {
+      "code": "message_frequency",
+      "name": "Message Frequency",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "daily",
+          "label_en": "Daily",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "weekly",
+          "label_en": "Weekly",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "monthly",
+          "label_en": "Monthly",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "quarterly",
+          "label_en": "Quarterly",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "semi_annual",
+          "label_en": "Semi-Annual",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "annual",
+          "label_en": "Annual",
+          "sort_order": 5,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "comms_languages",
+      "name": "Communication Languages",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "english",
+          "label_en": "English",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "hausa",
+          "label_en": "Hausa",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "others",
+          "label_en": "Others",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "readiness_status",
+      "name": "Readiness Status",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "yes",
+          "label_en": "Yes",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "partly",
+          "label_en": "Partly",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "no",
+          "label_en": "No",
+          "sort_order": 2,
+          "is_system": false
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "sustainability_areas",
+      "name": "Sustainability Areas",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "community_ownership",
+          "label_en": "Community Ownership",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "leadership_governance",
+          "label_en": "Leadership & Governance",
+          "sort_order": 1,
+          "is_system": true
+        },
+        {
+          "code": "funding_resource_mobilization",
+          "label_en": "Funding & Resource Mobilization",
+          "sort_order": 2,
+          "is_system": true
+        },
+        {
+          "code": "capacity_building",
+          "label_en": "Capacity Building",
+          "sort_order": 3,
+          "is_system": true
+        },
+        {
+          "code": "government_engagement",
+          "label_en": "Government Engagement",
+          "sort_order": 4,
+          "is_system": true
+        },
+        {
+          "code": "partnerships_networking",
+          "label_en": "Partnerships & Networking",
+          "sort_order": 5,
+          "is_system": true
+        },
+        {
+          "code": "monitoring_documentation",
+          "label_en": "Monitoring & Documentation",
+          "sort_order": 6,
+          "is_system": true
+        },
+        {
+          "code": "resource_management_maintenance",
+          "label_en": "Resource Management & Maintenance",
+          "sort_order": 7,
+          "is_system": true
+        },
+        {
+          "code": "community_contribution",
+          "label_en": "Community Contribution",
+          "sort_order": 8,
+          "is_system": true
+        },
+        {
+          "code": "risk_management",
+          "label_en": "Risk Management",
+          "sort_order": 9,
+          "is_system": true
+        }
+      ],
+      "closed": true
+    },
+    {
+      "code": "supervision_status",
+      "name": "Supervision Status",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "done",
+          "label_en": "Done",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "not_done",
+          "label_en": "Not done",
+          "sort_order": 1,
+          "is_system": true
+        },
+        {
+          "code": "not_applicable",
+          "label_en": "Not applicable",
+          "sort_order": 2,
+          "is_system": true
+        }
+      ]
+    },
+    {
+      "code": "supervision_focus_areas",
+      "name": "Supervision Focus Areas",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "community_mobilization_process",
+          "label_en": "Community Mobilization Process",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "adherence_to_workplan_schedule",
+          "label_en": "Adherence to workplan/Schedule",
+          "sort_order": 1,
+          "is_system": true
+        },
+        {
+          "code": "participation_of_target_groups",
+          "label_en": "Participation of target groups (women, youth, etc.)",
+          "sort_order": 2,
+          "is_system": true
+        },
+        {
+          "code": "stakeholder_engagement_and_coordination",
+          "label_en": "Stakeholder engagement & coordination",
+          "sort_order": 3,
+          "is_system": true
+        },
+        {
+          "code": "communication_and_messaging_accuracy",
+          "label_en": "Communication & messaging accuracy",
+          "sort_order": 4,
+          "is_system": true
+        },
+        {
+          "code": "visibility_branding_of_project",
+          "label_en": "Visibility/branding of project",
+          "sort_order": 5,
+          "is_system": true
+        },
+        {
+          "code": "timeliness_of_activity_implementation",
+          "label_en": "Timeliness of activity implementation",
+          "sort_order": 6,
+          "is_system": true
+        },
+        {
+          "code": "resource_use_and_availability",
+          "label_en": "Resource use and availability",
+          "sort_order": 7,
+          "is_system": true
+        },
+        {
+          "code": "challenges_encountered",
+          "label_en": "Challenges encountered",
+          "sort_order": 8,
+          "is_system": true
+        },
+        {
+          "code": "mitigations",
+          "label_en": "Mitigations",
+          "sort_order": 9,
+          "is_system": true
+        },
+        {
+          "code": "community_feedback_captured",
+          "label_en": "Community feedback captured",
+          "sort_order": 10,
+          "is_system": true
+        },
+        {
+          "code": "safeguarding_do_no_harm_compliance",
+          "label_en": "Safeguarding/Do No Harm compliance",
+          "sort_order": 11,
+          "is_system": true
+        },
+        {
+          "code": "documentation_and_reporting",
+          "label_en": "Documentation and reporting (attendance, photos)",
+          "sort_order": 12,
+          "is_system": true
+        }
+      ]
+    },
+    {
+      "code": "vaccine_types",
+      "name": "Vaccine Types",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "nopv2",
+          "label_en": "nOPV2",
+          "sort_order": 0,
+          "is_system": true
+        },
+        {
+          "code": "bopv",
+          "label_en": "bOPV",
+          "sort_order": 1,
+          "is_system": true
+        }
+      ]
+    },
+    {
+      "code": "noncompliance_reason_codes",
+      "name": "Non-Compliance Reason Codes",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "opv_safety",
+          "label_en": "OPV safety",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "child_sick",
+          "label_en": "Child sick",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "religious_belief",
+          "label_en": "Religious belief",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "no_felt_need",
+          "label_en": "No felt need",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "political_differences",
+          "label_en": "Political differences",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "no_caregiver_consent",
+          "label_en": "No caregiver consent",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "unhappy_with_personnel",
+          "label_en": "Unhappy with immunization personnel",
+          "sort_order": 6,
+          "is_system": false
+        },
+        {
+          "code": "too_many_rounds",
+          "label_en": "Too many rounds",
+          "sort_order": 7,
+          "is_system": false
+        },
+        {
+          "code": "reason_not_given",
+          "label_en": "Reason not given",
+          "sort_order": 8,
+          "is_system": false
+        },
+        {
+          "code": "placeholder_pending_eha",
+          "label_en": "TBC — standard NPHCDA reason codes to be confirmed with eHA (retired: the IPD NC-1 form's codes 1–9 above are the list)",
+          "sort_order": 900,
+          "is_system": false,
+          "active": false
+        }
+      ]
+    },
+    {
+      "code": "report_activity_source",
+      "name": "Activity Report Source",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "action_plan",
+          "label_en": "Action Plan",
+          "sort_order": 0,
+          "is_system": true,
+          "label_ha": ""
+        },
+        {
+          "code": "transition_roadmap",
+          "label_en": "Transition Road Map",
+          "sort_order": 1,
+          "is_system": true,
+          "label_ha": ""
+        },
+        {
+          "code": "unplanned",
+          "label_en": "Unplanned activity",
+          "sort_order": 2,
+          "is_system": true,
+          "label_ha": ""
+        }
+      ]
+    },
+    {
+      "code": "day_outcome_reasons",
+      "name": "Day Plan Outcome Reasons",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "insecurity",
+          "label_en": "Insecurity in the area",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "transport",
+          "label_en": "Transport not available",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "team_unavailable",
+          "label_en": "Team member(s) unavailable",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "community_refusal",
+          "label_en": "Community refusal / non-compliance",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "weather",
+          "label_en": "Weather / flooding",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "vaccine_stockout",
+          "label_en": "Vaccine or supplies not available",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "other",
+          "label_en": "Other (explain in comment)",
+          "sort_order": 6,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "child_absent_reason_codes",
+      "name": "Child Absent Reason Codes",
+      "allows_other_text": true,
+      "is_system": false,
+      "items": [
+        {
+          "code": "playground",
+          "label_en": "Playground",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "market",
+          "label_en": "Market",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "school",
+          "label_en": "School",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "farm",
+          "label_en": "Farm",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "social_event_with_mother",
+          "label_en": "Social event with mother",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "other",
+          "label_en": "Other",
+          "sort_order": 5,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "revisit_intervener_codes",
+      "name": "Who Intervened to Resolve",
+      "allows_other_text": false,
+      "is_system": false,
+      "items": [
+        {
+          "code": "traditional_leader",
+          "label_en": "Traditional leader",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "religious_leader",
+          "label_en": "Religious leader",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "community_influence",
+          "label_en": "Community influence",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "others",
+          "label_en": "Others (LGA team, monitors, TBA, state team, agency staff, LGA taskforce)",
+          "sort_order": 3,
+          "is_system": false
+        }
+      ]
+    },
+    {
+      "code": "out_of_house_site_types",
+      "name": "Out-of-House Immunization Sites",
+      "allows_other_text": false,
+      "is_system": true,
+      "items": [
+        {
+          "code": "street",
+          "label_en": "Street",
+          "sort_order": 0,
+          "is_system": false
+        },
+        {
+          "code": "motor_park",
+          "label_en": "Motor park",
+          "sort_order": 1,
+          "is_system": false
+        },
+        {
+          "code": "playground",
+          "label_en": "Playground",
+          "sort_order": 2,
+          "is_system": false
+        },
+        {
+          "code": "school",
+          "label_en": "School",
+          "sort_order": 3,
+          "is_system": false
+        },
+        {
+          "code": "water_point",
+          "label_en": "Water point",
+          "sort_order": 4,
+          "is_system": false
+        },
+        {
+          "code": "social_event",
+          "label_en": "Social event",
+          "sort_order": 5,
+          "is_system": false
+        },
+        {
+          "code": "other",
+          "label_en": "Other",
+          "sort_order": 6,
+          "is_system": false
+        }
+      ]
+    }
+  ]
+}

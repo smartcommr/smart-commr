@@ -1,0 +1,112 @@
+{# REP-03 Payment Sheet PDF (W-REP-006). Reached only through
+   PaymentService.export_context, so account numbers print in full. Excluded
+   attendees stay in the table with their reason — the sheet is a complete account
+   of the session it was built from (FR-W-071). #}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page {
+        size: A4 landscape;
+        margin: 1.4cm 1.2cm;
+        @bottom-center {
+          content: "Payment sheet — {{ org.org_name }} — page " counter(page) " of " counter(pages);
+          font-size: 8pt;
+          color: #7a7a7a;
+        }
+      }
+      body { font-family: "Helvetica Neue", Arial, sans-serif; color: #21295c; font-size: 9.5pt; line-height: 1.4; }
+      .letterhead { display: flex; align-items: center; border-bottom: 3px solid #21295c; padding-bottom: 10px; margin-bottom: 14px; }
+      .letterhead img { max-height: 52px; max-width: 140px; margin-right: 14px; }
+      .org-name { font-size: 16pt; font-weight: 700; }
+      h1 { font-size: 13pt; margin: 0 0 3px; }
+      .subtitle { color: #1c7293; font-weight: 600; margin-bottom: 12px; font-size: 10pt; }
+      table.meta, table.grid { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+      table.meta td, table.grid td, table.grid th { border: 1px solid #d9dceb; padding: 4px 6px; font-size: 8.5pt; vertical-align: top; }
+      table.meta .label { background: #f2f3f8; font-weight: 600; width: 18%; }
+      table.grid th { background: #f2f3f8; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.02em; text-align: left; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+      tr.excluded td { background: #f6f6f8; color: #6a6f85; }
+      tr.total td { background: #f2f3f8; font-weight: 700; }
+      .sign { margin-top: 10px; font-size: 8.5pt; }
+      .notice { margin-top: 14px; border-top: 1px solid #e0e3ef; padding-top: 7px; font-size: 8pt; color: #4a4f6b; }
+    </style>
+  </head>
+  <body>
+    <div class="letterhead">
+      {% if org.logo_url %}<img src="{{ org.logo_url }}" alt="logo" />{% endif %}
+      <div class="org-name">{{ org.org_name }}</div>
+    </div>
+
+    <h1>Participant Payment Disbursement Sheet</h1>
+    <div class="subtitle">{{ sheet.activity_title }}{% if sheet.activity_location %} · {{ sheet.activity_location }}{% endif %}</div>
+
+    <table class="meta">
+      <tr>
+        <td class="label">Activity dates</td>
+        <td>{{ sheet.activity_start|default:"—" }}{% if sheet.activity_end %} to {{ sheet.activity_end }}{% endif %}</td>
+        <td class="label">Status</td>
+        <td>{{ sheet.status_label }}</td>
+      </tr>
+      <tr>
+        <td class="label">Attendees</td>
+        <td>{{ sheet.row_count }} on the session · {{ sheet.paid_count }} for payment · {{ sheet.excluded_count }} excluded</td>
+        <td class="label">Total</td>
+        <td class="num">₦{{ sheet.total_amount|floatformat:"0" }}</td>
+      </tr>
+      {% if sheet.notes %}<tr><td class="label">Notes</td><td colspan="3">{{ sheet.notes }}</td></tr>{% endif %}
+    </table>
+
+    <table class="grid">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Name</th>
+          <th>Designation</th>
+          <th>Phone</th>
+          <th>Account name</th>
+          <th>Account number</th>
+          <th>Bank</th>
+          <th class="num">Amount (₦)</th>
+          <th>Signature</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in sheet.rows %}
+        <tr{% if row.excluded %} class="excluded"{% endif %}>
+          <td class="num">{{ forloop.counter }}</td>
+          <td>{{ row.full_name|default:"—" }}</td>
+          <td>{{ row.designation|default:"—" }}</td>
+          <td>{{ row.phone|default:"—" }}</td>
+          <td>{% if row.excluded %}—{% else %}{{ row.account_name|default:"—" }}{% endif %}</td>
+          <td>{% if row.excluded %}—{% else %}{{ row.account_number|default:"—" }}{% endif %}</td>
+          <td>{% if row.excluded %}—{% else %}{{ row.bank_name|default:"—" }}{% endif %}</td>
+          <td class="num">{% if row.excluded %}—{% else %}{{ row.amount|floatformat:"0" }}{% endif %}</td>
+          <td>{% if row.signature_present %}Yes{% else %}No{% endif %}</td>
+          <td>{% if row.excluded %}Excluded — {{ row.exclusion_reason|default:"no reason given" }}{% else %}For payment{% endif %}</td>
+        </tr>
+        {% endfor %}
+        <tr class="total">
+          <td colspan="7" class="num">Total for {{ sheet.paid_count }} payable attendee(s)</td>
+          <td class="num">{{ sheet.total_amount|floatformat:"0" }}</td>
+          <td colspan="2"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sign">
+      {% if sheet.finalized_by %}
+      Finalized by {{ sheet.finalized_by.user_name|default:"—" }} on {{ sheet.finalized_by.at }}.
+      {% else %}
+      <em>Draft — not yet finalized. Amounts and account details may still change.</em>
+      {% endif %}
+    </div>
+
+    <div class="notice">
+      Contains financial personal data. Access is restricted to the payments role; every view and export of this sheet is recorded in the audit log (W-REP-006).
+      Attendees who were not paid are retained with their exclusion reason so the sheet stays a complete account of the attendance session it was built from.
+    </div>
+  </body>
+</html>

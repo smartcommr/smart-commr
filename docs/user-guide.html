@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SMART CoMM-R — User Guide</title>
+<meta name="description" content="Task-oriented user guide to the SMART CoMM-R web platform." />
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: light dark;
+
+  /* Type: a system serif for headings (document authority, deliberately unlike
+     the product's sans chrome); system sans for reading; mono pulls real weight
+     because the guide is full of permission and geo codes. */
+  --serif: "Iowan Old Style", "Charter", "Bitstream Charter", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Palette taken from the app: its navy shell, its interactive blue, and the
+     two semantic hues its review-gate badges already use. */
+  --ground:      #f6f8fb;
+  --surface:     #ffffff;
+  --surface-alt: #eef2f7;
+  --ink:         #101822;
+  --ink-soft:    #3d4855;
+  --ink-mute:    #5a6575;
+  --rule:        #d8e0ea;
+  --rule-soft:   #e6ecf3;
+  --accent:      #2c6bd1;
+  --accent-soft: #eaf1fc;
+  --approved:    #2c7a57;
+  --approved-bg: #e8f4ee;
+  --caution:     #8f5e0d;
+  --caution-bg:  #fbf1de;
+  --shadow:      0 1px 2px rgba(16, 24, 34, .05), 0 8px 24px -16px rgba(16, 24, 34, .18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground:      #0d131b;
+    --surface:     #131b25;
+    --surface-alt: #182231;
+    --ink:         #e6ecf3;
+    --ink-soft:    #b7c2d0;
+    --ink-mute:    #8b98a8;
+    --rule:        #26313f;
+    --rule-soft:   #1d2734;
+    --accent:      #79aaf2;
+    --accent-soft: #16243a;
+    --approved:    #6cc39a;
+    --approved-bg: #10241c;
+    --caution:     #e0ac5c;
+    --caution-bg:  #251c0e;
+    --shadow:      0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .6);
+  }
+}
+
+/* The viewer's toggle must win over the media query, in both directions. */
+:root[data-theme="dark"] {
+  --ground: #0d131b; --surface: #131b25; --surface-alt: #182231;
+  --ink: #e6ecf3; --ink-soft: #b7c2d0; --ink-mute: #8b98a8;
+  --rule: #26313f; --rule-soft: #1d2734;
+  --accent: #79aaf2; --accent-soft: #16243a;
+  --approved: #6cc39a; --approved-bg: #10241c;
+  --caution: #e0ac5c; --caution-bg: #251c0e;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.6);
+}
+:root[data-theme="light"] {
+  --ground: #f6f8fb; --surface: #ffffff; --surface-alt: #eef2f7;
+  --ink: #101822; --ink-soft: #3d4855; --ink-mute: #5a6575;
+  --rule: #d8e0ea; --rule-soft: #e6ecf3;
+  --accent: #2c6bd1; --accent-soft: #eaf1fc;
+  --approved: #2c7a57; --approved-bg: #e8f4ee;
+  --caution: #8f5e0d; --caution-bg: #fbf1de;
+  --shadow: 0 1px 2px rgba(16,24,34,.05), 0 8px 24px -16px rgba(16,24,34,.18);
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+.masthead-inner {
+  max-width: 1180px; margin: 0 auto; padding: 2.4rem 1.5rem 2rem;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.eyebrow {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent);
+}
+.masthead h1 {
+  font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4.4vw, 2.9rem);
+  line-height: 1.1; margin: 0; letter-spacing: -.015em; text-wrap: balance;
+}
+.standfirst {
+  margin: 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.03rem;
+}
+
+.shell {
+  max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 6rem;
+  display: grid; grid-template-columns: 1fr; gap: 3rem;
+}
+@media (min-width: 1080px) {
+  .shell { grid-template-columns: 15rem minmax(0, 1fr); gap: 4rem; align-items: start; }
+  .rail { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; }
+}
+
+.rail { padding-top: 2.75rem; }
+.rail h2 {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-mute);
+  margin: 0 0 .85rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule);
+}
+.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .1rem; }
+.rail a {
+  display: grid; grid-template-columns: 1.6rem 1fr; gap: .35rem;
+  padding: .28rem .4rem; border-radius: 4px;
+  color: var(--ink-soft); text-decoration: none; font-size: .855rem; line-height: 1.35;
+}
+.rail a:hover { background: var(--surface-alt); color: var(--ink); }
+.rail a .n {
+  font-family: var(--mono); font-size: .74rem; color: var(--ink-mute);
+  font-variant-numeric: tabular-nums; text-align: right;
+}
+.rail a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.rail a.active .n { color: var(--accent); }
+.rail a:focus-visible, .doc a:focus-visible, .themer:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+.doc { min-width: 0; padding-top: 2.5rem; max-width: 72ch; }
+.doc > * { margin-inline: 0; }
+
+.doc h2 {
+  font-family: var(--serif); font-weight: 600; letter-spacing: -.01em;
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.2;
+  margin: 3.4rem 0 1.1rem; padding-top: 1.6rem; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: baseline;
+  text-wrap: balance; scroll-margin-top: 1.5rem;
+}
+.doc h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.doc h2 .secno {
+  font-family: var(--mono); font-size: .82rem; font-weight: 500;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+  transform: translateY(-.15em);
+}
+.doc h3 {
+  font-family: var(--sans); font-weight: 650; font-size: 1.06rem; letter-spacing: -.005em;
+  margin: 2.1rem 0 .6rem; color: var(--ink); scroll-margin-top: 1.5rem;
+}
+.doc h4 { font-size: .98rem; font-weight: 650; margin: 1.5rem 0 .4rem; }
+
+.doc p { margin: 0 0 1.05rem; }
+.doc a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+.doc ul, .doc ol { margin: 0 0 1.15rem; padding-left: 1.35rem; display: flex; flex-direction: column; gap: .42rem; }
+.doc li > ul, .doc li > ol { margin: .42rem 0 .1rem; }
+.doc li > p { margin: .5rem 0 0; }
+.doc li::marker { color: var(--ink-mute); }
+.doc ol > li::marker { font-family: var(--mono); font-size: .85em; }
+
+.doc code {
+  font-family: var(--mono); font-size: .855em;
+  background: var(--surface-alt); border: 1px solid var(--rule-soft);
+  padding: .08em .34em; border-radius: 3px;
+  /* Long identifiers (docs/integration-contract-v1.md) must be able to break on a
+     narrow screen rather than push the page sideways. */
+  overflow-wrap: anywhere;
+}
+.doc strong { font-weight: 650; color: var(--ink); }
+
+.doc hr { border: 0; border-top: 1px solid var(--rule-soft); margin: 2.5rem 0; }
+
+/* Tables carry a lot of this guide: roles x permissions, exports, trackers. */
+.table-wrap {
+  overflow-x: auto; margin: 0 0 1.4rem;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--surface);
+  box-shadow: var(--shadow);
+}
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+thead th {
+  text-align: left; font-family: var(--mono); font-weight: 500;
+  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-mute); background: var(--surface-alt);
+  padding: .62rem .85rem; border-bottom: 1px solid var(--rule); white-space: nowrap;
+}
+tbody td { padding: .68rem .85rem; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody td:first-child { color: var(--ink); }
+tbody code { overflow-wrap: anywhere; }
+
+/* Callouts mirror the app's own state language rather than decorating. */
+.callout {
+  margin: 0 0 1.4rem; padding: .95rem 1.1rem;
+  border-left: 3px solid var(--ink-mute); border-radius: 0 6px 6px 0;
+  background: var(--surface); color: var(--ink-soft);
+}
+.callout p { margin: 0; }
+.callout p + p { margin-top: .7rem; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.gate {
+  border-left-color: var(--approved); background: var(--approved-bg);
+  color: var(--ink); font-size: 1.05rem;
+}
+.callout.gate strong { color: var(--approved); }
+.callout.caution { border-left-color: var(--caution); background: var(--caution-bg); }
+.callout.caution strong { color: var(--caution); }
+
+.themer {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .5rem .7rem; border-radius: 999px; cursor: pointer;
+  background: var(--surface); color: var(--ink-mute);
+  border: 1px solid var(--rule); box-shadow: var(--shadow);
+}
+.themer:hover { color: var(--ink); }
+
+.colophon {
+  max-width: 1180px; margin: 0 auto; padding: 1.6rem 1.5rem 3rem;
+  border-top: 1px solid var(--rule); color: var(--ink-mute); font-size: .85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .rail, .themer { display: none; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .shell { display: block; max-width: none; padding: 0; }
+  .doc { max-width: none; }
+  .doc h2 { page-break-after: avoid; }
+  .table-wrap, .callout { page-break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="eyebrow">Web platform &middot; User guide</p>
+    <h1>SMART CoMM-R — User Guide</h1>
+    <p class="standfirst">A task-oriented guide to the web platform: what each screen is for, the order things have to happen in, and why the system says no when it says no.</p>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol><li><a href="#1-what-this-platform-is"><span class="n">1</span><span>What this platform is</span></a></li><li><a href="#2-five-concepts-that-explain-everything-else"><span class="n">2</span><span>Five concepts that explain everything else</span></a></li><li><a href="#3-signing-in"><span class="n">3</span><span>Signing in</span></a></li><li><a href="#4-roles-and-permissions"><span class="n">4</span><span>Roles and permissions</span></a></li><li><a href="#5-setting-up-a-new-instance--in-order"><span class="n">5</span><span>Setting up a new instance — in order</span></a></li><li><a href="#6-reference-data"><span class="n">6</span><span>Reference data</span></a></li><li><a href="#7-projects-and-communities"><span class="n">7</span><span>Projects and communities</span></a></li><li><a href="#8-the-community-hub--the-mobilization-tools"><span class="n">8</span><span>The community hub — the mobilization tools</span></a></li><li><a href="#9-detailed-implementation-plans-dip"><span class="n">9</span><span>Detailed Implementation Plans (DIP)</span></a></li><li><a href="#10-campaign-execution"><span class="n">10</span><span>Campaign execution</span></a></li><li><a href="#11-monitoring-trackers"><span class="n">11</span><span>Monitoring trackers</span></a></li><li><a href="#12-reviewing-submissions--the-gate"><span class="n">12</span><span>Reviewing submissions — the gate</span></a></li><li><a href="#13-dashboards"><span class="n">13</span><span>Dashboards</span></a></li><li><a href="#14-reports"><span class="n">14</span><span>Reports</span></a></li><li><a href="#15-payment-sheets"><span class="n">15</span><span>Payment sheets</span></a></li><li><a href="#16-competency-screenings"><span class="n">16</span><span>Competency screenings</span></a></li><li><a href="#17-programme-dissemination"><span class="n">17</span><span>Programme dissemination</span></a></li><li><a href="#18-terms-of-reference"><span class="n">18</span><span>Terms of Reference</span></a></li><li><a href="#19-integrations"><span class="n">19</span><span>Integrations</span></a></li><li><a href="#20-audit-explorer"><span class="n">20</span><span>Audit Explorer</span></a></li><li><a href="#21-exports-and-downloads"><span class="n">21</span><span>Exports and downloads</span></a></li><li><a href="#22-troubleshooting"><span class="n">22</span><span>Troubleshooting</span></a></li><li><a href="#23-not-available-yet"><span class="n">23</span><span>Not available yet</span></a></li></ol>
+  </nav>
+  <main class="doc">
+<p>This guide describes the platform as it actually behaves. Where a screen is a placeholder for a later phase, it says so.</p><p><strong>Companion documents.</strong> <code>docs/deployment.md</code> for installing and operating an instance; <code>docs/srd/</code> for the requirements the platform is built against; <code>docs/integration-contract-v1.md</code> for the machine-to-machine seam.</p>
+<h2 id="1-what-this-platform-is"><span class="secno" aria-hidden="true">1</span><span>What this platform is</span></h2>
+<p>SMART CoMM-R digitizes eHealth Africa's <strong>CoMM-R</strong> framework — <strong>Co</strong>mmunity <strong>M</strong>obilization, <strong>M</strong>onitoring and <strong>R</strong>eporting. The Mobilization component is the most complete; Monitoring and Reporting build on top of it.</p>
+<p>There are two halves:</p>
+<ul><li><strong>This web platform</strong> — planning, review, dashboards, reports, and all administration.</li><li><strong>A companion Android app</strong> — offline-first field capture. Field workers record tools on a handset with no connectivity and sync when they get signal.</li></ul>
+<p>The web platform is where field data becomes <strong>official</strong>. Nothing a field worker captures counts until somebody here reviews and approves it.</p>
+<h2 id="2-five-concepts-that-explain-everything-else"><span class="secno" aria-hidden="true">2</span><span>Five concepts that explain everything else</span></h2>
+<p>Read this section. Almost every "why can't I…" question is answered by one of these five.</p>
+<h3 id="21-the-hierarchy-project--community--tool-records">2.1 The hierarchy: project → community → tool records</h3>
+<p>A <strong>project</strong> is a programme of work (e.g. "Polio Outreach Kano"). It carries a programme type, optional start and end dates, and a status.</p>
+<p>A <strong>community</strong> is a mapped settlement inside a project. Everything substantive hangs off a community: its stakeholders, resources, needs, problems, plans, trackers, reports.</p>
+<p><strong>Geography is separate from projects.</strong> Country → State → LGA → Ward → Settlement lives in Reference Data and is shared by every project. A community <em>points at</em> a ward or settlement; it does not own it.</p>
+<h3 id="22-the-review-gate">2.2 The review gate</h3>
+<p>This is the single most important rule in the platform:</p>
+<blockquote class="callout gate"><p><strong>Dashboards, exports, prefill, and reports compute from <em>approved</em> records only.</strong></p></blockquote>
+<p>Field capture arrives in an <strong>operational pool</strong> and sits there until a reviewer approves or rejects it. Unapproved data is visible to reviewers but is excluded from every official number by design.</p>
+<p>You will see this everywhere:</p>
+<ul><li>Dashboards show an <strong>Approved Only</strong> badge, with an <strong>Operational</strong> toggle that switches to "Includes unreviewed" and re-labels itself so you can never mistake one for the other.</li><li>The community hub's Problem Analysis panel says, in as many words: <em>"Approve a mobile-captured Problem Analysis in the review queue to browse it here."</em></li><li>Report facts documents state: <em>"Unreviewed capture is excluded by design."</em></li></ul>
+<p>If a number looks too low, the first question is always: <strong>has it been approved?</strong></p>
+<h3 id="23-versions-not-edits">2.3 Versions, not edits</h3>
+<p>Several things are versioned rather than mutated, so history stays interpretable:</p>
+<div class="table-wrap"><table><thead><tr><th>Thing</th><th>Behaviour</th></tr></thead><tbody><tr><td><strong>Form schemas</strong></td><td>Published, never edited. A change publishes a new version. Old submissions keep the version they were captured against.</td></tr><tr><td><strong>Scoring weights</strong></td><td>Editing publishes a new version. Past assessments keep the version they were scored with.</td></tr><tr><td><strong>Report facts</strong></td><td>Assembled from approved records into a numbered <em>facts document</em> (v1, v2 …). If facts are reassembled after you started writing, the report tells you and offers <strong>Show what changed in v2</strong>.</td></tr><tr><td><strong>Terms of Reference</strong></td><td>Versioned; the current version number is shown on the page.</td></tr><tr><td><strong>Reference data codes</strong></td><td>An item's <code>code</code> becomes immutable once anything references it. Relabel freely; the code is the contract.</td></tr></tbody></table></div>
+<p>A report approved against facts v1 keeps saying "approved against facts v1" even after facts move to v2. That is provenance working, not a bug.</p>
+<h3 id="24-geo-scoping">2.4 Geo scoping</h3>
+<p>A user can be scoped to states, LGAs, wards, or projects. Every list they see is filtered to their scope. An unscoped user, and any superuser, sees everything.</p>
+<p>Scoping is enforced <strong>server-side in the service layer</strong>, not just hidden in the UI.</p>
+<h3 id="25-everything-is-audited">2.5 Everything is audited</h3>
+<p>Every write, review, export, and login lands in an append-only log, browsable in <strong>Settings → Audit Log</strong>. Even a superuser's implicit access is recorded — as its own <code>Superuser Bypass</code> action. Spreadsheet imports record the file's name and SHA-256.</p>
+<h2 id="3-signing-in"><span class="secno" aria-hidden="true">3</span><span>Signing in</span></h2>
+<ol><li>Open the instance URL. You land on <strong>Sign in</strong>.</li><li>Enter email and password. Forgotten password → <strong>Forgot your password?</strong> sends a reset link.</li><li>On the very first sign-in of a brand-new instance you are sent to <strong>Set up your organization</strong> (see §5).</li></ol>
+<p><strong>About your session.</strong> The access token lives in memory only and is short-lived; a rotating refresh token lives in an httpOnly cookie. In practice: a page refresh keeps you signed in, closing the browser eventually signs you out, and the app silently renews your token in the background.</p>
+<p><strong>Downloads.</strong> Because the token is held in memory, exports are fetched by the application rather than as plain links. Always use the in-app export buttons — copying a file URL into a new tab will fail with "unauthorized".</p>
+<h2 id="4-roles-and-permissions"><span class="secno" aria-hidden="true">4</span><span>Roles and permissions</span></h2>
+<p>A <strong>role</strong> is a bundle of permissions. Users get roles in <strong>Settings → Users</strong>; roles are defined in <strong>Settings → Roles</strong>. A user may hold several.</p>
+<h3 id="seeded-system-roles">Seeded system roles</h3>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Permissions</th></tr></thead><tbody><tr><td><strong>Instance Super Admin</strong></td><td>Everything: <code>manage_users</code>, <code>manage_roles</code>, <code>manage_reference_data</code>, <code>manage_organization</code>, <code>manage_projects</code>, <code>manage_forms</code>, <code>manage_tor</code>, <code>edit_community_mapping</code>, <code>review_submissions</code>, <code>manage_reports</code>, <code>approve_reports</code>, <code>manage_payments</code>, <code>manage_integrations</code>, <code>view_dashboards</code>, <code>view_audit</code>, <code>view_pii</code></td></tr><tr><td><strong>Programme Manager</strong></td><td><code>manage_projects</code>, <code>manage_organization</code>, <code>manage_forms</code>, <code>manage_tor</code>, <code>edit_community_mapping</code>, <code>review_submissions</code>, <code>manage_monitoring</code>, <code>manage_reports</code>, <code>approve_reports</code>, <code>view_dashboards</code>, <code>view_pii</code></td></tr><tr><td><strong>Supervisor / Monitor</strong></td><td><code>edit_community_mapping</code>, <code>review_submissions</code>, <code>manage_monitoring</code>, <code>manage_reports</code>, <code>view_dashboards</code>, <code>view_pii</code></td></tr><tr><td><strong>Donor / Observer</strong></td><td><code>view_dashboards</code> only — PII-free by construction</td></tr><tr><td><strong>Field Worker (CSO)</strong></td><td>No web permissions. This is the mobile capture role.</td></tr></tbody></table></div>
+<p>System roles can be edited but not deleted. Roles you create yourself can be deleted once no user holds them.</p>
+<h3 id="permissions-worth-calling-out">Permissions worth calling out</h3>
+<ul><li><strong><code>manage_payments</code></strong> is the only permission that can see unmasked bank account numbers or export a payment sheet. Everyone else sees them masked.</li><li><strong><code>view_pii</code></strong> governs personal data on screenings and stakeholders. The Donor/Observer role deliberately lacks it.</li><li><strong><code>review_submissions</code></strong> is what puts the <strong>Reviews</strong> tab on a project.</li><li><strong><code>manage_integrations</code></strong> lets you mint machine tokens. It grants no data of its own — it lets you delegate a <em>narrower</em> slice of your existing scope to a machine.</li></ul>
+<blockquote class="callout note"><p><strong>Note on superusers.</strong> A Django superuser passes every permission check by bypass, but holds no role. The Home page's "Your access" panel reads "No permissions assigned yet." for such an account, which is misleading — assign the <em>Instance Super Admin</em> role to see an accurate list.</p></blockquote>
+<h2 id="5-setting-up-a-new-instance--in-order"><span class="secno" aria-hidden="true">5</span><span>Setting up a new instance — in order</span></h2>
+<p>The order matters: later steps depend on earlier ones.</p>
+<h3 id="step-1--organization">Step 1 — Organization</h3>
+<p><strong>Set up your organization</strong> appears automatically on first sign-in. Enter the organization name and save. That unlocks the rest of the platform.</p>
+<p>Then, at your leisure, <strong>Settings → Organization</strong>:</p>
+<ul><li>Upload a logo (PNG or JPEG, ≤ 2 MB) — it appears on exported documents.</li><li>Work through the <strong>Government Recognition compliance</strong> checklist: <strong>18 elements</strong> covering acronym, registration number, date and type, Board of Trustees, executive leadership, governance documents, organogram, regulatory authorities, and more. The page shows a live count and percentage (e.g. <code>2/18 · 11%</code>). Partial completion is fine.<p>Each element takes free text <strong>and supporting documents</strong> — its <em>means of verification</em>. Click an element, enter the detail, attach the evidence, and save. The logo counts as one of the 18.</p></li></ul>
+<h3 id="step-2--reference-data">Step 2 — Reference data</h3>
+<p>Load geography and vocabularies before anything else, because every dropdown in the platform reads from here. See §6 — this is the step with the most work in it.</p>
+<h3 id="step-3--roles">Step 3 — Roles</h3>
+<p><strong>Settings → Roles.</strong> The five system roles above are seeded. Create additional roles if your organization's structure needs them.</p>
+<h3 id="step-4--users">Step 4 — Users</h3>
+<p><strong>Settings → Users → Invite user.</strong> Assign roles, and geo scope where the person should only see part of the country.</p>
+<h3 id="step-5--forms">Step 5 — Forms</h3>
+<p><strong>Settings → Forms</strong> lists the published form schemas the mobile app renders. It is <strong>read-only</strong> in the UI — schemas are published as part of a release, not authored here. Confirm the tools you expect are present and note their versions.</p>
+<h3 id="step-6--scoring-weights">Step 6 — Scoring weights</h3>
+<p><strong>Settings → Scoring Weights</strong> sets the needs-deficit weights used by Needs &amp; Priorities. Confirm them with your programme team <em>before</em> assessments start, because changing them publishes a new version and past assessments keep the old one.</p>
+<h3 id="step-7--projects">Step 7 — Projects</h3>
+<p><strong>Projects → Create project.</strong> Now you can start mapping communities.</p>
+<h2 id="6-reference-data"><span class="secno" aria-hidden="true">6</span><span>Reference data</span></h2>
+<p><strong>Settings → Reference Data.</strong> Three tabs: <strong>Option Lists</strong>, <strong>Geography</strong>, <strong>Registries</strong>.</p>
+<p>Every entry everywhere shares the same shape: a <strong>code</strong>, an English name, an optional Hausa name, an <strong>active</strong> flag, and a <strong>sort order</strong>.</p>
+<h3 id="61-codes">6.1 Codes</h3>
+<p>The <code>code</code> is the machine-readable identity. It is what submissions store, what exports carry, and what external systems (the DHIS2 middleware) key their crosswalks on. Labels are for humans and can change; <strong>codes are the contract</strong>.</p>
+<p>You may leave <code>code</code> blank when creating an entry — the platform derives one from the name:</p>
+<ul><li>Geography: prefixed with the parent's code, e.g. a ward named <em>"Ajingi Test Ward"</em> under LGA <code>NG020001</code> becomes <code>NG020001-AJINGI-TEST-WARD</code>. The prefix makes it globally unique and visibly locally-minted, so it can never be confused with a code from the vendored national dataset.</li><li>Registries: the slug alone, in the same style, e.g. <code>CORPORATE-AFFAIRS-COMMISSION</code>.</li><li>Option items: <code>lower_snake_case</code>, e.g. <em>"Open Defecation"</em> becomes <code>open_defecation</code> — the convention every seeded vocabulary already uses, so your own additions are indistinguishable from the ones that shipped.</li><li>A collision gets a numeric suffix, after the same separator: <code>…-2</code> / <code>…_2</code>.</li></ul>
+<blockquote class="callout note"><p>Items added before this convention landed keep the codes they were given (<code>OPEN-DEFECATION</code>). Codes are the contract — devices have cached them and submissions may already reference them — so nothing rewrites them retroactively. Relabel freely; if a legacy spelling bothers you and the item shows <strong>0 refs</strong>, delete it and re-add it.</p></blockquote>
+<p>If you type a code yourself, it is used verbatim — and a duplicate is an error, never silently renamed.</p>
+<h3 id="62-sort-order">6.2 Sort order</h3>
+<p><code>sort_order</code> controls the order entries appear in dropdowns: ascending, ties broken alphabetically by English name. <strong>Leave it blank</strong> unless you want specific entries pinned to the top — everything then sits at 0 and sorts alphabetically. Gaps and duplicates are fine; <code>10, 20, 30</code> leaves room to insert later.</p>
+<blockquote class="callout note"><p>Note: for geography and registries, the import spreadsheet is currently the only place to set <code>sort_order</code>. Only option items have a drag-to-reorder control.</p></blockquote>
+<h3 id="63-deactivate-dont-delete">6.3 Deactivate, don't delete</h3>
+<p>An entry that anything references cannot be hard-deleted — <strong>deactivate</strong> it instead. It stops appearing in dropdowns but existing records keep resolving. The table shows a referenced count so you can tell which entries are safe to remove. Entries marked <strong>System</strong> are relabel-only: they cannot be deactivated or deleted, because scoring and structure depend on them.</p>
+<h3 id="64-geography">6.4 Geography</h3>
+<p>Four linked columns: <strong>States → LGAs → Wards → Settlements</strong>. Click a state to load its LGAs, and so on.</p>
+<p>Nigeria's 36 states + FCT (37 level-1 areas) and all 774 LGAs are seeded at install, from Open Admin Data's Nigeria Administrative Divisions dataset (CC-BY-4.0) — so the codes are that dataset's stable IDs, e.g. <code>NG020001</code>. <strong>Wards and settlements are not seeded</strong> — they are yours to load, and there are two ways.</p>
+<p><strong>Adding one at a time.</strong> With an LGA selected, click <strong>+ Ward</strong>, type the name, press Add. Same pattern for settlements under a selected ward. A code is derived for you.</p>
+<p><strong>Loading many — the spreadsheet route.</strong> This is the practical path for real data.</p>
+<ol><li>Select the state (for wards) or the LGA (for settlements) you are loading, so the template comes back scoped to it.</li><li>Click <strong>Import wards</strong> (or <strong>Import settlements</strong>) → <strong>Download template (.xlsx)</strong>.</li><li>Open the workbook. It has two sheets: The parent-code column carries a <strong>dropdown</strong> sourced from the second sheet, so you pick a real code instead of guessing one.<ul><li><strong><code>wards</code></strong> (or <code>settlements</code>) — the sheet you fill in. Columns: <code>lga_code</code> (or <code>ward_code</code>), <code>code</code>, <code>name_en</code>, <code>name_ha</code>, <code>sort_order</code>.</li><li><strong><code>lga_codes</code></strong> (or <code>ward_codes</code>) — every valid parent code with its name and parent, for reference.</li></ul></li><li>Fill in one row per ward. <code>name_en</code> is required; leave <code>code</code> blank to have one derived; <code>name_ha</code> and <code>sort_order</code> are optional.</li><li>Save, then <strong>Choose file…</strong> and select it.</li><li><strong>Validate (dry run)</strong> — nothing is written. You get <code>N valid · M error(s)</code> with a row-by-row list, and a <strong>Download errors</strong> button that gives you the list as CSV.</li><li>Fix the flagged rows and re-validate until clean, then <strong>Import</strong>.</li></ol>
+<p><strong>Import is all-or-nothing.</strong> A commit with any error writes nothing. The <strong>Import</strong> button stays disabled until a dry run comes back clean.</p>
+<p><code>.csv</code> is also accepted, UTF-8. <code>.xls</code> (the pre-2007 binary format) is not — re-save as <code>.xlsx</code>.</p>
+<h3 id="65-registries">6.5 Registries</h3>
+<p>Three flat registries, each on its own sub-tab:</p>
+<div class="table-wrap"><table><thead><tr><th>Registry</th><th>Its own columns</th></tr></thead><tbody><tr><td><strong>Regulatory Authorities</strong></td><td><code>acronym</code></td></tr><tr><td><strong>Organizations</strong></td><td><code>acronym</code></td></tr><tr><td><strong>Health Facilities</strong></td><td><code>facility_type</code>, and an optional <code>lga_code</code></td></tr></tbody></table></div>
+<p><strong>Add entry</strong> creates one by hand. <strong>Import</strong> works exactly like geography: download the template, fill it, dry-run, commit. The Health Facilities template carries the <code>lga_codes</code> reference sheet and a dropdown on its <code>lga_code</code> column, since a facility sits in an LGA. That column is optional — leave it blank and the facility is simply unassigned; put an unknown code in it and you get a row error.</p>
+<p>Registry codes are unique <strong>across the whole registry</strong>, not per parent.</p>
+<h3 id="66-option-lists">6.6 Option Lists</h3>
+<p>The vocabularies behind every dropdown in the tools — 58 lists are seeded from SRD Appendix A. Select a list to see its items with their codes, referenced counts, and active state. You can add items, relabel them, toggle active, and drag rows to reorder.</p>
+<p><strong>An item's code is immutable once a submission references it</strong>, and system items are relabel-only. Submissions store the code, not the label — which is exactly why you can fix a typo in a label without breaking historical data.</p>
+<h2 id="7-projects-and-communities"><span class="secno" aria-hidden="true">7</span><span>Projects and communities</span></h2>
+<h3 id="projects">Projects</h3>
+<p><strong>Projects</strong> lists every project with its status and community count. <strong>Create project</strong> to add one. Opening a project gives you five tabs:</p>
+<p><strong>Overview · Communities · DIP · Campaign · Reviews</strong></p>
+<p>(<em>Reviews</em> only appears if you hold <code>review_submissions</code>.)</p>
+<p><strong>Overview</strong> is the project-scoped dashboard — the same widgets as the global Dashboards page, filtered to this project.</p>
+<h3 id="communities">Communities</h3>
+<p><strong>Communities</strong> tab → <strong>Map community</strong> to add one. You will need its geography (state → LGA → ward → settlement), estimated population, accessibility, and GPS if you have it.</p>
+<p>The table shows settlement, population, accessibility and volunteer count, with summary tiles above and an <strong>Export</strong> button. Click a row to open the <strong>community hub</strong>.</p>
+<blockquote class="callout note"><p><strong>When filling in cascading geography</strong>, pick each level in order — state, then LGA, then ward. Changing a parent resets its children.</p></blockquote>
+<h2 id="8-the-community-hub--the-mobilization-tools"><span class="secno" aria-hidden="true">8</span><span>The community hub — the mobilization tools</span></h2>
+<p>The community hub is where the CoMM-R tools live. Ten tabs:</p>
+<h3 id="profile">Profile</h3>
+<p>Settlement, estimated population, accessibility, security situation, volunteer count, GPS. Below: <strong>Gatekeepers &amp; influencers</strong> and <strong>CBOs / FBOs</strong>.</p>
+<h3 id="stakeholders">Stakeholders</h3>
+<p>The stakeholder register. Filter by quadrant (<strong>All · Keep Satisfied · Key Players · Monitor · Keep Informed</strong>). Each row carries name, role, influence, interest and its computed quadrant, with inline <strong>Edit</strong> and delete.</p>
+<ul><li><strong>Add stakeholder</strong> to capture one on the web.</li><li><strong>Export</strong> for the data; <strong>Analysis PDF</strong> for the narrative document.</li></ul>
+<h3 id="matrix">Matrix</h3>
+<p>The influence/interest 2×2, rendered from the register — Key Players (high/high), Keep Satisfied (high/low), Keep Informed (low/high), Monitor (low/low). Export as <strong>JPEG</strong> or <strong>PDF</strong>. The matrix renders on a light canvas so it prints and pastes cleanly, even when the app is in dark mode.</p>
+<h3 id="resources">Resources</h3>
+<p>The community resource inventory. Filter by <strong>status</strong> (functional / non-functional) and <strong>availability</strong>. Summary chips count each. <strong>Export</strong> for the list.</p>
+<h3 id="needs--priorities">Needs &amp; Priorities</h3>
+<p>Each assessment row shows the date, the top priority, the <strong>weight-set version</strong> it was scored against, and its source (Web or Mobile). Below, the prioritized needs.</p>
+<p>The weight-set column is the important one: it tells you which version of the scoring weights produced these numbers.</p>
+<h3 id="problems">Problems</h3>
+<p>Two panels: the <strong>Problem tree</strong> and <strong>Problem analysis</strong>, the latter filterable by category and priority with an <strong>Export</strong>.</p>
+<p>Problem Analysis is mobile-captured. If the panel is empty, the reason is stated on screen: approve one in the review queue and it appears here.</p>
+<h3 id="plans">Plans</h3>
+<p>Seven plan families, each with its own sub-tab and a status of <strong>Draft</strong> or <strong>Final</strong>:</p>
+<p><strong>Action · Deployment · Communication · Resource mobilization · Advocacy · Transition · Sustainability</strong></p>
+<p><strong>Overview</strong> summarises all seven with row counts and statuses. Each family is a spreadsheet-style grid — for Action: activity, objective, responsible person/team, resources needed, partners/stakeholders, timeline, expected outcome.</p>
+<p>Working in a plan:</p>
+<ul><li><strong>Add row</strong> appends a row; edit cells in place.</li><li>Status chips count <strong>Planned / Ongoing / Completed</strong>.</li><li><strong>Save draft</strong> keeps working. <strong>Finalize</strong> marks the plan Final — the state dashboards count as "plans finalized".</li><li><strong>Export</strong> for the data, <strong>PDF</strong> for the document.</li></ul>
+<p>Grid columns are schema-driven, so eHA can adjust them without a database migration.</p>
+<h3 id="monitoring">Monitoring</h3>
+<p>The living trackers for this community — see §11.</p>
+<h3 id="reports">Reports</h3>
+<p>Weekly reports for this community. Figures come from its <strong>approved</strong> records for the chosen week. <strong>New weekly report</strong> to start one.</p>
+<h3 id="activity">Activity</h3>
+<p>A placeholder: <em>"This tool arrives in a later phase of the rollout."</em></p>
+<h2 id="9-detailed-implementation-plans-dip"><span class="secno" aria-hidden="true">9</span><span>Detailed Implementation Plans (DIP)</span></h2>
+<p><strong>Project → DIP</strong> lists the DIPs with round, team, day count, status and sign-off count. <strong>New DIP</strong> creates one. Click a row to open the planner.</p>
+<p>The planner has three tabs:</p>
+<ul><li><strong>Day plans</strong> — a day selector on the left (Day 1, Day 2 …), and for the selected day: date, settlement/area, distance from the team meeting point, estimated travel time, transport, start/via/end landmarks, team meeting point, households planned, vaccine doses required, vials given, safety boxes, and more.</li><li><strong>Place listing</strong> — settlement by settlement: Islamic, Quranic, Nursery, Primary, Market, visit timing, target.</li><li><strong>Catchment map</strong> — an attached catchment-area map, if one has been uploaded.</li></ul>
+<p><strong>Sign-off.</strong> Pick a role (Team Supervisor, Group Supervisor, WFP) and click <strong>Sign off</strong>. Sign-offs accumulate against the DIP.</p>
+<p><strong>Export Excel</strong> produces the eHA-format DIP workbook: the organization header, the transposed day grid (each field is a row, Day 1..N are columns), sign-offs, the catchment map placeholder and the place listing.</p>
+<p>An <strong>Approved</strong> DIP is read-only. Its day plans are also what gates campaign capture — field teams can only tally against an approved DIP day.</p>
+<h2 id="10-campaign-execution"><span class="secno" aria-hidden="true">10</span><span>Campaign execution</span></h2>
+<p><strong>Project → Campaign.</strong> Approved house-to-house tallies and non-compliance revisits for this project, set against their DIP day plans. Three tabs:</p>
+<ul><li><strong>Tally sheets</strong> — date, settlement, team, households, immunized, coverage %, revisits pending, sign-offs.</li><li><strong>Non-compliance</strong> — households, children absent, non-compliant, resolved, pending, and the reasons recorded (e.g. refusal, travelled).</li><li><strong>Plan vs actual</strong> — the accountability view. Per DIP day: households planned versus visited, the <strong>variance</strong> (coloured when short), vials given/used, children immunized. Days with no tally yet are badged <strong>No Tally</strong> rather than shown as zero, so a missing return never reads as a failed one.</li></ul>
+<p>Everything here is approved data only.</p>
+<h2 id="11-monitoring-trackers"><span class="secno" aria-hidden="true">11</span><span>Monitoring trackers</span></h2>
+<p>Available from the community hub's <strong>Monitoring</strong> tab. Four living trackers:</p>
+<div class="table-wrap"><table><thead><tr><th>Tracker</th><th>What it tracks</th></tr></thead><tbody><tr><td><strong>Implementation</strong></td><td>Activities from finalized plans, carried forward as they progress</td></tr><tr><td><strong>Supervision</strong></td><td>Supervision visit checklists</td></tr><tr><td><strong>Transition</strong></td><td>Transition-phase activities</td></tr><tr><td><strong>Attendance</strong></td><td>Attendance sessions and their participants</td></tr></tbody></table></div>
+<p>These are <strong>living</strong> documents: rows are updated in place as work progresses rather than re-submitted. Status chips count <strong>Planned / Ongoing / Completed</strong>, and <strong>Add row</strong> adds to the tracker.</p>
+<p>The Implementation tracker seeds itself from finalized plan activities — if it says <em>"No finalized source activities to seed yet"</em>, finalize the relevant plan first.</p>
+<p>Attendance sessions feed payment sheets (§15).</p>
+<h2 id="12-reviewing-submissions--the-gate"><span class="secno" aria-hidden="true">12</span><span>Reviewing submissions — the gate</span></h2>
+<p><strong>Project → Reviews.</strong> Requires <code>review_submissions</code>.</p>
+<p>Three tabs — <strong>All open · Awaiting review · Under review</strong> — plus a <strong>Filter by tool code</strong> box. The queue lists tool, community, submitted by, state and received time.</p>
+<p>The reviewing loop:</p>
+<ol><li>Open a submission. You see the captured payload rendered against the form schema version it was captured with.</li><li><strong>Approve</strong> — the record becomes official. It now counts in dashboards, becomes available to exports and prefill, and appears in its community hub tab.</li><li><strong>Reject</strong> — send it back with a reason. The reason reaches the field worker's device in plain language on their next sync.</li></ol>
+<p>Corrections from the field that supersede an earlier record are linked to what they replace, so the chain stays auditable.</p>
+<p>Every review action is audited with actor, timestamp and IP.</p>
+<blockquote class="callout caution"><p><strong>Known issue — submissions with no project anchor.</strong> The review queue is scoped by project. A submission that arrives without a project anchor is stored with an empty project and is therefore <strong>not visible in any project's queue</strong>, so it can never be approved. It stays out of official figures (which is correct) but nothing surfaces that it is stuck. Only the two campaign tools (<code>rep07_tally</code>, <code>rep06_noncompliance</code>) derive their project automatically from the payload today. If field records seem to vanish after a successful sync, check for submissions with a null project directly before assuming they were never sent.</p></blockquote>
+<h2 id="13-dashboards"><span class="secno" aria-hidden="true">13</span><span>Dashboards</span></h2>
+<p><strong>Dashboards</strong> (needs <code>view_dashboards</code>). Pick a project from the selector top-right.</p>
+<h3 id="filters">Filters</h3>
+<p>One row above everything, scoping every widget below:</p>
+<ul><li>Presets: <strong>All time · Last 30 days · Last 90 days · Last 12 months · Year to date</strong>, or a custom <strong>From</strong>/<strong>To</strong> range.</li><li>Interval for the time series: <strong>Day · Week · Month</strong>.</li><li><strong>Operational</strong> checkbox with a live badge: <strong>Approved only</strong> (green) flips to <strong>Includes unreviewed</strong> (amber).</li></ul>
+<h3 id="sections">Sections</h3>
+<p><strong>Mobilization</strong> — headline tiles (communities mapped, assessed, prioritized, stakeholders, plans finalized, DIP approved, screenings); <strong>Activity over time</strong> with a per-series legend you can click to toggle and a <strong>Cumulative</strong> option; <strong>Coverage funnel</strong> (mapped → assessed → prioritized); <strong>Stakeholders by quadrant</strong>; <strong>Plans finalized</strong> by family; <strong>Community resources</strong> functional vs non-functional; <strong>DIP micro-plans</strong>.</p>
+<p><strong>Monitoring</strong> — tracker rows ongoing/completed, open follow-ups, supervision visits, attendance sessions, attendees recorded.</p>
+<p><strong>Campaign execution</strong> — approved tallies, households visited, children immunized, coverage %, zero-dose, out-of-house, revisits pending, AFP cases seen; children immunized by settlement and by team; vaccine accountability (received / used / returned / balance); non-compliance and revisits.</p>
+<h3 id="provenance--tracing-a-number">Provenance — tracing a number</h3>
+<p>Click a <strong>Stakeholders by quadrant</strong> tile or a <strong>DIP by status</strong> tile and a provenance panel opens beneath the charts:</p>
+<blockquote class="callout note"><p><em>Provenance — Key players (12 records). Computed from 12 approved <code>mobilization.Stakeholder</code> record(s).</em></p></blockquote>
+<p>It lists the contributing record IDs and offers <strong>Trace in Audit Explorer</strong>. This is how you answer "where did this number come from?" in a review meeting.</p>
+<blockquote class="callout note"><p>Note: the page description says "Click any number to trace its contributing records", but only the quadrant and DIP-status tiles are wired to the provenance panel today. The seven headline tiles at the top are display-only.</p></blockquote>
+<h2 id="14-reports"><span class="secno" aria-hidden="true">14</span><span>Reports</span></h2>
+<p><strong>Reports.</strong> Narrative reports whose figures come from approved records only. Two tabs: <strong>Studio</strong> (drafting) and <strong>Official pool</strong> (approved).</p>
+<h3 id="templates">Templates</h3>
+<div class="table-wrap"><table><thead><tr><th>Template</th><th>Contents</th></tr></thead><tbody><tr><td><strong>Weekly Report</strong></td><td>A week's activities, targets vs achieved, feedback, next-week recommendations</td></tr><tr><td><strong>Activity Report</strong></td><td>One tracked implementation activity: header, budget vs spent, GESI participants, narrative</td></tr><tr><td><strong>Monthly Narrative Report</strong></td><td>The month's activities, target vs achievement, five-part narrative</td></tr><tr><td><strong>Program Handover Form</strong></td><td>Transition closure: key objectives, deliverables grid, both signatories' acknowledgement</td></tr></tbody></table></div>
+<p>The instances table shows period, project, state (<strong>Drafting</strong> / <strong>Approved</strong>), the <strong>facts version</strong>, flag count and author.</p>
+<h3 id="writing-one">Writing one</h3>
+<ol><li><strong>New weekly report</strong> (or pick a template, then create). Choose project and period.</li><li>The platform <strong>assembles a facts document</strong> from approved records for that period and numbers it (v1, v2 …). The panel states plainly: <em>"Assembled from approved records for &lt;period&gt;. Unreviewed capture is excluded by design."</em></li><li><strong>Figures</strong> are prefilled from the facts. Editing a target, achieved figure or participant count <strong>requires a justification</strong>, and the original value is kept for provenance.</li><li>Write the prose sections. Sidebar panels show locations covered, planned target and target achieved.</li><li><strong>Submit</strong>, then <strong>sign off</strong> to approve. Approval is blocked until the facts document is ready and any flagged number is resolved — and the reason is always stated on screen rather than left to guesswork.</li><li>Approved reports move to the <strong>Official pool</strong>, become read-only, and can be exported as PDF.</li></ol>
+<h3 id="facts-drift">Facts drift</h3>
+<p>If facts are reassembled after your report was approved — because more records got approved in the meantime — the report keeps its approved version and shows <strong>Show what changed in v2</strong>. Nothing is rewritten behind your back.</p>
+<h3 id="the-ai-drafting-affordance">The AI drafting affordance</h3>
+<p>If the optional AI tier is enabled on your instance, a <strong>draft from the facts</strong> button appears. It writes a first draft from the facts document only. It is off by default (<code>AI_TIER=none</code>), and when off the affordance simply is not there — nothing else changes. An AI draft is a starting point; you remain the author, and approval is still yours.</p>
+<h2 id="15-payment-sheets"><span class="secno" aria-hidden="true">15</span><span>Payment sheets</span></h2>
+<p><strong>Payment Sheets</strong> (needs <code>manage_payments</code>). Participant disbursement sheets, prefilled from a <strong>committed attendance session</strong>.</p>
+<p>The page states its own rules up front: account numbers are masked for every role except this one, an attendee who is not paid is <strong>excluded with a reason</strong> rather than removed, and finalizing freezes the sheet as the disbursement record.</p>
+<h3 id="working-a-sheet">Working a sheet</h3>
+<ol><li><strong>New from session</strong> — pick a committed attendance session. Attendees are prefilled. A sheet may also arrive <strong>from the field</strong>: typed on a handset, or photographed at the venue for finance to transcribe (below).</li><li>Fill each payable row: account name, a <strong>10-digit NUBAN</strong>, bank, amount. Tick the signature box as each participant signs.</li><li>To exclude someone, exclude them <strong>with a reason</strong> — never delete the row. The count of excluded attendees stays visible.</li><li><strong>Finalize</strong> freezes the sheet. It is blocked until every payable row is complete, and the blocker is spelled out: <em>"3 payable rows still need an account name, a 10-digit NUBAN, a bank and an amount before this sheet can be finalized."</em></li><li>Export as <strong>XLSX</strong> or <strong>PDF</strong>.</li></ol>
+<p>Tabs filter <strong>All / Drafts / Finalized</strong>. Every view and every export of a sheet is audited — this is financial personal data.</p>
+<h3 id="transcribing-a-photographed-sheet">Transcribing a photographed sheet</h3>
+<p>A sheet photographed at a venue waits in <strong>Pending paper sheets</strong> above the sheet list. Open it and the photographs sit beside the grid.</p>
+<p><strong>A sheet is usually more than one page.</strong> A real disbursement runs to continuation sheets — the Dambam WDC deployment is 160 payees over sixteen of them — so a bundle is handed in and reviewed as <strong>one</strong> record: one grid running 1 → 160, one commit, one payment sheet.</p>
+<ul><li>The <strong>page rail</strong> above the image steps through the pages, and each shows how many rows came off it. Clicking a row in the grid brings up that row's page, so you are always checking a number against the photograph it was read from.</li><li><strong>Add pages</strong> appends a page found later, or one a handset could not upload before the signal went. <strong>Re-photograph</strong> replaces a single page — only that page's rows are re-read, and your corrections on every other page stay. <strong>Remove</strong> drops a page photographed twice.</li><li><strong>Check every row</strong>, not just the flagged ones. The commit is refused by the server until you have, and it says what is left. A confidently misread digit carries no flag, which is the whole reason the review exists.</li><li>Watch the <strong>serial numbers</strong>. If the sheet numbers its rows, the platform checks they run on across the pages and tells you when they do not: a page that starts too high is a page missing from the bundle, and one that starts too low is a page photographed twice. On forms that print no totals — which is most of them — this is the only check that a page has not gone astray.</li><li>Where the sheet prints a <strong>payee count</strong> or a <strong>naira total</strong>, type them in. The running sum sits beside the total, and a disagreement is the only thing that catches ₦4,500 read as ₦45,000 in a row that is otherwise perfectly valid.</li><li>A photograph nobody can read should be <strong>rejected with a reason</strong>, which asks the officer to re-shoot it. No sheet is created.</li></ul>
+<p>Committing runs the same attendance check a field-filed sheet goes through: the payees must be on the attendance for that activity. Matched, the sheet becomes a draft; if the attendance has not arrived yet, the sheet is <strong>held</strong> and checked again automatically when it does.</p>
+<h2 id="16-competency-screenings"><span class="secno" aria-hidden="true">16</span><span>Competency screenings</span></h2>
+<p><strong>Screenings.</strong> Core competency screenings captured on the web or synced and approved from mobile.</p>
+<p>Summary tiles: total screened, by qualification, by LGA, by experience band. Filters for state, LGA, ward, qualification, language, experience, plus free-text search over name and phone. The table shows each screenee with their <strong>Source</strong> (Web or Mobile).</p>
+<p><strong>New screening</strong> captures one here; <strong>Export</strong> downloads the filtered set.</p>
+<p>Phone numbers are validated as 11-digit Nigerian numbers (e.g. <code>08012345678</code>) on both the web form and, from <code>mob02_screening</code> <strong>v2</strong>, on the handset. A device still on v1 will let a malformed number be captured offline; the server rejects it on sync and the field worker sees the rule on their next pull. Screenings already captured under v1 keep their numbers — tightening a rule never rewrites history.</p>
+<h2 id="17-programme-dissemination"><span class="secno" aria-hidden="true">17</span><span>Programme dissemination</span></h2>
+<p><strong>Dissemination.</strong> The living dissemination checklist: add activities, then update status and comments inline as they progress. Status chips count <strong>Planned / Ongoing / Completed</strong>. <strong>New checklist</strong> creates one; <strong>Add activity</strong> adds rows.</p>
+<blockquote class="callout note"><p>Note: checklist cards currently render without a visible title, so several checklists on one page look identical. Until that is addressed, keep the number of open checklists small, or distinguish them by their activities.</p></blockquote>
+<h2 id="18-terms-of-reference"><span class="secno" aria-hidden="true">18</span><span>Terms of Reference</span></h2>
+<p><strong>Terms of Reference.</strong> The Community Mobilizer ToR: position title, employment type, reporting line, and key responsibilities (House-to-House Mobilization, Tracking Missed Children, Inter-Personal Communication, Routine Immunization, Community Engagement, Disease Surveillance).</p>
+<p><strong>Edit</strong> revises it — which publishes a <strong>new version</strong>, shown under the title. <strong>Export PDF</strong> produces the signable document.</p>
+<h2 id="19-integrations"><span class="secno" aria-hidden="true">19</span><span>Integrations</span></h2>
+<p><strong>Settings → Integrations</strong> (needs <code>manage_integrations</code>). Machine access to this instance. Three tabs:</p>
+<ul><li><strong>Tokens</strong> — scoped API tokens for external consumers such as the DHIS2 middleware or a BI tool. <strong>Issue token</strong> mints one; the table shows what each token <em>acts as</em>, its scopes, last use and status. A token can only ever carry a <strong>narrower</strong> slice of the issuing user's scope.</li><li><strong>Webhooks</strong> — outbound notifications fired on approval events. A dead endpoint can never roll back an approval; failures are retried with backoff and then marked failed.</li><li><strong>Delivery log</strong> — every delivery attempt, with the ability to requeue a failed one.</li></ul>
+<p>External consumers read from <code>/api/v1/public/*</code>, a deliberately frozen contract documented in <code>docs/integration-contract-v1.md</code>. The org-unit codes it publishes are this platform's own reference-data geo codes — which is why §6.1 insists codes are the contract.</p>
+<h2 id="20-audit-explorer"><span class="secno" aria-hidden="true">20</span><span>Audit Explorer</span></h2>
+<p><strong>Settings → Audit Log</strong> (needs <code>view_audit</code>). Every write, review, export and login, append-only.</p>
+<p>Filter by <strong>action</strong>, <strong>actor email</strong>, <strong>entity type</strong> (e.g. <code>mobilization.Stakeholder</code>), <strong>entity ID</strong> (a record UUID), and a <strong>From</strong>/<strong>To</strong> window. Rows show when, action, actor, entity, entity ID and IP.</p>
+<p>Two things to know:</p>
+<ul><li>A superuser's implicit access is logged as its own <strong>Superuser Bypass</strong> action, so bypasses are visible rather than invisible.</li><li>Spreadsheet imports record the uploaded file's name and <strong>SHA-256</strong>, so an import can be tied back to the exact file that produced it.</li></ul>
+<p>Arriving here from a dashboard's <strong>Trace in Audit Explorer</strong> link pre-fills the filters for the records behind that number.</p>
+<h2 id="21-exports-and-downloads"><span class="secno" aria-hidden="true">21</span><span>Exports and downloads</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Where</th><th>Button</th><th>Format</th></tr></thead><tbody><tr><td>Project → Communities</td><td>Export</td><td>data</td></tr><tr><td>Community → Stakeholders</td><td>Export / Analysis PDF</td><td>data / PDF</td></tr><tr><td>Community → Matrix</td><td>JPEG / PDF</td><td>image / PDF</td></tr><tr><td>Community → Resources</td><td>Export</td><td>data</td></tr><tr><td>Community → Problems</td><td>Export</td><td>data</td></tr><tr><td>Community → Plans (each family)</td><td>Export / PDF</td><td>data / PDF</td></tr><tr><td>Project → DIP → planner</td><td>Export Excel</td><td>XLSX (eHA format)</td></tr><tr><td>Screenings</td><td>Export</td><td>data</td></tr><tr><td>Reports</td><td>PDF</td><td>PDF</td></tr><tr><td>Payment sheet</td><td>XLSX / PDF</td><td>XLSX / PDF</td></tr><tr><td>Terms of Reference</td><td>Export PDF</td><td>PDF</td></tr><tr><td>Reference Data → import wizards</td><td>Download template / Download errors</td><td>XLSX / CSV</td></tr></tbody></table></div>
+<p>Always use these buttons. A copied file URL opened in a new tab will fail authentication, because the access token is held in memory rather than in a cookie.</p>
+<p>Large exports are produced in the background and are audited like everything else.</p>
+<h2 id="22-troubleshooting"><span class="secno" aria-hidden="true">22</span><span>Troubleshooting</span></h2>
+<p><strong>"This field cannot be blank." when adding a ward</strong> Fixed. Codes are now derived from the name. If you see this on an older build, type a code explicitly.</p>
+<p><strong>My import was rejected and nothing was written</strong> By design — imports are all-or-nothing. Read the row list, use <strong>Download errors</strong> to take it away, fix, and re-validate. Common causes: a parent code that does not exist (use the template's dropdown), a duplicated code you typed yourself, a non-numeric <code>sort_order</code>, or a value longer than its column allows.</p>
+<p><strong>My <code>.xls</code> file will not upload</strong> Only <code>.xlsx</code> and UTF-8 <code>.csv</code> are accepted. Re-save from Excel as <code>.xlsx</code>.</p>
+<p><strong>A number on a dashboard looks too low</strong> Check the <strong>Approved only / Includes unreviewed</strong> badge. Approved-only is the default and excludes everything still in the review queue. Then check the date filter and the project selector.</p>
+<p><strong>Field data synced successfully but I cannot find it</strong> Look in <strong>Project → Reviews</strong> first — it is waiting for approval. If it is not there either, see the known issue in §12: a submission with no project anchor is invisible in every project queue.</p>
+<p><strong>A re-pushed mobile batch returns old rejections</strong> Sync batches are idempotent, keyed on device ID plus batch number. Re-pushing a batch number replays the <strong>original</strong> outcome byte-for-byte — including its rejections — which is the guarantee that a retry on a flaky connection can never double-post. It also means a genuine retry needs a <em>new</em> batch number. If a device seems stuck on stale rejections, that is why.</p>
+<p><strong>"Session is not bound to this device."</strong> A mobile session is bound to the device ID it signed in with. Sign in again from that device.</p>
+<p><strong>I cannot finalize a payment sheet</strong> The banner names the missing fields. Every payable row needs an account name, a 10-digit NUBAN, a bank and an amount.</p>
+<p><strong>I cannot approve a report</strong> Approval is blocked until the facts document is assembled and every flagged figure is resolved or justified. The blocking reason is shown above the actions.</p>
+<p><strong>An approved report says "facts v1" but the panel says v2</strong> Correct and intentional. The report is pinned to the facts it was approved against; <strong>Show what changed in v2</strong> tells you what has moved since.</p>
+<p><strong>I cannot delete a reference-data entry</strong> Something references it. Deactivate it instead. Entries badged <strong>System</strong> can never be deleted.</p>
+<p><strong>A dropdown is missing an option</strong> Check <strong>Settings → Reference Data → Option Lists</strong> — the item may be deactivated. Note that mobile devices pick up reference changes on their next sync, not instantly.</p>
+<p><strong>Home says I have no permissions but I can do everything</strong> You are a superuser without a role. Assign <strong>Instance Super Admin</strong> for an accurate listing.</p>
+<h2 id="23-not-available-yet"><span class="secno" aria-hidden="true">23</span><span>Not available yet</span></h2>
+<p>Honest about the current state:</p>
+<ul><li><strong>Community hub → Activity tab</strong> — a placeholder for a later phase.</li><li><strong>Dashboard headline tiles</strong> — display-only; provenance drill-down works on the stakeholder-quadrant and DIP-status tiles.</li><li><strong>Geo import</strong> covers the ward and settlement tail of the hierarchy, keyed on the parent's code. There is no single four-level <code>state,lga,ward,settlement</code> file, and imports <strong>create</strong> rows — they do not update existing ones.</li><li><strong>Sort order</strong> for geography and registries can only be set via import, not in the UI.</li><li><strong>Dissemination checklist cards</strong> render without titles.</li><li><strong>AI drafting and attendance-sheet extraction</strong> are optional and off by default.</li></ul>
+<hr />
+<p><em>Questions this guide does not answer belong either in <code>docs/deployment.md</code> (running the instance) or <code>docs/srd/</code> (why the platform behaves as it does).</em></p>
+  </main>
+</div>
+
+<footer class="colophon">
+  Generated from <code>docs/user-guide.md</code> by <code>scripts/build_user_guide.py</code> —
+  edit the markdown, not this file.
+</footer>
+
+<button class="themer" type="button" aria-label="Switch colour theme">
+  <span id="themer-label">Dark</span>
+</button>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.themer');
+  var label = document.getElementById('themer-label');
+  function current() {
+    return root.dataset.theme ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function paint() { label.textContent = current() === 'dark' ? 'Light' : 'Dark'; }
+  btn.addEventListener('click', function () {
+    root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+    paint();
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  paint();
+
+  // Mark the section being read in the contents rail. Deliberately position-based
+  // rather than IntersectionObserver: deep inside a long section no heading is on
+  // screen at all, and the reader still needs to know where they are.
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.rail a'), function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.doc h2[id]'));
+  if (!heads.length) return;
+  var rail = document.querySelector('.rail');
+  var active = null;
+
+  function spy() {
+    var line = window.innerHeight * 0.28;   // the reader's eye, roughly
+    var current = heads[0].id;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= line) { current = heads[i].id; } else { break; }
+    }
+    // At the very bottom, the last section is the one being read.
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+      current = heads[heads.length - 1].id;
+    }
+    if (current === active) return;
+    if (active && links[active]) {
+      links[active].classList.remove('active');
+      links[active].removeAttribute('aria-current');
+    }
+    active = current;
+    var a = links[active];
+    if (!a) return;
+    a.classList.add('active');
+    a.setAttribute('aria-current', 'true');
+    // Keep the marker in view when the rail itself scrolls.
+    if (rail && rail.scrollHeight > rail.clientHeight) {
+      var top = a.offsetTop - rail.clientHeight / 2;
+      rail.scrollTo({ top: top, behavior: 'auto' });
+    }
+  }
+
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; spy(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  spy();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Stakeholder Identification & Mapping",
+  "properties": {
+    "community": {
+      "type": "string",
+      "description": "community id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sex": {
+      "type": "string"
+    },
+    "age_category": {
+      "type": "string"
+    },
+    "title_designation": {
+      "type": "string"
+    },
+    "role_in_community": {
+      "type": "string"
+    },
+    "contact": {
+      "type": "string"
+    },
+    "is_primary": {
+      "type": "boolean"
+    },
+    "is_secondary": {
+      "type": "boolean"
+    },
+    "is_key": {
+      "type": "boolean"
+    },
+    "influence_level": {
+      "type": "string"
+    },
+    "interest_level": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engagement_strategy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "community",
+    "name",
+    "influence_level",
+    "interest_level",
+    "reason",
+    "engagement_strategy"
+  ],
+  "additionalProperties": false,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-05",
+    "title": {
+      "en": "Stakeholder Mapping",
+      "ha": ""
+    },
+    "mode": "form",
+    "sections": [
+      {
+        "id": "stakeholder",
+        "label": {
+          "en": "Stakeholder",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            }
+          },
+          {
+            "id": "name",
+            "widget": "text",
+            "label": {
+              "en": "Name",
+              "ha": ""
+            }
+          },
+          {
+            "id": "sex",
+            "widget": "select_one",
+            "label": {
+              "en": "Sex",
+              "ha": ""
+            },
+            "appearance": "segmented",
+            "options": {
+              "source": "option_list",
+              "code": "sex"
+            }
+          },
+          {
+            "id": "age_category",
+            "widget": "select_one",
+            "label": {
+              "en": "Age category",
+              "ha": ""
+            },
+            "appearance": "dropdown",
+            "options": {
+              "source": "option_list",
+              "code": "age_category"
+            }
+          },
+          {
+            "id": "title_designation",
+            "widget": "text",
+            "label": {
+              "en": "Title / designation",
+              "ha": ""
+            }
+          },
+          {
+            "id": "role_in_community",
+            "widget": "text",
+            "label": {
+              "en": "Role in community",
+              "ha": ""
+            }
+          },
+          {
+            "id": "contact",
+            "widget": "phone",
+            "label": {
+              "en": "Contact",
+              "ha": ""
+            },
+            "keyboard": "phone"
+          },
+          {
+            "id": "is_primary",
+            "widget": "yes_no",
+            "label": {
+              "en": "Primary stakeholder?",
+              "ha": ""
+            }
+          },
+          {
+            "id": "is_secondary",
+            "widget": "yes_no",
+            "label": {
+              "en": "Secondary stakeholder?",
+              "ha": ""
+            }
+          },
+          {
+            "id": "is_key",
+            "widget": "yes_no",
+            "label": {
+              "en": "Key stakeholder?",
+              "ha": ""
+            }
+          },
+          {
+            "id": "influence_level",
+            "widget": "select_one",
+            "label": {
+              "en": "Influence",
+              "ha": ""
+            },
+            "appearance": "segmented",
+            "options": {
+              "source": "option_list",
+              "code": "influence_level"
+            }
+          },
+          {
+            "id": "interest_level",
+            "widget": "select_one",
+            "label": {
+              "en": "Interest",
+              "ha": ""
+            },
+            "appearance": "segmented",
+            "options": {
+              "source": "option_list",
+              "code": "interest_level"
+            }
+          },
+          {
+            "id": "reason",
+            "widget": "longtext",
+            "label": {
+              "en": "Reason",
+              "ha": ""
+            },
+            "help": {
+              "en": "Why key / influential / interested",
+              "ha": ""
+            }
+          },
+          {
+            "id": "engagement_strategy",
+            "widget": "select_multi",
+            "label": {
+              "en": "Engagement strategy",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "engagement_strategy"
+            }
+          },
+          {
+            "id": "notes",
+            "widget": "longtext",
+            "label": {
+              "en": "Notes",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "stakeholder"
+      }
+    ],
+    "hidden": []
+  }
+}

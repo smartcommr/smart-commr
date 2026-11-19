@@ -1,0 +1,39 @@
+{
+  "activity_source_kind": "action_plan",
+  "activity_source_id": "<tracker row_id>",
+  "activity_title": "Household sensitisation drive",
+  "start_date": "2026-09-10",
+  "end_date": "2026-09-11",
+  "amount_budgeted": 150000,
+  "amount_spent": 132500,
+  "activity_status": "completed",
+  "reporting_period": {
+    "start": "2026-09-08",
+    "end": "2026-09-14"
+  },
+  "intro_overview": "Two-day drive across the settlement.",
+  "activity_brief": "Objective: raise awareness of the measles campaign among caregivers.",
+  "results_accomplishments": "All planned compounds visited.",
+  "challenges_mitigation": "Some compounds locked; revisited in the evening.",
+  "lessons_recommendations": "Evening visits reach more caregivers.",
+  "gesi": {
+    "non_disability_male": 12,
+    "non_disability_female": 18,
+    "disability_male": 1,
+    "disability_female": 2,
+    "total": 33
+  },
+  "unintended_outcomes": "A neighbouring settlement asked for the same drive.",
+  "next_steps": [
+    {
+      "activity": "Revisit locked compounds",
+      "dri": "Team lead",
+      "timeline": "Next week"
+    },
+    {
+      "activity": "Share photos with the WDC",
+      "dri": "",
+      "timeline": ""
+    }
+  ]
+}

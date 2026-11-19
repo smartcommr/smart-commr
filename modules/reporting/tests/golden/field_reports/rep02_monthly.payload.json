@@ -1,0 +1,16 @@
+{
+  "basic_info": {"reporting_month": "2026-08", "location": "Unguwar Rimi, Kano", "prepared_by_name": "Amina Yusuf", "prepared_by_role": "Community Mobilizer"},
+  "introduction": "August focused on the measles campaign lead-up.",
+  "activities": [
+    {"activity": "Health workshop", "date": "2026-08-12", "location": "Ward hall", "participants": 34, "description": "Caregiver session on the vaccination schedule."},
+    {"activity": "Town crier announcements", "date": "2026-08-20", "location": "Unguwar Rimi", "participants": 0, "description": ""}
+  ],
+  "program_performance": [{"indicator": "Caregivers reached", "target": "40", "achieved": "34"}],
+  "program_performance_notes": "Slightly under target because of the market-day clash.",
+  "outcomes": "Caregivers can now name the campaign dates.",
+  "challenges": "Market days reduce attendance.",
+  "lessons_learned": "Schedule around market days.",
+  "recommendations_next_steps": "Add a Saturday session in September.",
+  "photos_materials": "Photos of the workshop; the attendance sheet.",
+  "sign_off": {"name": "Amina Yusuf", "role": "Community Mobilizer", "date": "2026-09-01"}
+}

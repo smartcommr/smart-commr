@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page {
+        size: A4 landscape;
+        margin: 1.6cm;
+        @bottom-center {
+          content: "Stakeholder Influence–Interest Matrix — {{ org.org_name }}";
+          font-size: 8pt;
+          color: #7a7a7a;
+        }
+      }
+      body {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        color: #21295c;
+      }
+      .letterhead {
+        display: flex;
+        align-items: center;
+        border-bottom: 3px solid #21295c;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .letterhead img {
+        max-height: 48px;
+        max-width: 130px;
+        margin-right: 14px;
+      }
+      .org-name {
+        font-size: 15pt;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: 13pt;
+        margin: 0 0 2px;
+      }
+      .subtitle {
+        color: #1c7293;
+        font-weight: 600;
+        margin-bottom: 12px;
+        font-size: 10pt;
+      }
+      .matrix {
+        width: 100%;
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="letterhead">
+      {% if org.logo_url %}<img src="{{ org.logo_url }}" alt="logo" />{% endif %}
+      <div class="org-name">{{ org.org_name }}</div>
+    </div>
+    <h1>{{ title }}</h1>
+    <div class="subtitle">{{ community_name|default:"Community" }} · {{ count }} stakeholder{{ count|pluralize }}</div>
+    <img class="matrix" src="{{ image }}" alt="Influence–Interest matrix" />
+  </body>
+</html>

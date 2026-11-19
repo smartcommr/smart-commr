@@ -1,0 +1,29 @@
+{
+  "name": "Revisited without a revisit date",
+  "description": "The inverse rule: a household marked revisited must say when, or the revisit resolution aggregates cannot be dated.",
+  "tool": "rep06_noncompliance",
+  "payload": {
+    "dip_day": "0198f000-0000-7000-8000-000000000001",
+    "implementation_date": "2026-08-03",
+    "rows": [
+      {
+        "household_number": "7",
+        "children_noncompliant_count": 1,
+        "reason_code": "placeholder_pending_eha",
+        "revisited": "yes",
+        "revisit_date": "",
+        "children_immunized_on_revisit": 1
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "violations": [
+      {
+        "code": "REVISIT_DATE_REQUIRED",
+        "path": "rows/0/revisit_date",
+        "message": "Enter the revisit date for household 7 — it is marked revisited."
+      }
+    ]
+  }
+}

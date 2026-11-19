@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Attendance Session",
+  "properties": {
+    "community": {
+      "type": "string"
+    },
+    "activity_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "activity_location": {
+      "type": "string"
+    },
+    "activity_start": {
+      "type": "string"
+    },
+    "activity_end": {
+      "type": "string"
+    },
+    "attendees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "full_name": {
+            "type": "string"
+          },
+          "sex": {
+            "type": "string"
+          },
+          "special_need": {
+            "type": "boolean"
+          },
+          "location_community": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "designation": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "signature_present": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "activity_title"
+  ],
+  "additionalProperties": true,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MON-04",
+    "title": {
+      "en": "Attendance",
+      "ha": ""
+    },
+    "mode": "sectioned",
+    "sections": [
+      {
+        "id": "session",
+        "label": {
+          "en": "Session",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "community",
+            "widget": "reference",
+            "label": {
+              "en": "Community",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "community"
+            }
+          },
+          {
+            "id": "activity_title",
+            "widget": "text",
+            "label": {
+              "en": "Activity title",
+              "ha": ""
+            }
+          },
+          {
+            "id": "activity_location",
+            "widget": "text",
+            "label": {
+              "en": "Activity location",
+              "ha": ""
+            }
+          },
+          {
+            "id": "activity_start",
+            "widget": "date",
+            "label": {
+              "en": "Start date",
+              "ha": ""
+            }
+          },
+          {
+            "id": "activity_end",
+            "widget": "date",
+            "label": {
+              "en": "End date",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "calendar"
+      },
+      {
+        "id": "attendees",
+        "label": {
+          "en": "Attendees",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "attendees",
+            "widget": "repeatable_group",
+            "label": {
+              "en": "Attendees",
+              "ha": ""
+            },
+            "appearance": "card_list",
+            "item_label_field": "full_name",
+            "fields": [
+              {
+                "id": "full_name",
+                "widget": "text",
+                "label": {
+                  "en": "Full name",
+                  "ha": ""
+                },
+                "help": {
+                  "en": "First, middle and last name",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "sex",
+                "widget": "select_one",
+                "label": {
+                  "en": "Sex",
+                  "ha": ""
+                },
+                "appearance": "segmented",
+                "options": {
+                  "source": "option_list",
+                  "code": "sex"
+                }
+              },
+              {
+                "id": "special_need",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Person with special need?",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "location_community",
+                "widget": "text",
+                "label": {
+                  "en": "Location / community",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "organization",
+                "widget": "text",
+                "label": {
+                  "en": "Organization",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "designation",
+                "widget": "text",
+                "label": {
+                  "en": "Designation",
+                  "ha": ""
+                }
+              },
+              {
+                "id": "phone",
+                "widget": "phone",
+                "label": {
+                  "en": "Phone number",
+                  "ha": ""
+                },
+                "keyboard": "phone"
+              },
+              {
+                "id": "email",
+                "widget": "email",
+                "label": {
+                  "en": "Email",
+                  "ha": ""
+                },
+                "keyboard": "email"
+              },
+              {
+                "id": "signature_present",
+                "widget": "yes_no",
+                "label": {
+                  "en": "Signature present?",
+                  "ha": ""
+                }
+              }
+            ]
+          }
+        ],
+        "pictogram": "group"
+      }
+    ],
+    "hidden": []
+  }
+}

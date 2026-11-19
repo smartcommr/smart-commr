@@ -1,0 +1,31 @@
+{
+  "community": "<community id>",
+  "activity_source_kind": "action_plan",
+  "activity_source_id": "<tracker row_id>",
+  "activity_title": "Household sensitisation drive",
+  "activity_location": "Ward centre",
+  "activity_start": "2026-09-10",
+  "activity_end": "2026-09-10",
+  "payees": [
+    {
+      "full_name": "Aisha Bello",
+      "designation": "WDC chair",
+      "phone": "08031234567",
+      "account_name": "Aisha Bello",
+      "account_number": "0123456789",
+      "bank_name": "Zenith Bank",
+      "amount": 4500,
+      "signature_present": true
+    },
+    {
+      "full_name": "Musa Yusuf",
+      "designation": "Mobilizer",
+      "phone": "08039876543",
+      "account_name": "Musa Yusuf",
+      "account_number": "9876543210",
+      "bank_name": "First Bank",
+      "amount": 4500,
+      "signature_present": true
+    }
+  ]
+}

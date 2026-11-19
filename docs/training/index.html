@@ -1,0 +1,890 @@
+<title>SMART CoMM-R Staff Training</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky top bar · lesson list on the left (stacks above on phones) · one lesson at a time on the right.
+   Palette and type follow the SMART CoMM-R app itself (W-UI-001: navy primary, teal interactive, gold highlight, Inter). */
+:root {
+  --bg: hsl(228 25% 98%);
+  --surface: #ffffff;
+  --sunk: hsl(228 18% 94%);
+  --fg: hsl(232 40% 12%);
+  --muted: hsl(230 12% 40%);
+  --line: hsl(228 15% 88%);
+  --navy: #21295C;
+  --navy-fg: #ffffff;
+  --bar: #21295C;
+  --bar-fg: #ffffff;
+  --teal: hsl(199 91% 27%);
+  --teal-soft: hsl(197 35% 93%);
+  --gold: #F4A742;
+  --gold-soft: hsl(36 90% 94%);
+  --ok: hsl(152 60% 28%);
+  --ok-soft: hsl(150 40% 93%);
+  --warn: hsl(34 90% 30%);
+  --warn-soft: hsl(38 90% 94%);
+  --bad: hsl(0 72% 42%);
+  --bad-soft: hsl(0 70% 96%);
+  --shadow: 0 1px 2px hsl(232 40% 12% / .06), 0 4px 16px hsl(232 40% 12% / .06);
+  --f-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: hsl(232 30% 9%); --surface: hsl(232 26% 13%); --sunk: hsl(232 24% 17%); --fg: hsl(228 20% 92%); --muted: hsl(228 12% 68%);
+  --line: hsl(232 20% 24%); --bar: hsl(232 45% 17%); --bar-fg: hsl(228 30% 94%); --navy: hsl(216 52% 70%); --navy-fg: hsl(224 55% 12%); --teal: hsl(195 70% 62%); --teal-soft: hsl(199 40% 18%);
+  --gold: #F4B65E; --gold-soft: hsl(34 40% 18%); --ok: hsl(150 50% 60%); --ok-soft: hsl(150 30% 16%); --warn: hsl(38 85% 62%); --warn-soft: hsl(36 40% 16%);
+  --bad: hsl(0 75% 68%); --bad-soft: hsl(0 35% 18%); --shadow: 0 1px 2px #0006, 0 4px 16px #0004; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: hsl(232 30% 9%); --surface: hsl(232 26% 13%); --sunk: hsl(232 24% 17%); --fg: hsl(228 20% 92%); --muted: hsl(228 12% 68%);
+  --line: hsl(232 20% 24%); --bar: hsl(232 45% 17%); --bar-fg: hsl(228 30% 94%); --navy: hsl(216 52% 70%); --navy-fg: hsl(224 55% 12%); --teal: hsl(195 70% 62%); --teal-soft: hsl(199 40% 18%);
+  --gold: #F4B65E; --gold-soft: hsl(34 40% 18%); --ok: hsl(150 50% 60%); --ok-soft: hsl(150 30% 16%); --warn: hsl(38 85% 62%); --warn-soft: hsl(36 40% 16%);
+  --bad: hsl(0 75% 68%); --bad-soft: hsl(0 35% 18%); --shadow: 0 1px 2px #0006, 0 4px 16px #0004; color-scheme: dark }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bar) }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; margin: 0 }
+a { color: var(--teal) }
+button { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+/* top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bar); color: var(--bar-fg) }
+.top-in { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 10px; max-width: 1400px; margin: 0 auto }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin-right: auto; min-width: 0 }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--gold); color: #1b1f3d; display: grid; place-items: center; font: 700 15px var(--f-display); flex: none }
+.brand b { font: 600 16px var(--f-display); white-space: nowrap }
+.brand small { display: block; font-size: 12px; opacity: .75; white-space: nowrap }
+.search { position: relative; flex: 1 1 220px; max-width: 340px }
+.search input { width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; background: color-mix(in srgb, var(--bar-fg) 14%, transparent); color: inherit; font: inherit }
+.search input::placeholder { color: inherit; opacity: .7 }
+.search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); max-height: 60vh; overflow: auto; z-index: 40 }
+.search-results button { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; background: none; cursor: pointer; border-bottom: 1px solid var(--line) }
+.search-results button:hover, .search-results button:focus-visible { background: var(--sunk) }
+.search-results small { color: var(--muted); display: block }
+.prog-pill { font-size: 13px; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--bar-fg) 14%, transparent); white-space: nowrap }
+
+/* shell */
+.shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1400px; margin: 0 auto; padding-block: 24px 64px }
+@media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 16px 48px } }
+nav.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); align-self: start; max-height: calc(100vh - 96px); overflow: auto; padding-right: 4px }
+@media (max-width: 900px) { nav.side { position: static; max-height: none } }
+.side details > summary { display: none }
+@media (max-width: 900px) {
+  .side details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r) }
+  .side details > summary { display: flex; justify-content: space-between; padding: 12px 14px; cursor: pointer; font-weight: 600 }
+  .side details[open] > summary { border-bottom: 1px solid var(--line) }
+  .side .side-body { padding: 12px }
+}
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px }
+.roles button { padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 13px; text-align: left; display: flex; gap: 6px; align-items: center }
+.roles button[aria-pressed="true"] { background: var(--navy); color: var(--navy-fg); border-color: var(--navy) }
+.roles button.all { grid-column: 1 / -1 }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--c, var(--muted)) }
+.r-field { --c: #1C7293 } .r-sup { --c: #6B4FA3 } .r-mgr { --c: #C27A12 } .r-admin { --c: #B23A48 } .r-all { --c: var(--muted) }
+.navgroup { margin-bottom: 16px }
+.navgroup h4 { font: 600 11px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 8px; display: flex; gap: 6px; align-items: center }
+.navgroup a { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border-radius: 7px; text-decoration: none; color: var(--fg); font-size: 14px; line-height: 1.35 }
+.navgroup a:hover { background: var(--sunk) }
+.navgroup a[aria-current="page"] { background: var(--teal-soft); color: var(--teal); font-weight: 600 }
+.tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; margin-top: 1px; display: grid; place-items: center; font-size: 11px; color: transparent }
+.tick.done { background: var(--ok); border-color: var(--ok); color: #fff }
+
+/* content */
+main { min-width: 0 }
+.crumb { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--sunk); color: var(--fg) }
+.badge .dot { width: 8px; height: 8px }
+.lesson-head h1 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 10px }
+.goal { font-size: 17px; color: var(--muted); max-width: 68ch; margin: 0 0 20px }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px }
+.prose { max-width: 70ch }
+.prose p { margin: 0 0 12px }
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; counter-reset: s }
+.step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; counter-increment: s }
+.step::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--navy-fg); display: grid; place-items: center; font: 600 15px var(--f-display) }
+.step-body { min-width: 0 }
+.step-body > p { margin: 4px 0 10px; max-width: 70ch }
+.step-body b, .prose b { font-weight: 600 }
+.ui { font-weight: 600; background: var(--sunk); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; white-space: nowrap; font-size: .95em }
+figure { margin: 0 }
+.shot { display: block; padding: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface); cursor: zoom-in; box-shadow: var(--shadow); max-width: 100% }
+.shot img { display: block; width: 100%; height: auto }
+.shot.phone { width: 260px; border-radius: 22px; border: 6px solid var(--fg) }
+.shot.web { width: 100%; max-width: 900px }
+.shots { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; max-width: 260px }
+.shot.web + figcaption { max-width: 900px }
+
+.callout { border-radius: var(--r); padding: 14px 16px; margin: 0; max-width: 78ch; border: 1px solid var(--line) }
+.callout h3 { font: 600 14px var(--f-body); margin-bottom: 6px; display: flex; gap: 8px; align-items: center }
+.callout ul { margin: 0; padding-left: 20px }
+.callout li + li { margin-top: 4px }
+.callout.tip { background: var(--teal-soft); border-color: transparent }
+.callout.tip h3 { color: var(--teal) }
+.callout.warn { background: var(--warn-soft); border-color: transparent }
+.callout.warn h3 { color: var(--warn) }
+.callout.key { background: var(--gold-soft); border-color: transparent }
+.extras { display: grid; gap: 14px; margin-top: 32px }
+
+.practice { margin-top: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; max-width: 78ch }
+.practice h3 { font-size: 18px; margin-bottom: 4px }
+.practice > p { color: var(--muted); margin: 0 0 12px }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ok); flex: none }
+.done-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line) }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; text-decoration: none; color: var(--fg); font-weight: 500 }
+.btn.primary { background: var(--navy); color: var(--navy-fg); border-color: var(--navy) }
+.btn.ok { background: var(--ok); border-color: var(--ok); color: #fff }
+.pager { display: flex; gap: 10px; flex-wrap: wrap }
+
+/* home */
+.hero { background: var(--bar); color: var(--bar-fg); border-radius: 16px; padding: clamp(20px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: center }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr) } }
+.hero h1 { font-size: clamp(28px, 4.4vw, 44px); margin-bottom: 12px }
+.hero p { opacity: .88; font-size: 17px; margin: 0 0 18px; max-width: 56ch }
+.hero .btn { background: var(--gold); border-color: var(--gold); color: #1b1f3d; font-weight: 600 }
+.hero-shots { display: flex; gap: 12px; justify-content: center; align-items: flex-end }
+.hero-shots img { border-radius: 10px; box-shadow: 0 10px 30px #0005 }
+.hero-shots .p { width: 120px; border-radius: 16px; border: 4px solid #0b0f2a }
+.hero-shots .w { width: 260px; max-width: 60% }
+.section { margin-top: 40px }
+.section > h2 { font-size: 24px; margin-bottom: 6px }
+.section > p.lead { color: var(--muted); margin: 0 0 18px; max-width: 70ch }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0 }
+.card h3 { font-size: 17px; margin-bottom: 6px }
+.card p { margin: 0; color: var(--muted); font-size: 14px }
+.rolecard { text-align: left; cursor: pointer; display: grid; gap: 8px; border-top: 4px solid var(--c) }
+.rolecard:hover { border-color: var(--c); box-shadow: var(--shadow) }
+.rolecard .count { font-size: 13px; color: var(--muted) }
+.rolecard .bar { height: 6px; border-radius: 4px; background: var(--sunk); overflow: hidden }
+.rolecard .bar i { display: block; height: 100%; background: var(--c) }
+
+/* flow diagram */
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch }
+@media (max-width: 760px) { .flow { grid-template-columns: minmax(0, 1fr) } }
+.flow .node { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; position: relative }
+.flow .node b { display: block; font-family: var(--f-display); font-size: 15px; margin-bottom: 4px }
+.flow .node span { font-size: 13px; color: var(--muted) }
+.flow .node.gate { background: var(--gold-soft); border-color: var(--gold) }
+.flow .who { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; color: var(--c); display: block; margin-bottom: 4px }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface) }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--sunk) }
+tr:last-child td { border-bottom: 0 }
+
+/* quiz */
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; margin-bottom: 14px; max-width: 78ch }
+.q h3 { font: 600 16px var(--f-body); margin-bottom: 10px }
+.opt { display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); margin-top: 6px; cursor: pointer }
+.opt:hover:not(:disabled) { border-color: var(--teal) }
+.opt.right { background: var(--ok-soft); border-color: var(--ok); font-weight: 600 }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad) }
+.opt:disabled { cursor: default }
+.why { margin: 10px 0 0; font-size: 14px; color: var(--muted) }
+.score { font: 600 18px var(--f-display); margin: 8px 0 20px }
+
+/* faq */
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 8px; max-width: 80ch }
+.faq summary { padding: 12px 14px; cursor: pointer; font-weight: 600 }
+.faq .a { padding: 0 14px 14px; color: var(--fg) }
+.faq .a p { margin: 0 0 8px }
+.faq .tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px; background: var(--sunk); margin-left: 6px; vertical-align: 2px }
+
+dl.gloss { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: 0; max-width: 90ch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden }
+dl.gloss dt, dl.gloss dd { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line) }
+dl.gloss dt { font-weight: 600; background: var(--sunk) }
+@media (max-width: 560px) { dl.gloss { grid-template-columns: minmax(0, 1fr) } dl.gloss dd { border-bottom-width: 2px } }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; background: hsl(232 40% 6% / .88); z-index: 60; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); cursor: zoom-out }
+.lb img { max-width: 100%; max-height: 86vh; border-radius: 10px; background: #fff }
+.lb p { color: #fff; text-align: center; margin: 10px 0 0; font-size: 14px }
+.lb button { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); background: #fff; color: #111; border: 0; border-radius: 50%; width: 40px; height: 40px; font-size: 20px; cursor: pointer }
+
+@media (prefers-reduced-motion: no-preference) { .step, .card, .q { animation: rise .3s ease both } @keyframes rise { from { transform: translateY(4px) } to { transform: none } } }
+@media print {
+  .top, nav.side, .done-row, .practice input { display: none !important }
+  .shell { display: block; padding: 0 }
+  .shot { box-shadow: none; break-inside: avoid } .step { break-inside: avoid }
+  body { background: #fff; color: #000 }
+}
+</style>
+
+<header class="top">
+  <div class="top-in wrap">
+    <a class="brand" href="#home" aria-label="Training home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span><b>SMART CoMM-R</b><small>Staff training manual · web &amp; mobile</small></span>
+    </a>
+    <div class="search">
+      <input id="q" type="search" aria-label="Search the manual" placeholder="Search lessons, e.g. “PIN”, “approve”…" autocomplete="off">
+      <div class="search-results" id="results" hidden></div>
+    </div>
+    <span class="prog-pill" id="prog-pill">0 of 0 lessons done</span>
+  </div>
+</header>
+
+<div class="shell wrap">
+  <nav class="side" aria-label="Lessons">
+    <details id="navdetails" open>
+      <summary><span>Lessons &amp; tracks</span><span aria-hidden="true">▾</span></summary>
+      <div class="side-body">
+        <div class="roles" role="group" aria-label="Show lessons for">
+          <button class="all r-all" data-role="all" aria-pressed="true"><span class="dot"></span>Everyone</button>
+          <button class="r-field" data-role="field" aria-pressed="false"><span class="dot"></span>Field worker</button>
+          <button class="r-sup" data-role="sup" aria-pressed="false"><span class="dot"></span>Supervisor</button>
+          <button class="r-mgr" data-role="mgr" aria-pressed="false"><span class="dot"></span>Programme / M&amp;E</button>
+          <button class="r-admin" data-role="admin" aria-pressed="false"><span class="dot"></span>Administrator</button>
+        </div>
+        <div id="navlist"></div>
+      </div>
+    </details>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button type="button" aria-label="Close">×</button>
+  <figure><img id="lb-img" alt=""><p id="lb-cap"></p></figure>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ *
+ *  CONTENT. Each lesson: id, role, title, mins, goal, intro?, steps,  *
+ *  tips, mistakes, practice. Step images: "m/<file>" phone, "w/<file>"*
+ *  web. Screens come from the Gezawa Polio Outreach 2026 training     *
+ *  project (Gezawa LGA, Kano).                                        *
+ * ------------------------------------------------------------------ */
+const ROLES = {
+  field: { name: "Field worker", cls: "r-field", blurb: "Community mobilizers who capture data on the phone app, online or offline." },
+  sup:   { name: "Supervisor / Reviewer", cls: "r-sup", blurb: "Check what the field sends, approve it or ask for a fix, and run supervision visits." },
+  mgr:   { name: "Programme manager / M&E", cls: "r-mgr", blurb: "Plan campaigns, read dashboards, write and sign off reports, manage payment sheets." },
+  admin: { name: "System administrator", cls: "r-admin", blurb: "Set up the organization, users, roles, projects, reference data and forms." },
+};
+const ui = s => `<span class="ui">${s}</span>`;
+
+const LESSONS = [
+/* ============================ FIELD WORKER ============================ */
+{ id: "f-setup", role: "field", title: "Set up the app on your phone", mins: 15,
+  goal: "Sign in for the first time, protect the app with a PIN and download everything you need to work offline.",
+  intro: "Your administrator gives you the app (an APK file or a store link), your email address and a temporary password. Do this step somewhere with good signal: the first download pulls your forms, places and communities onto the phone.",
+  steps: [
+    { t: `Open <b>SMART CoMM-R</b>. The first screen is <b>Connect to your organization</b>. Type the web address your administrator gave you, for example <code>commr.neoaltus.com</code>. You do not need to type <code>https://</code>. Tap ${ui("Continue")}: the app checks the address and moves on to sign-in. Your phone remembers the address, even after you sign out.`, imgs: [["m/01-server", "The first screen"], ["m/01b-server-filled", "The organization's address typed in"]] },
+    { t: `If the app says it cannot reach the address, check the spelling and your signal, then try again. Some organizations ship the app with the address already set; you then go straight to sign-in.` },
+    { t: `Type your <b>email</b> and <b>password</b>, then tap ${ui("Sign in")}. Tap the eye icon to check what you typed.`, img: "m/02-signin", cap: "The sign-in screen." },
+    { t: `If you see <b>“Email or password is not correct.”</b>, check the email letter by letter. In this example the first letter is missing (<code>ield@…</code>). Passwords are case-sensitive.`, img: "m/92-signin-error", cap: "A typing mistake in the email." },
+    { t: `Choose a <b>4-digit PIN</b> and type it twice. You will use it every time you open the app, instead of your password.`, imgs: [["m/04-pin-create", "Choose a PIN"], ["m/05-pin-confirm", "Type it again"]] },
+    { t: `The app offers to unlock with your <b>fingerprint</b> too. Choose ${ui("Yes, use my fingerprint")} or ${ui("No, PIN only")}. You can change this later in Settings.`, img: "m/06-fingerprint-offer" },
+    { t: `Wait while the app is <b>“Getting your workspace ready”</b>. It downloads form templates, places and option lists, your projects and the communities already mapped. This happens only once.`, img: "m/07-sync-progress" },
+    { t: `When it finishes you land on <b>Home</b>. It greets you by name and the banner says ${ui("All data sent")}. You are ready to work.`, img: "m/08-home", cap: "Home: drafts, waiting and needs-a-fix counters, and the Start a capture button." },
+  ],
+  tips: ["Keep your PIN private. Anyone who knows it can open the records on your phone.", "If the first download stops with “The connection is too slow right now”, move to better signal and tap Try again. Nothing is lost."],
+  mistakes: ["Typing a full page link (ending in /login or /projects) as the address. Type only the address, such as commr.neoaltus.com.", "Signing in on a shared phone and leaving it signed in. Each worker needs their own sign-in.", "Signing in before your administrator has added you to a project. The app will not let you in until you are assigned to one."],
+  practice: ["Sign in with your training account", "Create a PIN and remember it", "Wait for the first download to finish and find your name on Home"] },
+
+{ id: "f-tour", role: "field", title: "Find your way around the app", mins: 10,
+  goal: "Know what each of the five tabs at the bottom of the screen is for.",
+  steps: [
+    { t: `<b>Home</b> shows how you are doing at a glance: how many forms are in <b>Drafts</b>, how many are <b>Waiting</b> to send and how many <b>Need a fix</b>. The banner at the top shows your sending status; tap it to see details.`, img: "m/08-home" },
+    { t: `<b>Capture</b> lists every tool you can fill in, grouped as <b>Mobilization</b>, <b>Monitoring</b> and <b>Reporting</b>. Use the chips at the top to filter. The project name at the top left is the project you are working in; tap it to switch if you work in more than one.`, imgs: [["m/20-capture", "Mobilization tools"], ["m/20b-capture-more", "Planning and monitoring tools"], ["m/20c-capture-more", "Reporting tools"]] },
+    { t: `<b>Communities</b> lists the communities already mapped in your area, with their size, access and whether they have reached the server (${ui("Sent")}). Tap one to open it.`, img: "m/30-communities" },
+    { t: `A community page shows its details and a <b>Continue with this community</b> list, so you can start a stakeholder, resources or needs form with the community already filled in.`, img: "m/31-community-detail" },
+    { t: `<b>My Work</b> keeps everything you have captured in four tabs: <b>Drafts</b>, <b>Waiting</b>, <b>Needs a fix</b> and <b>Sent</b>. Tap a sent record to read it again.`, imgs: [["m/51-mywork-sent", "My Work › Sent"], ["m/52-sent-detail", "A sent record (read-only)"]] },
+    { t: `<b>More</b> opens <b>My Schedule</b>, <b>Photographs to send</b>, your <b>Organization</b> and <b>Settings</b>.`, img: "m/60-more" },
+  ],
+  tips: ["A form you start but do not finish is kept as a draft automatically. Find it in My Work › Drafts."],
+  mistakes: ["Looking for a record you sent in Drafts. Once sent it moves to Sent (or to Needs a fix if your supervisor returns it)."],
+  practice: ["Open each of the five tabs", "Open one community and read its details", "Find the project name on the Capture tab"] },
+
+{ id: "f-schedule", role: "field", title: "Check your campaign schedule", mins: 5,
+  goal: "See which settlements you are expected to visit and what you need to take.",
+  steps: [
+    { t: `Go to ${ui("More")} › ${ui("My Schedule")}. Each card is one campaign day from an approved Detailed Implementation Plan (DIP): the date, the settlement, your team code, the team meeting point, transport and the settlement head.`, img: "m/61-schedule" },
+    { t: `Below each day are the <b>targets</b>: households to reach, vaccine doses needed, vials given and safety boxes. Use ${ui("Pick a date")} at the top right to jump to a day.` },
+  ],
+  tips: ["Your schedule updates when your supervisor approves a new DIP. Open the app with signal the evening before a campaign day so it is current."],
+  mistakes: [], practice: ["Find your next campaign day and its meeting point"] },
+
+{ id: "f-mapping", role: "field", title: "Map a new community", mins: 25,
+  goal: "Fill in the Community Mapping form (MOB-04) for a settlement that is not on your list yet, and send it for review.",
+  intro: "Community Mapping is usually the first form you fill for a new place. It has seven sections. Sections you have finished show a green tick; you can do them in any order.",
+  steps: [
+    { t: `On ${ui("Capture")}, tap ${ui("Community Mapping")}. The overview shows the seven sections and how many are done.`, img: "m/70-mapping-form" },
+    { t: `Open <b>Community profile</b>. Choose the <b>State</b>, then the <b>LGA</b>, <b>Ward</b> and <b>Settlement</b>. Each list only shows places inside the one above it.`, img: "m/71-profile-section" },
+    { t: `Lists can be long. Type a few letters in the search box at the top of the list to find the place quickly.`, imgs: [["m/72-picker-search", "Search for Kano"], ["m/73-ward-picker", "Choose the ward"], ["m/74-settlement-picker", "Choose the settlement"]] },
+    { t: `Type the <b>Community name</b> and <b>Estimated population</b>, then choose the <b>Accessibility</b>.`, img: "m/75-profile-filled" },
+    { t: `The first time, Android asks to use your location. Choose ${ui("While using the app")}. The app only reads your location when you ask it to.`, img: "m/76-location-permission" },
+    { t: `Choose the <b>Security situation</b>. Stand in the community, wait for the accuracy to settle (under 30 m is good), then tap ${ui("Use this position")}. The app shows <b>Position saved</b>. Tap ${ui("Take a new position")} to try again.`, imgs: [["m/77-gps", "Waiting for a GPS fix"], ["m/78-gps-captured", "Position saved (coordinates hidden here)"]] },
+    { t: `Tap ${ui("Next")}. Some sections are lists you can add to, such as <b>Key structures &amp; institutions</b>. Tap ${ui("Add Structures")}, fill in one entry, then tap ${ui("Done")}. Repeat for each structure.`, imgs: [["m/79-section2", "An empty list"], ["m/81-repeat-entry", "Filling one entry"], ["m/82-repeat-list", "The entry in the list"]] },
+    { t: `Questions with tick boxes accept more than one answer, for example every <b>means of transport</b> people use.`, img: "m/83-multiselect" },
+    { t: `Back on the overview, check the ticks. When the required sections are complete, tap ${ui("Send")}. The message <b>“Saved. It will send when you have signal.”</b> confirms the form is safely on the phone.`, imgs: [["m/84-sections-overview", "5 of 7 sections done"], ["m/85-send-result", "Saved and queued for sending"]] },
+  ],
+  tips: ["Gatekeepers and CBOs can be added later if you do not have them on the first visit.", "A new community appears on the web as soon as your supervisor approves the mapping."],
+  mistakes: ["Taking the GPS position from the office or the car park instead of inside the community.", "Typing a new community when it already exists in the settlement list. Search the list first."],
+  practice: ["Map one training community with a GPS position", "Add two key structures", "Send it and find it in My Work › Sent"] },
+
+{ id: "f-stakeholder", role: "field", title: "Record a stakeholder", mins: 15,
+  goal: "Add a community leader or influencer with the Stakeholder Mapping form (MOB-05).",
+  steps: [
+    { t: `Open the community from ${ui("Communities")} and tap ${ui("Stakeholder Mapping")} under <b>Continue with this community</b>. The community is filled in for you.`, img: "m/40-stakeholder-form" },
+    { t: `If you tap ${ui("Send")} too early, the form tells you how many answers are still needed and marks each one in red. Nothing is lost.`, img: "m/41-validation", cap: "“5 answers are still needed”" },
+    { t: `Fill in the name, sex and age category. Choice lists open from the bottom of the screen.`, img: "m/42-picker" },
+    { t: `Add the title, role in the community and a contact number. Then answer the primary / secondary / key stakeholder questions.`, img: "m/43-form-filled" },
+    { t: `Choose the person's <b>Influence</b> and <b>Interest</b>. The app works out their group for you, for example <b>Keep Informed</b> (low influence, high interest). You cannot edit the group; change the two answers instead.`, imgs: [["m/44-influence-interest", "Influence and interest"], ["m/45-quadrant", "The group is worked out for you"]] },
+    { t: `Add why they matter and an engagement strategy, then tap ${ui("Send")}. You return to the community with the message <b>“Saved. It will send when you have signal.”</b>`, img: "m/47-after-send" },
+  ],
+  tips: ["Phone numbers are 11 digits, starting with 0 (for example 0803…).", "Use the stakeholder's own name and title as the community uses them."],
+  mistakes: ["Recording the same person twice under different spellings. Check the stakeholder list on the web or ask your supervisor."],
+  practice: ["Record two stakeholders for one community, one high influence and one low", "Check which group the app gives each of them"] },
+
+{ id: "f-sync", role: "field", title: "Work offline and send your data", mins: 10,
+  goal: "Understand how the app keeps your work safe without signal and how to make sure it reaches the server.",
+  intro: "You can capture everything with no signal at all. Each form is saved on the phone first and sent later. The app sends by itself when it finds a connection; you never need to re-type anything.",
+  steps: [
+    { t: `When you send a form without signal, it moves to ${ui("My Work")} › <b>Waiting</b> and Home counts it under <b>Waiting</b>. The banner changes from “All data sent” to show what is still on the phone.`, img: "m/87-saved-offline" },
+    { t: `To check or force sending, tap the banner on Home (or ${ui("More")} › ${ui("Settings")} › ${ui("Data sending")}). You see when the phone last sent and received, how fresh your forms and places are, and a ${ui("Send now")} button. It is grey when nothing is waiting.`, img: "m/65-data-sending" },
+    { t: `Photos of paper sheets are sent separately and can be large. ${ui("More")} › ${ui("Photographs to send")} lists any that have not reached the server yet.`, img: "m/62-photos" },
+    { t: `${ui("Settings")} › ${ui("Storage")} shows how much space photos use. Drafts and anything waiting are never deleted to free space; only already-sent records can be cleared.`, img: "m/67-storage" },
+    { t: `If your supervisor asks, open ${ui("Settings")} › ${ui("Sync log")}. It is a short technical record of sending and receiving, with no names, answers or locations, and you can share it with ${ui("Send to your organization")}.`, img: "m/66-sync-log" },
+  ],
+  tips: ["Open the app on Wi-Fi or good signal at least once a day so reviews, new forms and your schedule come down.", "You can switch photos to send only on Wi-Fi in Storage settings."],
+  mistakes: ["Uninstalling the app or clearing its data while forms are waiting. That deletes them for good.", "Signing out with unsent work. The app blocks this and asks you to send first."],
+  practice: ["Turn on airplane mode, send a form and see it under Waiting", "Turn airplane mode off and watch it move to Sent", "Open the Sync log"] },
+
+{ id: "f-fix", role: "field", title: "Fix a form your supervisor returned", mins: 10,
+  goal: "Correct a record your supervisor sent back and send it again.",
+  steps: [
+    { t: `When a supervisor asks for a change, Home shows a red banner such as <b>“1 needs a fix”</b>.`, img: "m/100-home-needs-fix" },
+    { t: `Open ${ui("My Work")} › <b>Needs a fix</b>. The card shows <b>What your supervisor wrote</b>, for example “Please confirm the Imam's phone number with him and resend.”`, img: "m/101-mywork-needs-fix" },
+    { t: `Tap ${ui("Fix and send again")}. The form opens with your earlier answers.`, img: "m/102-fix-form" },
+    { t: `Change only what was asked (here, the contact number), then tap ${ui("Send")}.`, img: "m/103-fix-corrected" },
+    { t: `The record leaves Needs a fix: <b>“Nothing needs a fix. Good.”</b> Your supervisor sees the corrected version, linked to the original.`, img: "m/104-fix-sent" },
+  ],
+  tips: ["If you do not understand the request, call your supervisor before changing anything.", "Use “Delete from this phone” only if your supervisor tells you the record should not exist at all."],
+  mistakes: ["Starting a brand new form instead of using Fix and send again. That creates a duplicate."],
+  practice: ["Ask your trainer to return one of your forms, then fix and resend it"] },
+
+{ id: "f-tools", role: "field", title: "The other field tools", mins: 20,
+  goal: "Recognise every tool on the Capture tab and when to use it.",
+  intro: "All tools work the same way: a list of sections, each with questions, and a Send button. Tools marked <b>Supervisor</b> are for supervisors only.",
+  steps: [
+    { t: `<b>Activity Report</b> (REP-05): after an activity, record what happened, results, challenges and lessons in nine short sections.`, img: "m/110-activity-report" },
+    { t: `<b>Attendance</b>: record who came to a session. In <b>Session</b>, choose the community and say where the activity comes from: the Action Plan (MOB-08), the Transition Road Map (MOB-18) or an unplanned activity. Then add each attendee.`, imgs: [["m/112-attendance", "Attendance overview"], ["m/113-attendance-session", "Session details"], ["m/114-attendees", "Add attendees"]] },
+    { t: `<b>Payment Sheet</b> (REP-03): the activity and the list of payees who should be paid for it. Finance completes the bank details on the web.`, img: "m/115-payment-sheet" },
+    { t: `<b>Needs Assessment</b> (MOB-06) scores a community's needs sector by sector (health, WASH, education, livelihood, protection and more). The app calculates the ranking.`, img: "m/116-needs-assessment" },
+    { t: `<b>DIP</b> (MOB-13): plan one campaign day: which plan and day, the settlement, route and meeting point, important places and targets.`, img: "m/120-dip" },
+    { t: `The <b>Monitoring</b> tools: <b>Action Tracker</b> and <b>Transition Tracker</b> update the progress of planned activities; the tracker fills itself once your community has an approved plan. <b>Supervision Visit</b> is for supervisors.`, imgs: [["m/117-capture-monitoring", "Monitoring tools"], ["m/118-action-tracker", "Action Tracker"], ["m/119-supervision-visit", "Supervision Visit"]] },
+    { t: `<b>Screening</b> (supervisors): a 10-step competency screening of a mobilizer candidate, starting with bio-data.`, img: "m/121-screening" },
+    { t: `If you work in more than one project, tap the project name on ${ui("Capture")} to switch. Everything you capture goes to the project shown there.`, img: "m/122-choose-project" },
+  ],
+  tips: ["If you leave a form halfway, the app asks “Leave this form? Your answers are saved.” Choose Leave and continue later from My Work › Drafts."],
+  mistakes: ["Capturing under the wrong project. Check the project name before you start."],
+  practice: ["Open each tool once and read its sections", "Fill in one Attendance session with three attendees"] },
+
+{ id: "f-security", role: "field", title: "Keep your phone and data safe", mins: 5,
+  goal: "Lock, unlock and hand over a phone the right way.",
+  steps: [
+    { t: `The app locks itself when you leave it for a while. Type your PIN (or use your fingerprint) to continue.`, img: "m/10-pin-unlock" },
+    { t: `${ui("More")} › ${ui("Settings")}: change the language (English or Hausa), the app lock, fingerprint unlock and whether the weekly and monthly report tools appear on Capture.`, img: "m/64-settings" },
+    { t: `${ui("More")} › ${ui("Organization")} shows your organization and its registration progress.`, img: "m/63-organization" },
+    { t: `To hand the phone to someone else, use ${ui("Settings")} › ${ui("Sign out")}. If anything is not sent yet, the app stops you: <b>“Send your work first”</b>. When everything is sent it confirms that the phone will forget your sign-in, PIN and saved data.`, imgs: [["m/90-signout-confirm", "Blocked: a draft is still on the phone"], ["m/91-signout-dialog", "Safe to sign out"]] },
+  ],
+  tips: ["A lost or stolen phone: tell your administrator at once. They can wipe the app's data remotely the next time it connects."],
+  mistakes: ["Sharing your PIN with a colleague so they can “just finish a form”."],
+  practice: ["Switch the app to Hausa and back", "Find the Sign out button (do not press it)"] },
+
+/* ============================ SUPERVISOR ============================ */
+{ id: "s-signin", role: "sup", title: "Sign in to the web platform", mins: 5,
+  goal: "Open the web platform and find your way around the menu.",
+  steps: [
+    { t: `Open the address your administrator gave you in Chrome, Edge or Firefox. Type your email and password and press ${ui("Sign in")}.`, img: "w/s01-login" },
+    { t: `Home shows quick links and your recent projects. The left menu only lists what your role allows: a supervisor sees <b>Home</b>, <b>Dashboards</b>, <b>Projects</b> and <b>Notifications</b>. The bell at the top right shows unread notifications; the moon icon switches dark mode.`, img: "w/s02-home" },
+  ],
+  tips: ["Do not save your password in a shared computer's browser.", "Forgot your password? Ask your administrator to reset it."],
+  mistakes: [], practice: ["Sign in and open your project from Projects"] },
+
+{ id: "s-review", role: "sup", title: "Review what the field sends", mins: 20,
+  goal: "Approve good records, and send back records that need a correction with a clear reason.",
+  intro: "This is the most important job in the platform. Nothing a field worker sends counts in dashboards, reports or exports until a reviewer approves it. Unreviewed records wait in an operational pool, visible only to reviewers.",
+  steps: [
+    { t: `Open ${ui("Projects")}, choose the project, then the ${ui("Reviews")} tab. The queue lists each submission with the tool, community, who sent it, its state and when it arrived. Use the tabs <b>All open</b>, <b>Awaiting review</b> and <b>Under review</b>, or filter by tool code.`, img: "w/s03-review-queue" },
+    { t: `Click a row. A panel opens with every answer laid out against the form it was captured with. <b>Raw JSON</b> shows exactly what the phone stored, for troubleshooting.`, img: "w/s04-review-sheet", cap: "A Community Mapping submission from Amina Yusuf. GPS coordinates are hidden in this manual." },
+    { t: `If everything is correct, click ${ui("Approve submission")}. A message confirms <b>“Submission moved to approved.”</b> The record now counts officially; a new community appears in the community list.`, img: "w/s05-approved-toast" },
+    { t: `If something needs correcting, type a short <b>Reason code</b> (for example <code>incomplete</code>) and a <b>Reason note</b> the field worker will understand, then click ${ui("Request redo")}.`, img: "w/s06-redo-reason" },
+    { t: `The record leaves the queue. On the field worker's next sync it appears under <b>Needs a fix</b> with your note, and they can correct and resend it.`, img: "w/s07-redo-toast" },
+    { t: `Use ${ui("Reject")} only for a record that should never count (a duplicate, a test, the wrong community). A reason is required for Request redo and Reject.` },
+  ],
+  tips: ["Write the note as a request: “Please confirm the Imam's phone number and resend.”", "Review daily. Field workers wait for your decision, and dashboards only move when you approve."],
+  mistakes: ["Approving to “clear the queue” without reading. Approved data goes straight into official numbers and reports.", "Rejecting when a correction is possible. Request redo keeps the field worker's work."],
+  practice: ["Approve one submission", "Request a redo on another with a clear note", "Ask the field worker to confirm they received it"] },
+
+{ id: "s-community", role: "sup", title: "Read a community's records", mins: 15,
+  goal: "Use the community hub to see everything known about one community.",
+  steps: [
+    { t: `From the project's ${ui("Mobilization")} › ${ui("Communities")} list (or any link), open a community. <b>Community Profile</b> shows location, population, access, security and key structures, with counters along the top. ${ui("Export")} downloads the profile.`, img: "w/m13-community-profile" },
+    { t: `${ui("Mobilization")} › <b>Stakeholders</b> lists everyone recorded, with influence, interest and their group. You can filter by group, export, or add a stakeholder.`, img: "w/m14-stakeholders" },
+    { t: `<b>Matrix</b> places stakeholders on the influence / interest grid: <b>Key Players</b>, <b>Keep Satisfied</b>, <b>Keep Informed</b> and <b>Monitor</b>. Download it as JPEG or PDF for meetings.`, img: "w/m15-matrix" },
+    { t: `<b>Resources</b>, <b>Needs &amp; Priorities</b>, <b>Problems</b> and <b>Plans</b> show the other mobilization tools for the community.`, imgs: [["w/m16-resources", "Resources"], ["w/m17-needs", "Needs & priorities"], ["w/m19-plans", "Plans"]] },
+  ],
+  tips: ["If something the field says they sent is missing, check the project's Reviews tab. It is probably waiting for approval."],
+  mistakes: [], practice: ["Open a community and download its stakeholder matrix as a PDF"] },
+
+{ id: "s-monitoring", role: "sup", title: "Supervision visits and trackers", mins: 15,
+  goal: "Follow implementation in a community and record your supervision visits.",
+  steps: [
+    { t: `In a community, open ${ui("Monitoring")} › <b>Supervision</b> to see past visits, who supervised and the compliance score. ${ui("New visit")} records one from the web; on the phone use the Supervision Visit tool.`, img: "w/m22-supervision" },
+    { t: `<b>Implementation</b> is the living tracker of the community's action plan. Each row is a planned activity marked Planned, Ongoing or Completed. Click ${ui("Sync from action plan")} to pull in the rows of a newly finalized plan.`, img: "w/m20-implementation" },
+    { t: `<b>Transition</b> follows the transition road map in the same way; create it once the road map is finalized.`, img: "w/m21-transition" },
+    { t: `${ui("Reporting")} › <b>Attendance</b> lists sessions with their attendees. ${ui("Digitize photographed sheet")} turns a photo of a paper sign-in sheet into rows for you to check.`, img: "w/m24-attendance" },
+  ],
+  tips: [], mistakes: ["Editing tracker rows that a field worker is updating from the phone at the same time. Agree who updates which rows."],
+  practice: ["Open the supervision visits for a community and read the latest compliance score"] },
+
+{ id: "s-notify", role: "sup", title: "Notifications", mins: 5,
+  goal: "Stay on top of new submissions and decisions without checking every page.",
+  steps: [
+    { t: `The bell at the top right shows how many notifications are unread. ${ui("Notifications")} lists them all; click one to open the record.`, img: "w/m36-notifications" },
+    { t: `${ui("Settings")} › <b>Notification preferences</b> lets you choose what reaches you in the app and by email.`, img: "w/m37-notif-prefs" },
+  ],
+  tips: ["Turn on email for review requests if you are not on the platform every day."], mistakes: [], practice: ["Set your notification preferences"] },
+
+/* ============================ PROGRAMME / M&E ============================ */
+{ id: "p-dash", role: "mgr", title: "Home and dashboards", mins: 15,
+  goal: "Read the official numbers and know exactly what they include.",
+  steps: [
+    { t: `Home welcomes you and links to the DACR framework, your projects and quick links.`, img: "w/m01-home" },
+    { t: `<b>Dashboards</b> brings the key indicators together across your projects. Use the period chips (All time, Last 30 days, … Year to date) or the From / To dates, and Day / Week / Month to group charts.`, img: "w/m02b-dashboards-full", cap: "The dashboard page (full length)." },
+    { t: `Every dashboard says <b>Approved Only</b> by default. Ticking <b>Operational</b> adds unreviewed records and relabels itself, so nobody mistakes one for the other. Use operational numbers to see what is coming, and approved numbers for anything official.`, img: "w/m04-project-overview", cap: "A project overview with the Operational toggle at the top right." },
+  ],
+  tips: ["If a number looks too low, ask first: has it been approved? Then check the date filter and project."],
+  mistakes: ["Reporting operational (unreviewed) figures to a donor or government partner."],
+  practice: ["Compare a count with Operational on and off", "Change the period to Last 90 days"] },
+
+{ id: "p-projects", role: "mgr", title: "Work inside a project", mins: 15,
+  goal: "Find any record of a project through its five tabs.",
+  steps: [
+    { t: `<b>Projects</b> lists the projects you are assigned to.`, img: "w/m03-projects" },
+    { t: `A project has five tabs: <b>Overview</b> (numbers and activity over time), <b>Mobilization</b>, <b>Monitoring</b>, <b>Reporting</b> and <b>Reviews</b>.`, img: "w/m04-project-overview" },
+    { t: `${ui("Mobilization")} › <b>Communities</b> lists every mapped community with filters for state, LGA and ward.`, img: "w/m05-proj-communities" },
+    { t: `${ui("Mobilization")} › <b>Screenings</b> holds mobilizer competency screenings; <b>ToR</b> holds the project's Terms of Reference, versioned.`, imgs: [["w/m06-proj-screenings", "Screenings"], ["w/m07-proj-tor", "Terms of Reference"]] },
+  ],
+  tips: [], mistakes: [], practice: ["Find the community with the largest population in your project"] },
+
+{ id: "p-dip", role: "mgr", title: "Plan a campaign with a DIP", mins: 20,
+  goal: "Prepare, approve and follow a Detailed Implementation Plan (DIP) and the dissemination checklist.",
+  steps: [
+    { t: `${ui("Monitoring")} › <b>DIP</b> lists the plans by round, ward and status (Draft, Submitted, Approved).`, img: "w/m08-proj-dip" },
+    { t: `Open a DIP to see its day plans: one row per settlement per day, with households planned, doses, vials, safety boxes, transport and who is assigned. When the DIP is approved, each day appears on the assigned field worker's <b>My Schedule</b>.`, img: "w/m09-dip-planner" },
+    { t: `${ui("Monitoring")} › <b>Dissemination</b>: the programme dissemination checklist. Add activities, then update their status and comments.`, img: "w/m10-dissemination" },
+  ],
+  tips: ["Assign each day to the field worker who will actually go. Their phone only shows their own days."],
+  mistakes: ["Forgetting to approve the DIP. Unapproved days never reach the phones."], practice: ["Open a DIP and find who is assigned to its first day"] },
+
+{ id: "p-campaign", role: "mgr", title: "Follow campaign execution", mins: 10,
+  goal: "Compare what was planned with what teams achieved each day.",
+  steps: [
+    { t: `${ui("Reporting")} › <b>Campaign</b> shows the approved house-to-house tallies against the DIP days: settlement, team, field user, households, children immunized, coverage and revisits pending. The tabs switch to the tally report, revisits and plan vs actual.`, img: "w/m11-campaign" },
+  ],
+  tips: ["Coverage is calculated from approved tallies only. A day with no tally yet usually means the tally is still waiting for review."], mistakes: [], practice: ["Find the day with the lowest coverage"] },
+
+{ id: "p-reports", role: "mgr", title: "Write and sign off reports", mins: 25,
+  goal: "Produce weekly, monthly and activity reports from approved data and sign them off.",
+  intro: "Reports pull their figures from a numbered <b>facts document</b> built from approved records only. You write the narrative; the numbers come from the data.",
+  steps: [
+    { t: `<b>Reports</b> opens the studio. Pick a template: Activity Report, Weekly Report, Monthly Narrative Report, Project Synthesis Report or Program Handover Form. Below it you see every report instance with its state.`, img: "w/m27-reports" },
+    { t: `A <b>draft</b> report shows the figures from the facts document on the right, with ${ui("Regenerate")} to rebuild the facts. Write the narrative, then ${ui("Send for review")}.`, img: "w/m29-report-weekly-draft" },
+    { t: `A reviewer opens the report, reads the facts and comments, and approves or returns it.`, img: "w/m30-report-activity-review" },
+    { t: `An <b>approved</b> report is pinned to the facts it was approved against (for example “facts v1”) and can be exported to PDF or Word. If the facts change later, the panel offers <b>Show what changed</b>.`, img: "w/m28-report-weekly-approved" },
+    { t: `Inside a community, ${ui("Reporting")} › ${ui("Reports")} › <b>Field reports</b> lists the activity reports from the field, filterable by template, state, author and period, and exportable to Word.`, img: "w/m23b-field-reports" },
+  ],
+  tips: ["Approval is blocked until every flagged figure is resolved or justified. The reason is shown above the buttons."],
+  mistakes: ["Typing numbers into the narrative that contradict the facts panel."], practice: ["Open the draft weekly report and regenerate its facts", "Export an approved report"] },
+
+{ id: "p-payments", role: "mgr", title: "Manage payment sheets", mins: 15,
+  goal: "Complete and finalize who gets paid for an activity, with financial data protected.",
+  steps: [
+    { t: `<b>Payment sheets</b> lists every sheet with its activity, status (Draft, Awaiting attendance, Not matched, Finalized), payees and total.`, img: "w/m31-payments" },
+    { t: `Open a sheet to complete each payee's account name, 10-digit NUBAN, bank and amount. The banner names anything missing. Finalize when every payable row is complete.`, img: "w/m32-payment-sheet" },
+    { t: `Account numbers are personal financial data. Only roles with the payments permission see them in full; everyone else sees them masked.`, img: "w/m25-comm-payments" },
+  ],
+  tips: [], mistakes: ["Exporting payment sheets to personal email or WhatsApp."], practice: ["Find which fields are missing on the draft sheet"] },
+
+/* ============================ ADMINISTRATOR ============================ */
+{ id: "a-order", role: "admin", title: "Set up a new instance, in order", mins: 10,
+  goal: "Know the order that avoids dead ends when you configure the platform for a new organization.",
+  intro: `<p>Each step needs the one before it. Follow this order on a new installation:</p>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Step</th><th>Why it comes here</th></tr></thead><tbody>
+  <tr><td>1</td><td><b>Organization</b> profile</td><td>Name and logo appear on exports and the app.</td></tr>
+  <tr><td>2</td><td><b>Reference data</b>: geography and option lists</td><td>Every form picker and project needs states, LGAs, wards and settlements.</td></tr>
+  <tr><td>3</td><td><b>Roles</b></td><td>Users are given roles, so roles come first.</td></tr>
+  <tr><td>4</td><td><b>Projects</b></td><td>A project declares the states it covers; field workers must be assigned to one to sign in on a phone.</td></tr>
+  <tr><td>5</td><td><b>Users</b></td><td>Give each a role and project assignment (and a geographic scope if they should only see part of the country).</td></tr>
+  <tr><td>6</td><td><b>Forms</b> and <b>scoring weights</b></td><td>Check the published versions before the first capture.</td></tr>
+  </tbody></table></div>`,
+  steps: [], tips: [], mistakes: [], practice: ["Write down who in your organization owns each of the six steps"] },
+
+{ id: "a-org", role: "admin", title: "Organization profile", mins: 10,
+  goal: "Complete the organization's profile and government registration items.",
+  steps: [
+    { t: `${ui("Organization")} shows the name, logo and a <b>Government Recognition compliance</b> checklist. Click ${ui("Provide now")} beside each item to add it, or ${ui("Upload logo")} (PNG or JPEG, up to 2 MB).`, img: "w/a02-organization" },
+  ],
+  tips: ["Field workers see the registration progress under More › Organization on their phones."], mistakes: [], practice: ["Upload your logo and fill in the registration number"] },
+
+{ id: "a-users", role: "admin", title: "Add users and give them access", mins: 15,
+  goal: "Invite staff with the right role and project.",
+  steps: [
+    { t: `${ui("Users")} lists everyone, filterable by role, project and status. Each row has buttons for ${ui("Roles")}, ${ui("Projects")}, ${ui("Deactivate")} and ${ui("Delete")}.`, img: "w/a03-users", cap: "Users filtered to the Gezawa Polio Outreach 2026 project." },
+    { t: `Click ${ui("Invite user")}. Enter the email, a temporary password, first and last name, tick the role(s) and the project(s), and save. Give the person their email and temporary password privately.` },
+    { t: `A <b>field worker</b> needs the <b>Field Worker (CSO)</b> role <b>and</b> a project assignment. Without a project, the phone refuses to sign them in.` },
+    { t: `When someone leaves, click ${ui("Deactivate")}. Their records stay; they can no longer sign in.` },
+  ],
+  tips: ["Prefer Deactivate to Delete. Records keep pointing at the person who made them."],
+  mistakes: ["Giving everyone the Instance Super Admin role to “make it work”."], practice: ["Invite a practice field worker and sign in with them on a phone"] },
+
+{ id: "a-roles", role: "admin", title: "Roles and permissions", mins: 10,
+  goal: "Understand the built-in roles and adjust what each may do.",
+  steps: [
+    { t: `${ui("Roles")} lists each role with its number of permissions and users. <b>System</b> roles are built in: Donor / Observer, Field Worker (CSO), Instance Super Admin, Programme Manager and Supervisor / Monitor.`, img: "w/a05-roles" },
+    { t: `Click ${ui("Edit")} on a role to change its description and tick its permissions, such as <b>Review submissions</b>, <b>Manage payment sheets</b> or <b>Approve / sign off reports</b>. ${ui("Create role")} makes a new one.`, img: "w/a06-role-edit" },
+  ],
+  tips: ["Personal financial data (account numbers) is only visible with the payments permission. Give it to finance staff only."], mistakes: [], practice: ["Open the Supervisor / Monitor role and list its permissions"] },
+
+{ id: "a-projects", role: "admin", title: "Create a project", mins: 10,
+  goal: "Create a project and declare where it works.",
+  steps: [
+    { t: `${ui("Projects")} › ${ui("Create project")}: type the name and programme type, choose the status and dates, and tick the <b>States covered</b>. Communities can only be mapped inside these states.`, img: "w/a14-project-new" },
+  ],
+  tips: [], mistakes: ["Forgetting a state: field workers then cannot map communities there."], practice: ["Create a practice project covering one state"] },
+
+{ id: "a-refdata", role: "admin", title: "Reference data", mins: 20,
+  goal: "Maintain the places and answer lists that every form uses.",
+  steps: [
+    { t: `${ui("Reference Data")} › <b>Option Lists</b>: every dropdown in the forms (accessibility status, age category, disciplines…). Select a list to add, relabel (English and Hausa) or deactivate items.`, img: "w/a07-refdata" },
+    { t: `<b>Geography</b> shows states › LGAs › wards › settlements in columns. Click through to find a place; ${ui("Import wards")} and ${ui("Import settlements")} load spreadsheets.`, img: "w/a08-refdata-geo", cap: "Kano › Gezawa › Zango and its settlements." },
+    { t: `<b>Registries</b> hold shared lists such as regulatory authorities and external organizations.` },
+  ],
+  tips: ["Imports are all-or-nothing. If one row is wrong, nothing is written; download the errors, fix and re-validate.", "Phones pick up reference changes on their next sync."],
+  mistakes: ["Deleting an entry that records use. Deactivate it instead; System entries cannot be deleted."], practice: ["Add a Hausa label to one option item"] },
+
+{ id: "a-forms", role: "admin", title: "Forms and scoring weights", mins: 10,
+  goal: "See which form versions are live and how needs scores are weighted.",
+  steps: [
+    { t: `${ui("Forms")} lists every published form schema. Select one to see its version, publish date and fields. Published forms are never edited; a change is published as a new version, and old records keep the version they were captured with.`, img: "w/a11-forms" },
+    { t: `${ui("Scoring Weights")} sets the weight of each needs-assessment indicator by sector, with a live preview. Saving publishes a new version; past assessments keep their original weights.`, img: "w/a10-scoring" },
+  ],
+  tips: [], mistakes: [], practice: ["Find the current version of the Community Mapping Tool"] },
+
+{ id: "a-integrations", role: "admin", title: "Integrations and audit log", mins: 10,
+  goal: "Connect other systems safely and trace who did what.",
+  steps: [
+    { t: `${ui("Integrations")} issues scoped tokens for other systems (such as a DHIS2 middleware or a BI tool), manages webhooks and shows the delivery log. Issue one token per system so you can revoke it alone.`, img: "w/a12-integrations" },
+    { t: `${ui("Audit Log")} records every change, review, export and sign-in. Filter by action, user email, record type, record ID and date range.`, img: "w/a13-audit" },
+  ],
+  tips: ["Revoke a token immediately if it is shared by mistake."], mistakes: [], practice: ["Find your own sign-in in the audit log"] },
+];
+
+/* ------------------------- extra pages ------------------------- */
+const QUIZZES = {
+  field: [
+    { q: "You send a form with no signal. What happens?", o: ["It is lost and you must re-type it", "It is saved on the phone and sent when you have signal", "The app refuses to send until you have signal"], a: 1, w: "Every form is saved on the phone first. It waits under My Work › Waiting and sends itself later." },
+    { q: "Where do you find a form your supervisor returned?", o: ["My Work › Needs a fix", "My Work › Drafts", "Settings › Sync log"], a: 0, w: "Returned forms appear under Needs a fix with your supervisor's note, and Home shows a red banner." },
+    { q: "When is the right moment to capture the GPS position of a community?", o: ["At the office before leaving", "Standing inside the community, once the accuracy settles", "Any time; it is optional"], a: 1, w: "The position should be taken in the community. Under 30 m accuracy is good." },
+    { q: "A colleague needs your phone for the day. What do you do?", o: ["Tell them your PIN", "Make sure everything is sent, then Sign out", "Uninstall the app"], a: 1, w: "Sign out once everything is sent. The app blocks sign-out while work is still on the phone." },
+  ],
+  sup: [
+    { q: "A field worker's stakeholder record has a wrong phone number. What do you choose?", o: ["Approve submission", "Request redo, with a clear note", "Reject"], a: 1, w: "Request redo sends it back to the phone under Needs a fix, with your note, so it can be corrected." },
+    { q: "Which records count in dashboards and reports?", o: ["Everything that reaches the server", "Only approved records", "Only records from supervisors"], a: 1, w: "This is the review gate. Unreviewed records stay in the operational pool." },
+    { q: "A field worker says they sent a form, but you cannot find it in the community. Where do you look first?", o: ["The project's Reviews tab", "The audit log", "Ask them to send it again"], a: 0, w: "It is probably waiting for approval in the review queue." },
+  ],
+  mgr: [
+    { q: "A dashboard number looks too low. What is the first thing to check?", o: ["Whether the records have been approved", "Whether the browser needs refreshing", "Whether the project is active"], a: 0, w: "Dashboards show Approved Only by default. Then check the date filter and project." },
+    { q: "A DIP day is not showing on the field worker's phone. Why?", o: ["The DIP is not approved yet, or the day is assigned to someone else", "Phones never show DIP days", "The field worker must type it in"], a: 0, w: "Only days of approved DIPs, assigned to that worker, reach My Schedule." },
+    { q: "An approved report says “facts v1” but the facts panel now shows v2. Is that a problem?", o: ["Yes, the report is broken", "No, the report stays pinned to the facts it was approved against", "Yes, re-approve it immediately"], a: 1, w: "That is provenance working. Show what changed explains the difference." },
+  ],
+  admin: [
+    { q: "A new field worker cannot sign in on the phone, but can sign in on the web. What is missing?", o: ["A project assignment", "A fingerprint", "A new form version"], a: 0, w: "Phone sign-in requires the user to be assigned to at least one project." },
+    { q: "An option list item is no longer used. What do you do?", o: ["Delete it", "Deactivate it", "Rename it to “old”"], a: 1, w: "Deactivate. Records that used it keep their meaning." },
+    { q: "You need to change a question on a published form. How does it work?", o: ["Edit the published form in place", "Publish a new version; old records keep their version", "Delete the form and recreate it"], a: 1, w: "Published forms are never edited. A change is a new version." },
+  ],
+};
+
+const FAQ = [
+  ["field", "“Email or password is not correct.”", "Check the email letter by letter and the capital letters in the password. Still stuck? Ask your administrator to reset your password."],
+  ["field", "The phone will not let me sign in although my password is right", "Your account is probably not assigned to a project yet. Ask your administrator to add you to the project you work on."],
+  ["field", "“The connection is too slow right now. Try again.” during the first download", "Move to better signal or Wi-Fi and tap Try again. If it keeps failing, tell your administrator: your account may be set to download the whole country's settlements and needs a geographic scope (state or LGA)."],
+  ["field", "I forgot my PIN", "Ask your supervisor or administrator before doing anything. Signing out or reinstalling deletes anything not yet sent."],
+  ["field", "My form says “Waiting” for a long time", "Open Home, tap the banner and press Send now when you have signal. If it still waits, open Settings › Sync log and share it with your supervisor."],
+  ["field", "A dropdown is missing an option", "New options reach the phone on the next sync. Open the app with signal. If it is still missing, tell your supervisor; an administrator may need to add or reactivate it."],
+  ["sup", "Field data synced but I cannot find it", "Look in Project › Reviews first: it is waiting for approval. It only appears in the community and dashboards after approval."],
+  ["mgr", "A number on a dashboard looks too low", "Check the Approved only / Operational toggle, then the date filter and the project."],
+  ["mgr", "I cannot approve a report", "Approval is blocked until the facts are assembled and every flagged figure is resolved or justified. The reason is shown above the buttons."],
+  ["mgr", "I cannot finalize a payment sheet", "The banner names the missing fields. Every payable row needs an account name, a 10-digit NUBAN, a bank and an amount."],
+  ["admin", "My spreadsheet import was rejected and nothing was written", "Imports are all-or-nothing. Download the errors, fix the rows (often a parent code that does not exist or a duplicated code) and re-validate. Only .xlsx and UTF-8 .csv are accepted."],
+  ["admin", "I cannot delete a reference-data entry", "Something uses it. Deactivate it instead. Entries marked System can never be deleted."],
+  ["admin", "Home says I have no permissions but I can do everything", "You are a superuser without a role. Assign Instance Super Admin for an accurate list."],
+];
+
+const GLOSSARY = [
+  ["CoMM-R", "Community Mobilization, Monitoring and Reporting: eHealth Africa's framework, digitized by this platform."],
+  ["DACR", "The framework's four phases: Entry, Planning, Implementation and Transition, with the community at the centre."],
+  ["Project", "A programme (for example a polio outreach) covering one or more states. Everything belongs to a project."],
+  ["Community", "A mapped settlement inside a project. Created when a Community Mapping form is approved."],
+  ["Tool / form", "A digital version of a CoMM-R paper tool, such as MOB-04 Community Mapping or REP-05 Activity Report."],
+  ["Submission", "One filled-in form sent from a phone, waiting for review."],
+  ["Review gate", "The rule that only approved records count in dashboards, reports, exports and prefill."],
+  ["Operational pool", "Records that have arrived but are not yet approved. Visible to reviewers only."],
+  ["Request redo", "A reviewer's decision to send a record back to the field worker for correction."],
+  ["DIP", "Detailed Implementation Plan: the day-by-day campaign plan per settlement and team."],
+  ["Tally", "The house-to-house record of a campaign day (households visited, children immunized, revisits)."],
+  ["Facts document", "The numbered set of figures (v1, v2…) a report is built from, assembled from approved records."],
+  ["Stakeholder group", "Key Players, Keep Satisfied, Keep Informed or Monitor, worked out from influence and interest."],
+  ["Geo scope", "A limit on which states, LGAs or wards a user can see."],
+  ["NUBAN", "The 10-digit Nigerian bank account number required on payment sheets."],
+  ["Sync", "The phone sending your work and receiving forms, places, reviews and schedules."],
+];
+
+/* --------------------------- state --------------------------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("commr-training:" + k); return v ? JSON.parse(v) : d } catch { return d } },
+  set(k, v) { try { localStorage.setItem("commr-training:" + k, JSON.stringify(v)) } catch {} },
+};
+let done = store.get("done", {});
+let checks = store.get("checks", {});
+let role = store.get("role", "all");
+const byId = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+
+/* --------------------------- helpers --------------------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const src = p => (p.startsWith("m/") ? "img/mobile/" + p.slice(2) : "img/web/" + p.slice(2)) + ".webp";
+const strip = h => h.replace(/<[^>]+>/g, "");
+function shot(p, cap) {
+  const kind = p.startsWith("m/") ? "phone" : "web";
+  const alt = cap || "Screenshot";
+  return `<figure><button class="shot ${kind}" data-zoom="${src(p)}" data-cap="${esc(strip(cap || ""))}" aria-label="Enlarge: ${esc(strip(alt))}"><img src="${src(p)}" alt="${esc(strip(alt))}" loading="lazy"></button>${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+}
+const roleBadge = r => r === "all" ? "" : `<span class="badge ${ROLES[r].cls}"><span class="dot"></span>${ROLES[r].name}</span>`;
+const lessonsFor = r => LESSONS.filter(l => r === "all" || l.role === r);
+
+/* --------------------------- nav --------------------------- */
+const PAGES = [["home", "Start here"], ["flow", "From the field to the dashboard"]];
+const END = [["faq", "Troubleshooting"], ["glossary", "Glossary"], ["trainer", "Trainer's guide"]];
+function renderNav(current) {
+  let h = `<div class="navgroup"><h4>Everyone</h4>${PAGES.map(([id, t]) => `<a href="#${id}" ${current === id ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</div>`;
+  for (const r of Object.keys(ROLES)) {
+    if (role !== "all" && role !== r) continue;
+    const ls = lessonsFor(r);
+    h += `<div class="navgroup"><h4 class="${ROLES[r].cls}"><span class="dot"></span>${ROLES[r].name}</h4>` +
+      ls.map(l => `<a href="#${l.id}" ${current === l.id ? 'aria-current="page"' : ""}><span class="tick ${done[l.id] ? "done" : ""}" aria-hidden="true">✓</span><span>${l.title}<span class="sr" hidden>${done[l.id] ? " (done)" : ""}</span></span></a>`).join("") +
+      `<a href="#quiz-${r}" ${current === "quiz-" + r ? 'aria-current="page"' : ""}><span class="tick" aria-hidden="true">?</span><span>Check your knowledge</span></a></div>`;
+  }
+  h += `<div class="navgroup"><h4>Reference</h4>${END.map(([id, t]) => `<a href="#${id}" ${current === id ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</div>`;
+  $("#navlist").innerHTML = h;
+  document.querySelectorAll(".roles button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === role)));
+  const ls = lessonsFor(role), n = ls.filter(l => done[l.id]).length;
+  $("#prog-pill").textContent = `${n} of ${ls.length} lessons done`;
+}
+
+/* --------------------------- views --------------------------- */
+function viewHome() {
+  const rc = Object.entries(ROLES).map(([r, v]) => {
+    const ls = lessonsFor(r), n = ls.filter(l => done[l.id]).length, mins = ls.reduce((a, l) => a + l.mins, 0);
+    return `<button class="card rolecard ${v.cls}" data-pick="${r}"><h3>${v.name}</h3><p>${v.blurb}</p>
+      <span class="count">${ls.length} lessons · about ${Math.round(mins / 5) * 5} min · ${n} done</span><span class="bar"><i style="width:${ls.length ? n / ls.length * 100 : 0}%"></i></span></button>`;
+  }).join("");
+  return `
+  <section class="hero">
+    <div><h1>Learn <span style="white-space:nowrap">SMART CoMM-R</span>, one task at a time</h1>
+      <p>Step-by-step lessons for the web platform and the field app, with real screens from a training project in Gezawa LGA, Kano. Pick your role, work through the lessons, try each one yourself and tick it off.</p>
+      <a class="btn" href="#flow">See how it all fits together →</a></div>
+    <div class="hero-shots" aria-hidden="true"><img class="p" src="img/mobile/08-home.webp" alt=""><img class="w" src="img/web/m04-project-overview.webp" alt=""></div>
+  </section>
+  <div class="section"><h2>Choose your role</h2><p class="lead">The lessons are grouped by job. Most people only need their own track plus “Start here”. Your progress is saved in this browser.</p><div class="cards">${rc}</div></div>
+  <div class="section"><h2>Five ideas that explain everything else</h2><p class="lead">Read these before any lesson. Almost every question in training comes back to one of them.</p>
+  <div class="cards">
+    <div class="card"><h3>Project → community → records</h3><p>Every record belongs to a community, and every community to a project. Field workers only see the projects they are assigned to.</p></div>
+    <div class="card"><h3>The review gate</h3><p>Nothing counts until a reviewer approves it. Dashboards, reports, exports and prefill use approved records only.</p></div>
+    <div class="card"><h3>Offline first</h3><p>The phone saves every form before sending. Capture without signal; the app sends when it can.</p></div>
+    <div class="card"><h3>Versions, not edits</h3><p>Forms, scoring weights, reports and the ToR are versioned. Old records keep the version they were made with.</p></div>
+    <div class="card"><h3>Everything is recorded</h3><p>Every change, review, export and sign-in lands in the audit log, with who and when.</p></div>
+  </div></div>
+  <div class="section"><h2>Who does what</h2><div class="tbl"><table><thead><tr><th>Role</th><th>Works on</th><th>Main jobs</th></tr></thead><tbody>
+    <tr><td><span class="badge r-field"><span class="dot"></span>Field worker</span></td><td>Phone app</td><td>Map communities, record stakeholders, needs, plans, attendance, activity reports, campaign tallies</td></tr>
+    <tr><td><span class="badge r-sup"><span class="dot"></span>Supervisor</span></td><td>Web (and phone for visits)</td><td>Review and approve submissions, ask for fixes, supervision visits, trackers</td></tr>
+    <tr><td><span class="badge r-mgr"><span class="dot"></span>Programme / M&amp;E</span></td><td>Web</td><td>Dashboards, DIPs, campaign follow-up, reports and sign-off, payment sheets</td></tr>
+    <tr><td><span class="badge r-admin"><span class="dot"></span>Administrator</span></td><td>Web</td><td>Organization, users, roles, projects, reference data, forms, integrations, audit</td></tr>
+  </tbody></table></div></div>`;
+}
+
+function viewFlow() {
+  return `<div class="lesson-head"><div class="crumb"><span class="badge"><span class="dot r-all"></span>Everyone</span><span>5 min</span></div>
+  <h1>From the field to the dashboard</h1><p class="goal">One record's journey through the platform. This is the loop every team member is part of.</p></div>
+  <div class="flow" role="list">
+    <div class="node r-field" role="listitem"><span class="who">Field worker · phone</span><b>1. Capture</b><span>Fills in a form, online or offline. It is saved on the phone first.</span></div>
+    <div class="node r-field" role="listitem"><span class="who">Phone · automatic</span><b>2. Send</b><span>The app sends when it has signal. The record lands in the review queue.</span></div>
+    <div class="node gate r-sup" role="listitem"><span class="who">Supervisor · web</span><b>3. Review</b><span>Approve, request a redo with a note, or reject.</span></div>
+    <div class="node r-field" role="listitem"><span class="who">Field worker · phone</span><b>4. Fix if asked</b><span>A returned record shows under Needs a fix. Correct and resend.</span></div>
+    <div class="node r-mgr" role="listitem"><span class="who">Everyone · web</span><b>5. Count</b><span>Approved records appear in the community, dashboards, reports and exports.</span></div>
+  </div>
+  <div class="section"><h2>See it happen</h2><p class="lead">These screens are one real record: Amina Yusuf maps Charo Cikin Gari in Zango ward, and Grace Okafor reviews it.</p>
+  <ol class="steps">
+    <li class="step"><div class="step-body"><p>Amina finishes the Community Mapping form and taps ${ui("Send")}.</p><div class="shots">${shot("m/84-sections-overview", "All required sections complete")}${shot("m/85-send-result", "“Saved. It will send when you have signal.”")}</div></div></li>
+    <li class="step"><div class="step-body"><p>It arrives in the project's review queue as <b>Synced</b>.</p>${shot("w/s03-review-queue")}</div></li>
+    <li class="step"><div class="step-body"><p>Grace opens it, checks the answers and approves.</p>${shot("w/s05-approved-toast", "“Submission moved to approved.”")}</div></li>
+    <li class="step"><div class="step-body"><p>Grace returns a stakeholder record with a note. On Amina's phone it shows under <b>Needs a fix</b>.</p><div class="shots">${shot("m/101-mywork-needs-fix", "The supervisor's note on the phone")}${shot("m/104-fix-sent", "Fixed and sent again")}</div></div></li>
+    <li class="step"><div class="step-body"><p>Only now do the numbers move on the project overview, which counts <b>Approved Only</b>.</p>${shot("w/m04-project-overview")}</div></li>
+  </ol></div>
+  <div class="extras"><div class="callout key"><h3>The one rule to remember</h3><p style="margin:0">If a number looks wrong or a record seems missing, ask first: <b>has it been approved?</b></p></div></div>`;
+}
+
+function viewLesson(l) {
+  const ls = lessonsFor(role).length ? lessonsFor(role) : LESSONS;
+  const order = ls.includes(l) ? ls : LESSONS;
+  const i = order.indexOf(l), prev = order[i - 1], next = order[i + 1];
+  const steps = l.steps.map(s => {
+    let media = "";
+    if (s.img) media = shot(s.img, s.cap);
+    if (s.imgs) media = `<div class="shots">${s.imgs.map(([p, c]) => shot(p, c)).join("")}</div>`;
+    return `<li class="step"><div class="step-body"><p>${s.t}</p>${media}</div></li>`;
+  }).join("");
+  const box = (cls, title, items) => items && items.length ? `<div class="callout ${cls}"><h3>${title}</h3><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
+  const ch = checks[l.id] || {};
+  return `<article>
+  <div class="lesson-head"><div class="crumb">${roleBadge(l.role)}<span>about ${l.mins} min</span></div>
+  <h1>${l.title}</h1><p class="goal">${l.goal}</p></div>
+  ${l.intro ? `<div class="prose" style="margin-bottom:24px">${l.intro.startsWith("<") ? l.intro : `<p>${l.intro}</p>`}</div>` : ""}
+  ${steps ? `<ol class="steps">${steps}</ol>` : ""}
+  <div class="extras">${box("tip", "Tips", l.tips)}${box("warn", "Common mistakes", l.mistakes)}</div>
+  ${l.practice && l.practice.length ? `<div class="practice"><h3>Try it yourself</h3><p>Do these on the training system, then tick them off.</p>
+    ${l.practice.map((p, k) => `<label class="check"><input type="checkbox" id="c-${l.id}-${k}" data-l="${l.id}" data-k="${k}" ${ch[k] ? "checked" : ""}><span>${p}</span></label>`).join("")}</div>` : ""}
+  <div class="done-row">
+    <button class="btn ${done[l.id] ? "ok" : "primary"}" id="mark" data-l="${l.id}">${done[l.id] ? "✓ Lesson done" : "Mark lesson as done"}</button>
+    <div class="pager">${prev ? `<a class="btn" href="#${prev.id}">← ${prev.title}</a>` : ""}${next ? `<a class="btn" href="#${next.id}">${next.title} →</a>` : `<a class="btn" href="#quiz-${l.role}">Check your knowledge →</a>`}</div>
+  </div></article>`;
+}
+
+function viewQuiz(r) {
+  const qs = QUIZZES[r];
+  return `<div class="lesson-head"><div class="crumb">${roleBadge(r)}<span>${qs.length} questions</span></div>
+  <h1>Check your knowledge</h1><p class="goal">Choose an answer to see if you are right and why. Nothing is recorded; this is for you.</p></div>
+  <p class="score" id="score">0 of ${qs.length} answered</p>
+  ${qs.map((q, i) => `<div class="q" data-q="${i}"><h3>${i + 1}. ${q.q}</h3>${q.o.map((o, j) => `<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join("")}<p class="why" hidden>${q.w}</p></div>`).join("")}
+  <button class="btn" id="retry">Start again</button>`;
+}
+
+function viewFaq() {
+  const groups = Object.keys(ROLES).filter(r => role === "all" || r === role);
+  return `<div class="lesson-head"><h1>Troubleshooting</h1><p class="goal">The problems trainees meet most often, and what to do. Click a question to open it.</p></div>
+  <div class="faq">${groups.map(r => FAQ.filter(f => f[0] === r).map(([rr, q, a]) => `<details><summary>${q}<span class="tag ${ROLES[rr].cls}">${ROLES[rr].name}</span></summary><div class="a"><p>${a}</p></div></details>`).join("")).join("")}</div>`;
+}
+function viewGlossary() {
+  return `<div class="lesson-head"><h1>Glossary</h1><p class="goal">Words you will hear in training and see on screen.</p></div>
+  <dl class="gloss">${GLOSSARY.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`;
+}
+function viewTrainer() {
+  const row = (r, s) => `<tr><td>${roleBadge(r)}</td><td>${s}</td></tr>`;
+  return `<div class="lesson-head"><h1>Trainer's guide</h1><p class="goal">How to run the sessions with this manual.</p></div>
+  <div class="prose">
+  <h2 style="font-size:20px;margin:0 0 8px">Before the training</h2>
+  <ul>
+    <li>Use a <b>training instance or training project</b>, never live data. Create one practice account per trainee with the right role and project (see <a href="#a-users">Add users</a>).</li>
+    <li>Give field workers a <b>geographic scope</b> (their LGA). It keeps the first download small and fast.</li>
+    <li>Install the app on every trainee phone beforehand and check each one can reach the server.</li>
+    <li>Have Wi-Fi in the room for the first sign-in; turn it off later to practise offline work.</li>
+  </ul>
+  <h2 style="font-size:20px;margin:20px 0 8px">Suggested agenda</h2></div>
+  <div class="tbl"><table><thead><tr><th>Track</th><th>Session plan</th></tr></thead><tbody>
+  ${row("field", "<b>Day 1 (half day):</b> Start here and From the field to the dashboard · Set up the app · Find your way around · Map a new community (in pairs, outdoors for GPS) · Record a stakeholder.<br><b>Day 2 (half day):</b> Work offline (airplane mode exercise) · Fix a returned form (trainer returns one form per trainee) · Other tools · Keep your phone safe · Quiz.")}
+  ${row("sup", "<b>Half day:</b> Sign in · Review what the field sends, live on the trainees' submissions from the field session · Community records · Supervision and trackers · Notifications · Quiz.")}
+  ${row("mgr", "<b>Half day:</b> Dashboards (Approved vs Operational) · Projects · DIP · Campaign · Reports: write, send for review, approve and export · Payment sheets · Quiz.")}
+  ${row("admin", "<b>Half day:</b> Set-up order · Organization · Users and roles · Projects · Reference data (import exercise) · Forms and scoring · Integrations and audit · Quiz.")}
+  </tbody></table></div>
+  <div class="prose" style="margin-top:20px">
+  <h2 style="font-size:20px;margin:0 0 8px">The joint exercise</h2>
+  <p>End with all roles together: field workers capture a community and two stakeholders, supervisors approve one and return one, field workers fix and resend, and managers watch the project overview change. It makes the review gate real for everyone.</p>
+  <h2 style="font-size:20px;margin:20px 0 8px">Tracking progress</h2>
+  <p>Trainees tick lessons as done; the counter at the top shows their progress in their own browser. Ask each trainee to show you their counter and quiz result at the end of the session.</p>
+  </div>`;
+}
+
+/* --------------------------- router --------------------------- */
+function route() {
+  const id = (location.hash || "#home").slice(1);
+  let html;
+  if (id === "home" || !id) html = viewHome();
+  else if (id === "flow") html = viewFlow();
+  else if (id === "faq") html = viewFaq();
+  else if (id === "glossary") html = viewGlossary();
+  else if (id === "trainer") html = viewTrainer();
+  else if (id.startsWith("quiz-") && QUIZZES[id.slice(5)]) html = viewQuiz(id.slice(5));
+  else if (byId[id]) html = viewLesson(byId[id]);
+  else html = viewHome();
+  $("#main").innerHTML = html;
+  renderNav(id);
+  window.scrollTo(0, 0);
+  if (matchMedia("(max-width: 900px)").matches && id !== "home") $("#navdetails").open = false;
+  quizState = {};
+}
+window.addEventListener("hashchange", route);
+
+/* --------------------------- events --------------------------- */
+let quizState = {};
+document.addEventListener("click", e => {
+  const z = e.target.closest("[data-zoom]");
+  if (z) { $("#lb-img").src = z.dataset.zoom; $("#lb-img").alt = z.dataset.cap || "Screenshot"; $("#lb-cap").textContent = z.dataset.cap || ""; $("#lb").hidden = false; $("#lb button").focus(); return; }
+  if (e.target.closest("#lb")) { $("#lb").hidden = true; return; }
+  const rb = e.target.closest(".roles button");
+  if (rb) { role = rb.dataset.role; store.set("role", role); route(); return; }
+  const pick = e.target.closest("[data-pick]");
+  if (pick) { role = pick.dataset.pick; store.set("role", role); location.hash = lessonsFor(role)[0].id; return; }
+  const m = e.target.closest("#mark");
+  if (m) { const id = m.dataset.l; done[id] = !done[id]; store.set("done", done); route(); if (done[id]) { const ls = lessonsFor(role).length ? lessonsFor(role) : LESSONS; const nx = ls[ls.indexOf(byId[id]) + 1]; location.hash = nx ? nx.id : "quiz-" + byId[id].role; } return; }
+  const o = e.target.closest(".opt");
+  if (o) {
+    const r = location.hash.slice(6), qi = +o.dataset.q, q = QUIZZES[r][qi];
+    const box = o.closest(".q"); box.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add("right"); });
+    if (+o.dataset.o !== q.a) o.classList.add("wrong");
+    box.querySelector(".why").hidden = false;
+    quizState[qi] = +o.dataset.o === q.a;
+    const n = Object.keys(quizState).length, ok = Object.values(quizState).filter(Boolean).length;
+    $("#score").textContent = n === QUIZZES[r].length ? `You got ${ok} of ${n} right${ok === n ? ". Well done!" : ". Re-read the lessons for the ones you missed."}` : `${n} of ${QUIZZES[r].length} answered · ${ok} right`;
+    return;
+  }
+  if (e.target.closest("#retry")) { route(); return; }
+});
+document.addEventListener("change", e => {
+  const c = e.target.closest(".check input");
+  if (!c) return;
+  const l = c.dataset.l; checks[l] = checks[l] || {}; checks[l][c.dataset.k] = c.checked; store.set("checks", checks);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#lb").hidden = true; $("#results").hidden = true } });
+
+/* --------------------------- search --------------------------- */
+const INDEX = [
+  ...LESSONS.map(l => ({ id: l.id, title: l.title, sub: ROLES[l.role].name, text: (l.title + " " + l.goal + " " + strip(l.intro || "") + " " + l.steps.map(s => strip(s.t)).join(" ") + " " + l.tips.join(" ") + " " + l.mistakes.join(" ")).toLowerCase() })),
+  ...FAQ.map(([r, q, a]) => ({ id: "faq", title: q, sub: "Troubleshooting", text: (q + " " + a).toLowerCase() })),
+  ...GLOSSARY.map(([t, d]) => ({ id: "glossary", title: t, sub: "Glossary", text: (t + " " + d).toLowerCase() })),
+];
+$("#q").addEventListener("input", e => {
+  const v = e.target.value.trim().toLowerCase(), box = $("#results");
+  if (v.length < 2) { box.hidden = true; return; }
+  const words = v.split(/\s+/);
+  const hits = INDEX.filter(x => words.every(w => x.text.includes(w))).slice(0, 8);
+  box.innerHTML = hits.length ? hits.map(h => `<button data-go="${h.id}">${esc(h.title)}<small>${h.sub}</small></button>`).join("") : `<button disabled>No lesson mentions “${esc(v)}”<small>Try another word, such as PIN, approve or sync</small></button>`;
+  box.hidden = false;
+});
+$("#results").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { location.hash = b.dataset.go; $("#results").hidden = true; $("#q").value = ""; } });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) $("#results").hidden = true; });
+
+route();
+</script>

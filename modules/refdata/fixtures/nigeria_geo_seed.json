@@ -1,0 +1,4849 @@
+{
+ "_meta": {
+  "source": "Open Admin Data — Nigeria Administrative Divisions",
+  "source_url": "https://github.com/open-admin-data/nigeria-administrative-divisions",
+  "license": "CC-BY-4.0 (attribution required)",
+  "attribution": "Administrative division data © Open Admin Data (openadmindata.org), CC-BY-4.0.",
+  "retrieved": "2026-07-20",
+  "contents": "Nigeria: 36 states + FCT (37 level-1) and 774 LGAs (level-2). Codes are Open Admin Data ids (stable).",
+  "note": "Wards and settlements are NOT seeded here — they load via the CSV import path (W-SYS-011)."
+ },
+ "country": {
+  "code": "NG",
+  "name_en": "Nigeria",
+  "name_ha": "Najeriya"
+ },
+ "states": [
+  {
+   "code": "NG001",
+   "name_en": "Abia",
+   "sort_order": 1
+  },
+  {
+   "code": "NG002",
+   "name_en": "Adamawa",
+   "sort_order": 2
+  },
+  {
+   "code": "NG003",
+   "name_en": "Akwa Ibom",
+   "sort_order": 3
+  },
+  {
+   "code": "NG004",
+   "name_en": "Anambra",
+   "sort_order": 4
+  },
+  {
+   "code": "NG005",
+   "name_en": "Bauchi",
+   "sort_order": 5
+  },
+  {
+   "code": "NG006",
+   "name_en": "Bayelsa",
+   "sort_order": 6
+  },
+  {
+   "code": "NG007",
+   "name_en": "Benue",
+   "sort_order": 7
+  },
+  {
+   "code": "NG008",
+   "name_en": "Borno",
+   "sort_order": 8
+  },
+  {
+   "code": "NG009",
+   "name_en": "Cross River",
+   "sort_order": 9
+  },
+  {
+   "code": "NG010",
+   "name_en": "Delta",
+   "sort_order": 10
+  },
+  {
+   "code": "NG011",
+   "name_en": "Ebonyi",
+   "sort_order": 11
+  },
+  {
+   "code": "NG012",
+   "name_en": "Edo",
+   "sort_order": 12
+  },
+  {
+   "code": "NG013",
+   "name_en": "Ekiti",
+   "sort_order": 13
+  },
+  {
+   "code": "NG014",
+   "name_en": "Enugu",
+   "sort_order": 14
+  },
+  {
+   "code": "NG015",
+   "name_en": "Federal Capital Territory",
+   "sort_order": 15
+  },
+  {
+   "code": "NG016",
+   "name_en": "Gombe",
+   "sort_order": 16
+  },
+  {
+   "code": "NG017",
+   "name_en": "Imo",
+   "sort_order": 17
+  },
+  {
+   "code": "NG018",
+   "name_en": "Jigawa",
+   "sort_order": 18
+  },
+  {
+   "code": "NG019",
+   "name_en": "Kaduna",
+   "sort_order": 19
+  },
+  {
+   "code": "NG020",
+   "name_en": "Kano",
+   "sort_order": 20
+  },
+  {
+   "code": "NG021",
+   "name_en": "Katsina",
+   "sort_order": 21
+  },
+  {
+   "code": "NG022",
+   "name_en": "Kebbi",
+   "sort_order": 22
+  },
+  {
+   "code": "NG023",
+   "name_en": "Kogi",
+   "sort_order": 23
+  },
+  {
+   "code": "NG024",
+   "name_en": "Kwara",
+   "sort_order": 24
+  },
+  {
+   "code": "NG025",
+   "name_en": "Lagos",
+   "sort_order": 25
+  },
+  {
+   "code": "NG026",
+   "name_en": "Nasarawa",
+   "sort_order": 26
+  },
+  {
+   "code": "NG027",
+   "name_en": "Niger",
+   "sort_order": 27
+  },
+  {
+   "code": "NG028",
+   "name_en": "Ogun",
+   "sort_order": 28
+  },
+  {
+   "code": "NG029",
+   "name_en": "Ondo",
+   "sort_order": 29
+  },
+  {
+   "code": "NG030",
+   "name_en": "Osun",
+   "sort_order": 30
+  },
+  {
+   "code": "NG031",
+   "name_en": "Oyo",
+   "sort_order": 31
+  },
+  {
+   "code": "NG032",
+   "name_en": "Plateau",
+   "sort_order": 32
+  },
+  {
+   "code": "NG033",
+   "name_en": "Rivers",
+   "sort_order": 33
+  },
+  {
+   "code": "NG034",
+   "name_en": "Sokoto",
+   "sort_order": 34
+  },
+  {
+   "code": "NG035",
+   "name_en": "Taraba",
+   "sort_order": 35
+  },
+  {
+   "code": "NG036",
+   "name_en": "Yobe",
+   "sort_order": 36
+  },
+  {
+   "code": "NG037",
+   "name_en": "Zamfara",
+   "sort_order": 37
+  }
+ ],
+ "lgas": [
+  {
+   "code": "NG001001",
+   "name_en": "Aba North",
+   "state_code": "NG001",
+   "sort_order": 1
+  },
+  {
+   "code": "NG001002",
+   "name_en": "Aba South",
+   "state_code": "NG001",
+   "sort_order": 2
+  },
+  {
+   "code": "NG001003",
+   "name_en": "Arochukwu",
+   "state_code": "NG001",
+   "sort_order": 3
+  },
+  {
+   "code": "NG001004",
+   "name_en": "Bende",
+   "state_code": "NG001",
+   "sort_order": 4
+  },
+  {
+   "code": "NG001005",
+   "name_en": "Ikwuano",
+   "state_code": "NG001",
+   "sort_order": 5
+  },
+  {
+   "code": "NG001006",
+   "name_en": "Isiala-Ngwa North",
+   "state_code": "NG001",
+   "sort_order": 6
+  },
+  {
+   "code": "NG001007",
+   "name_en": "Isiala-Ngwa South",
+   "state_code": "NG001",
+   "sort_order": 7
+  },
+  {
+   "code": "NG001008",
+   "name_en": "Isiukwuato",
+   "state_code": "NG001",
+   "sort_order": 8
+  },
+  {
+   "code": "NG001009",
+   "name_en": "Obi Ngwa",
+   "state_code": "NG001",
+   "sort_order": 9
+  },
+  {
+   "code": "NG001010",
+   "name_en": "Ohafia",
+   "state_code": "NG001",
+   "sort_order": 10
+  },
+  {
+   "code": "NG001011",
+   "name_en": "Osisioma Ngwa",
+   "state_code": "NG001",
+   "sort_order": 11
+  },
+  {
+   "code": "NG001012",
+   "name_en": "Ugwunagbo",
+   "state_code": "NG001",
+   "sort_order": 12
+  },
+  {
+   "code": "NG001013",
+   "name_en": "Ukwa East",
+   "state_code": "NG001",
+   "sort_order": 13
+  },
+  {
+   "code": "NG001014",
+   "name_en": "Ukwa West",
+   "state_code": "NG001",
+   "sort_order": 14
+  },
+  {
+   "code": "NG001017",
+   "name_en": "Umu-Nneochi",
+   "state_code": "NG001",
+   "sort_order": 15
+  },
+  {
+   "code": "NG001015",
+   "name_en": "Umuahia North",
+   "state_code": "NG001",
+   "sort_order": 16
+  },
+  {
+   "code": "NG001016",
+   "name_en": "Umuahia South",
+   "state_code": "NG001",
+   "sort_order": 17
+  },
+  {
+   "code": "NG002001",
+   "name_en": "Demsa",
+   "state_code": "NG002",
+   "sort_order": 1
+  },
+  {
+   "code": "NG002002",
+   "name_en": "Fufore",
+   "state_code": "NG002",
+   "sort_order": 2
+  },
+  {
+   "code": "NG002003",
+   "name_en": "Ganye",
+   "state_code": "NG002",
+   "sort_order": 3
+  },
+  {
+   "code": "NG002005",
+   "name_en": "Girei",
+   "state_code": "NG002",
+   "sort_order": 4
+  },
+  {
+   "code": "NG002004",
+   "name_en": "Gombi",
+   "state_code": "NG002",
+   "sort_order": 5
+  },
+  {
+   "code": "NG002006",
+   "name_en": "Guyuk",
+   "state_code": "NG002",
+   "sort_order": 6
+  },
+  {
+   "code": "NG002007",
+   "name_en": "Hong",
+   "state_code": "NG002",
+   "sort_order": 7
+  },
+  {
+   "code": "NG002008",
+   "name_en": "Jada",
+   "state_code": "NG002",
+   "sort_order": 8
+  },
+  {
+   "code": "NG002009",
+   "name_en": "Lamurde",
+   "state_code": "NG002",
+   "sort_order": 9
+  },
+  {
+   "code": "NG002010",
+   "name_en": "Madagali",
+   "state_code": "NG002",
+   "sort_order": 10
+  },
+  {
+   "code": "NG002011",
+   "name_en": "Maiha",
+   "state_code": "NG002",
+   "sort_order": 11
+  },
+  {
+   "code": "NG002012",
+   "name_en": "Mayo-Belwa",
+   "state_code": "NG002",
+   "sort_order": 12
+  },
+  {
+   "code": "NG002013",
+   "name_en": "Michika",
+   "state_code": "NG002",
+   "sort_order": 13
+  },
+  {
+   "code": "NG002014",
+   "name_en": "Mubi North",
+   "state_code": "NG002",
+   "sort_order": 14
+  },
+  {
+   "code": "NG002015",
+   "name_en": "Mubi South",
+   "state_code": "NG002",
+   "sort_order": 15
+  },
+  {
+   "code": "NG002016",
+   "name_en": "Numan",
+   "state_code": "NG002",
+   "sort_order": 16
+  },
+  {
+   "code": "NG002017",
+   "name_en": "Shelleng",
+   "state_code": "NG002",
+   "sort_order": 17
+  },
+  {
+   "code": "NG002018",
+   "name_en": "Song",
+   "state_code": "NG002",
+   "sort_order": 18
+  },
+  {
+   "code": "NG002019",
+   "name_en": "Toungo",
+   "state_code": "NG002",
+   "sort_order": 19
+  },
+  {
+   "code": "NG002020",
+   "name_en": "Yola North",
+   "state_code": "NG002",
+   "sort_order": 20
+  },
+  {
+   "code": "NG002021",
+   "name_en": "Yola South",
+   "state_code": "NG002",
+   "sort_order": 21
+  },
+  {
+   "code": "NG003001",
+   "name_en": "Abak",
+   "state_code": "NG003",
+   "sort_order": 1
+  },
+  {
+   "code": "NG003002",
+   "name_en": "Eastern Obolo",
+   "state_code": "NG003",
+   "sort_order": 2
+  },
+  {
+   "code": "NG003003",
+   "name_en": "Eket",
+   "state_code": "NG003",
+   "sort_order": 3
+  },
+  {
+   "code": "NG003004",
+   "name_en": "Esit - Eket",
+   "state_code": "NG003",
+   "sort_order": 4
+  },
+  {
+   "code": "NG003005",
+   "name_en": "Essien Udim",
+   "state_code": "NG003",
+   "sort_order": 5
+  },
+  {
+   "code": "NG003006",
+   "name_en": "Etim Ekpo",
+   "state_code": "NG003",
+   "sort_order": 6
+  },
+  {
+   "code": "NG003007",
+   "name_en": "Etinan",
+   "state_code": "NG003",
+   "sort_order": 7
+  },
+  {
+   "code": "NG003008",
+   "name_en": "Ibeno",
+   "state_code": "NG003",
+   "sort_order": 8
+  },
+  {
+   "code": "NG003009",
+   "name_en": "Ibesikpo Asutan",
+   "state_code": "NG003",
+   "sort_order": 9
+  },
+  {
+   "code": "NG003010",
+   "name_en": "Ibiono Ibom",
+   "state_code": "NG003",
+   "sort_order": 10
+  },
+  {
+   "code": "NG003011",
+   "name_en": "Ika",
+   "state_code": "NG003",
+   "sort_order": 11
+  },
+  {
+   "code": "NG003012",
+   "name_en": "Ikono",
+   "state_code": "NG003",
+   "sort_order": 12
+  },
+  {
+   "code": "NG003013",
+   "name_en": "Ikot Abasi",
+   "state_code": "NG003",
+   "sort_order": 13
+  },
+  {
+   "code": "NG003014",
+   "name_en": "Ikot Ekpene",
+   "state_code": "NG003",
+   "sort_order": 14
+  },
+  {
+   "code": "NG003015",
+   "name_en": "Ini",
+   "state_code": "NG003",
+   "sort_order": 15
+  },
+  {
+   "code": "NG003016",
+   "name_en": "Itu",
+   "state_code": "NG003",
+   "sort_order": 16
+  },
+  {
+   "code": "NG003017",
+   "name_en": "Mbo",
+   "state_code": "NG003",
+   "sort_order": 17
+  },
+  {
+   "code": "NG003018",
+   "name_en": "Mkpat Enin",
+   "state_code": "NG003",
+   "sort_order": 18
+  },
+  {
+   "code": "NG003019",
+   "name_en": "Nsit Atai",
+   "state_code": "NG003",
+   "sort_order": 19
+  },
+  {
+   "code": "NG003020",
+   "name_en": "Nsit Ibom",
+   "state_code": "NG003",
+   "sort_order": 20
+  },
+  {
+   "code": "NG003021",
+   "name_en": "Nsit Ubium",
+   "state_code": "NG003",
+   "sort_order": 21
+  },
+  {
+   "code": "NG003022",
+   "name_en": "Obot Akara",
+   "state_code": "NG003",
+   "sort_order": 22
+  },
+  {
+   "code": "NG003023",
+   "name_en": "Okobo",
+   "state_code": "NG003",
+   "sort_order": 23
+  },
+  {
+   "code": "NG003024",
+   "name_en": "Onna",
+   "state_code": "NG003",
+   "sort_order": 24
+  },
+  {
+   "code": "NG003025",
+   "name_en": "Oron",
+   "state_code": "NG003",
+   "sort_order": 25
+  },
+  {
+   "code": "NG003026",
+   "name_en": "Oruk Anam",
+   "state_code": "NG003",
+   "sort_order": 26
+  },
+  {
+   "code": "NG003027",
+   "name_en": "Udung Uko",
+   "state_code": "NG003",
+   "sort_order": 27
+  },
+  {
+   "code": "NG003028",
+   "name_en": "Ukanafun",
+   "state_code": "NG003",
+   "sort_order": 28
+  },
+  {
+   "code": "NG003029",
+   "name_en": "Uruan",
+   "state_code": "NG003",
+   "sort_order": 29
+  },
+  {
+   "code": "NG003030",
+   "name_en": "Urue-Offong/Oruko",
+   "state_code": "NG003",
+   "sort_order": 30
+  },
+  {
+   "code": "NG003031",
+   "name_en": "Uyo",
+   "state_code": "NG003",
+   "sort_order": 31
+  },
+  {
+   "code": "NG004001",
+   "name_en": "Aguata",
+   "state_code": "NG004",
+   "sort_order": 1
+  },
+  {
+   "code": "NG004002",
+   "name_en": "Anambra East",
+   "state_code": "NG004",
+   "sort_order": 2
+  },
+  {
+   "code": "NG004003",
+   "name_en": "Anambra West",
+   "state_code": "NG004",
+   "sort_order": 3
+  },
+  {
+   "code": "NG004004",
+   "name_en": "Anaocha",
+   "state_code": "NG004",
+   "sort_order": 4
+  },
+  {
+   "code": "NG004005",
+   "name_en": "Awka North",
+   "state_code": "NG004",
+   "sort_order": 5
+  },
+  {
+   "code": "NG004006",
+   "name_en": "Awka South",
+   "state_code": "NG004",
+   "sort_order": 6
+  },
+  {
+   "code": "NG004007",
+   "name_en": "Ayamelum",
+   "state_code": "NG004",
+   "sort_order": 7
+  },
+  {
+   "code": "NG004008",
+   "name_en": "Dunukofia",
+   "state_code": "NG004",
+   "sort_order": 8
+  },
+  {
+   "code": "NG004009",
+   "name_en": "Ekwusigo",
+   "state_code": "NG004",
+   "sort_order": 9
+  },
+  {
+   "code": "NG004010",
+   "name_en": "Idemili North",
+   "state_code": "NG004",
+   "sort_order": 10
+  },
+  {
+   "code": "NG004011",
+   "name_en": "Idemili South",
+   "state_code": "NG004",
+   "sort_order": 11
+  },
+  {
+   "code": "NG004012",
+   "name_en": "Ihiala",
+   "state_code": "NG004",
+   "sort_order": 12
+  },
+  {
+   "code": "NG004013",
+   "name_en": "Njikoka",
+   "state_code": "NG004",
+   "sort_order": 13
+  },
+  {
+   "code": "NG004014",
+   "name_en": "Nnewi North",
+   "state_code": "NG004",
+   "sort_order": 14
+  },
+  {
+   "code": "NG004015",
+   "name_en": "Nnewi South",
+   "state_code": "NG004",
+   "sort_order": 15
+  },
+  {
+   "code": "NG004016",
+   "name_en": "Ogbaru",
+   "state_code": "NG004",
+   "sort_order": 16
+  },
+  {
+   "code": "NG004017",
+   "name_en": "Onitsha North",
+   "state_code": "NG004",
+   "sort_order": 17
+  },
+  {
+   "code": "NG004018",
+   "name_en": "Onitsha South",
+   "state_code": "NG004",
+   "sort_order": 18
+  },
+  {
+   "code": "NG004019",
+   "name_en": "Orumba North",
+   "state_code": "NG004",
+   "sort_order": 19
+  },
+  {
+   "code": "NG004020",
+   "name_en": "Orumba South",
+   "state_code": "NG004",
+   "sort_order": 20
+  },
+  {
+   "code": "NG004021",
+   "name_en": "Oyi",
+   "state_code": "NG004",
+   "sort_order": 21
+  },
+  {
+   "code": "NG005001",
+   "name_en": "Alkaleri",
+   "state_code": "NG005",
+   "sort_order": 1
+  },
+  {
+   "code": "NG005002",
+   "name_en": "Bauchi",
+   "state_code": "NG005",
+   "sort_order": 2
+  },
+  {
+   "code": "NG005003",
+   "name_en": "Bogoro",
+   "state_code": "NG005",
+   "sort_order": 3
+  },
+  {
+   "code": "NG005004",
+   "name_en": "Damban",
+   "state_code": "NG005",
+   "sort_order": 4
+  },
+  {
+   "code": "NG005005",
+   "name_en": "Darazo",
+   "state_code": "NG005",
+   "sort_order": 5
+  },
+  {
+   "code": "NG005006",
+   "name_en": "Dass",
+   "state_code": "NG005",
+   "sort_order": 6
+  },
+  {
+   "code": "NG005007",
+   "name_en": "Gamawa",
+   "state_code": "NG005",
+   "sort_order": 7
+  },
+  {
+   "code": "NG005008",
+   "name_en": "Ganjuwa",
+   "state_code": "NG005",
+   "sort_order": 8
+  },
+  {
+   "code": "NG005009",
+   "name_en": "Giade",
+   "state_code": "NG005",
+   "sort_order": 9
+  },
+  {
+   "code": "NG005010",
+   "name_en": "Itas/Gadau",
+   "state_code": "NG005",
+   "sort_order": 10
+  },
+  {
+   "code": "NG005011",
+   "name_en": "Jama'are",
+   "state_code": "NG005",
+   "sort_order": 11
+  },
+  {
+   "code": "NG005012",
+   "name_en": "Katagum",
+   "state_code": "NG005",
+   "sort_order": 12
+  },
+  {
+   "code": "NG005013",
+   "name_en": "Kirfi",
+   "state_code": "NG005",
+   "sort_order": 13
+  },
+  {
+   "code": "NG005014",
+   "name_en": "Misau",
+   "state_code": "NG005",
+   "sort_order": 14
+  },
+  {
+   "code": "NG005015",
+   "name_en": "Ningi",
+   "state_code": "NG005",
+   "sort_order": 15
+  },
+  {
+   "code": "NG005016",
+   "name_en": "Shira",
+   "state_code": "NG005",
+   "sort_order": 16
+  },
+  {
+   "code": "NG005017",
+   "name_en": "Tafawa-Balewa",
+   "state_code": "NG005",
+   "sort_order": 17
+  },
+  {
+   "code": "NG005018",
+   "name_en": "Toro",
+   "state_code": "NG005",
+   "sort_order": 18
+  },
+  {
+   "code": "NG005019",
+   "name_en": "Warji",
+   "state_code": "NG005",
+   "sort_order": 19
+  },
+  {
+   "code": "NG005020",
+   "name_en": "Zaki",
+   "state_code": "NG005",
+   "sort_order": 20
+  },
+  {
+   "code": "NG006001",
+   "name_en": "Brass",
+   "state_code": "NG006",
+   "sort_order": 1
+  },
+  {
+   "code": "NG006002",
+   "name_en": "Ekeremor",
+   "state_code": "NG006",
+   "sort_order": 2
+  },
+  {
+   "code": "NG006003",
+   "name_en": "Kolokuma/Opokuma",
+   "state_code": "NG006",
+   "sort_order": 3
+  },
+  {
+   "code": "NG006004",
+   "name_en": "Nembe",
+   "state_code": "NG006",
+   "sort_order": 4
+  },
+  {
+   "code": "NG006005",
+   "name_en": "Ogbia",
+   "state_code": "NG006",
+   "sort_order": 5
+  },
+  {
+   "code": "NG006006",
+   "name_en": "Sagbama",
+   "state_code": "NG006",
+   "sort_order": 6
+  },
+  {
+   "code": "NG006007",
+   "name_en": "Southern Ijaw",
+   "state_code": "NG006",
+   "sort_order": 7
+  },
+  {
+   "code": "NG006008",
+   "name_en": "Yenegoa",
+   "state_code": "NG006",
+   "sort_order": 8
+  },
+  {
+   "code": "NG007001",
+   "name_en": "Ado",
+   "state_code": "NG007",
+   "sort_order": 1
+  },
+  {
+   "code": "NG007002",
+   "name_en": "Agatu",
+   "state_code": "NG007",
+   "sort_order": 2
+  },
+  {
+   "code": "NG007003",
+   "name_en": "Apa",
+   "state_code": "NG007",
+   "sort_order": 3
+  },
+  {
+   "code": "NG007004",
+   "name_en": "Buruku",
+   "state_code": "NG007",
+   "sort_order": 4
+  },
+  {
+   "code": "NG007005",
+   "name_en": "Gboko",
+   "state_code": "NG007",
+   "sort_order": 5
+  },
+  {
+   "code": "NG007006",
+   "name_en": "Guma",
+   "state_code": "NG007",
+   "sort_order": 6
+  },
+  {
+   "code": "NG007007",
+   "name_en": "Gwer East",
+   "state_code": "NG007",
+   "sort_order": 7
+  },
+  {
+   "code": "NG007008",
+   "name_en": "Gwer West",
+   "state_code": "NG007",
+   "sort_order": 8
+  },
+  {
+   "code": "NG007009",
+   "name_en": "Katsina-Ala",
+   "state_code": "NG007",
+   "sort_order": 9
+  },
+  {
+   "code": "NG007010",
+   "name_en": "Konshisha",
+   "state_code": "NG007",
+   "sort_order": 10
+  },
+  {
+   "code": "NG007011",
+   "name_en": "Kwande",
+   "state_code": "NG007",
+   "sort_order": 11
+  },
+  {
+   "code": "NG007012",
+   "name_en": "Logo",
+   "state_code": "NG007",
+   "sort_order": 12
+  },
+  {
+   "code": "NG007013",
+   "name_en": "Makurdi",
+   "state_code": "NG007",
+   "sort_order": 13
+  },
+  {
+   "code": "NG007014",
+   "name_en": "Obi",
+   "state_code": "NG007",
+   "sort_order": 14
+  },
+  {
+   "code": "NG007015",
+   "name_en": "Ogbadibo",
+   "state_code": "NG007",
+   "sort_order": 15
+  },
+  {
+   "code": "NG007016",
+   "name_en": "Ohimini",
+   "state_code": "NG007",
+   "sort_order": 16
+  },
+  {
+   "code": "NG007017",
+   "name_en": "Oju",
+   "state_code": "NG007",
+   "sort_order": 17
+  },
+  {
+   "code": "NG007018",
+   "name_en": "Okpokwu",
+   "state_code": "NG007",
+   "sort_order": 18
+  },
+  {
+   "code": "NG007019",
+   "name_en": "Oturkpo",
+   "state_code": "NG007",
+   "sort_order": 19
+  },
+  {
+   "code": "NG007020",
+   "name_en": "Tarka",
+   "state_code": "NG007",
+   "sort_order": 20
+  },
+  {
+   "code": "NG007021",
+   "name_en": "Ukum",
+   "state_code": "NG007",
+   "sort_order": 21
+  },
+  {
+   "code": "NG007022",
+   "name_en": "Ushongo",
+   "state_code": "NG007",
+   "sort_order": 22
+  },
+  {
+   "code": "NG007023",
+   "name_en": "Vandeikya",
+   "state_code": "NG007",
+   "sort_order": 23
+  },
+  {
+   "code": "NG008001",
+   "name_en": "Abadam",
+   "state_code": "NG008",
+   "sort_order": 1
+  },
+  {
+   "code": "NG008002",
+   "name_en": "Askira/Uba",
+   "state_code": "NG008",
+   "sort_order": 2
+  },
+  {
+   "code": "NG008003",
+   "name_en": "Bama",
+   "state_code": "NG008",
+   "sort_order": 3
+  },
+  {
+   "code": "NG008004",
+   "name_en": "Bayo",
+   "state_code": "NG008",
+   "sort_order": 4
+  },
+  {
+   "code": "NG008005",
+   "name_en": "Biu",
+   "state_code": "NG008",
+   "sort_order": 5
+  },
+  {
+   "code": "NG008006",
+   "name_en": "Chibok",
+   "state_code": "NG008",
+   "sort_order": 6
+  },
+  {
+   "code": "NG008007",
+   "name_en": "Damboa",
+   "state_code": "NG008",
+   "sort_order": 7
+  },
+  {
+   "code": "NG008008",
+   "name_en": "Dikwa",
+   "state_code": "NG008",
+   "sort_order": 8
+  },
+  {
+   "code": "NG008009",
+   "name_en": "Gubio",
+   "state_code": "NG008",
+   "sort_order": 9
+  },
+  {
+   "code": "NG008010",
+   "name_en": "Guzamala",
+   "state_code": "NG008",
+   "sort_order": 10
+  },
+  {
+   "code": "NG008011",
+   "name_en": "Gwoza",
+   "state_code": "NG008",
+   "sort_order": 11
+  },
+  {
+   "code": "NG008012",
+   "name_en": "Hawul",
+   "state_code": "NG008",
+   "sort_order": 12
+  },
+  {
+   "code": "NG008013",
+   "name_en": "Jere",
+   "state_code": "NG008",
+   "sort_order": 13
+  },
+  {
+   "code": "NG008014",
+   "name_en": "Kaga",
+   "state_code": "NG008",
+   "sort_order": 14
+  },
+  {
+   "code": "NG008015",
+   "name_en": "Kala/Balge",
+   "state_code": "NG008",
+   "sort_order": 15
+  },
+  {
+   "code": "NG008016",
+   "name_en": "Konduga",
+   "state_code": "NG008",
+   "sort_order": 16
+  },
+  {
+   "code": "NG008017",
+   "name_en": "Kukawa",
+   "state_code": "NG008",
+   "sort_order": 17
+  },
+  {
+   "code": "NG008018",
+   "name_en": "Kwaya Kusar",
+   "state_code": "NG008",
+   "sort_order": 18
+  },
+  {
+   "code": "NG008019",
+   "name_en": "Mafa",
+   "state_code": "NG008",
+   "sort_order": 19
+  },
+  {
+   "code": "NG008020",
+   "name_en": "Magumeri",
+   "state_code": "NG008",
+   "sort_order": 20
+  },
+  {
+   "code": "NG008021",
+   "name_en": "Maiduguri",
+   "state_code": "NG008",
+   "sort_order": 21
+  },
+  {
+   "code": "NG008022",
+   "name_en": "Marte",
+   "state_code": "NG008",
+   "sort_order": 22
+  },
+  {
+   "code": "NG008023",
+   "name_en": "Mobbar",
+   "state_code": "NG008",
+   "sort_order": 23
+  },
+  {
+   "code": "NG008024",
+   "name_en": "Monguno",
+   "state_code": "NG008",
+   "sort_order": 24
+  },
+  {
+   "code": "NG008025",
+   "name_en": "Ngala",
+   "state_code": "NG008",
+   "sort_order": 25
+  },
+  {
+   "code": "NG008026",
+   "name_en": "Nganzai",
+   "state_code": "NG008",
+   "sort_order": 26
+  },
+  {
+   "code": "NG008027",
+   "name_en": "Shani",
+   "state_code": "NG008",
+   "sort_order": 27
+  },
+  {
+   "code": "NG009001",
+   "name_en": "Abi",
+   "state_code": "NG009",
+   "sort_order": 1
+  },
+  {
+   "code": "NG009002",
+   "name_en": "Akamkpa",
+   "state_code": "NG009",
+   "sort_order": 2
+  },
+  {
+   "code": "NG009003",
+   "name_en": "Akpabuyo",
+   "state_code": "NG009",
+   "sort_order": 3
+  },
+  {
+   "code": "NG009005",
+   "name_en": "Bakassi",
+   "state_code": "NG009",
+   "sort_order": 4
+  },
+  {
+   "code": "NG009006",
+   "name_en": "Bekwara",
+   "state_code": "NG009",
+   "sort_order": 5
+  },
+  {
+   "code": "NG009007",
+   "name_en": "Biase",
+   "state_code": "NG009",
+   "sort_order": 6
+  },
+  {
+   "code": "NG009008",
+   "name_en": "Boki",
+   "state_code": "NG009",
+   "sort_order": 7
+  },
+  {
+   "code": "NG009009",
+   "name_en": "Calabar South",
+   "state_code": "NG009",
+   "sort_order": 8
+  },
+  {
+   "code": "NG009010",
+   "name_en": "Calabar-Municipal",
+   "state_code": "NG009",
+   "sort_order": 9
+  },
+  {
+   "code": "NG009011",
+   "name_en": "Etung",
+   "state_code": "NG009",
+   "sort_order": 10
+  },
+  {
+   "code": "NG009012",
+   "name_en": "Ikom",
+   "state_code": "NG009",
+   "sort_order": 11
+  },
+  {
+   "code": "NG009013",
+   "name_en": "Obanliku",
+   "state_code": "NG009",
+   "sort_order": 12
+  },
+  {
+   "code": "NG009014",
+   "name_en": "Obubra",
+   "state_code": "NG009",
+   "sort_order": 13
+  },
+  {
+   "code": "NG009015",
+   "name_en": "Obudu",
+   "state_code": "NG009",
+   "sort_order": 14
+  },
+  {
+   "code": "NG009016",
+   "name_en": "Odukpani",
+   "state_code": "NG009",
+   "sort_order": 15
+  },
+  {
+   "code": "NG009017",
+   "name_en": "Ogoja",
+   "state_code": "NG009",
+   "sort_order": 16
+  },
+  {
+   "code": "NG009018",
+   "name_en": "Yakurr",
+   "state_code": "NG009",
+   "sort_order": 17
+  },
+  {
+   "code": "NG009019",
+   "name_en": "Yala",
+   "state_code": "NG009",
+   "sort_order": 18
+  },
+  {
+   "code": "NG010001",
+   "name_en": "Aniocha North",
+   "state_code": "NG010",
+   "sort_order": 1
+  },
+  {
+   "code": "NG010002",
+   "name_en": "Aniocha South",
+   "state_code": "NG010",
+   "sort_order": 2
+  },
+  {
+   "code": "NG010003",
+   "name_en": "Bomadi",
+   "state_code": "NG010",
+   "sort_order": 3
+  },
+  {
+   "code": "NG010004",
+   "name_en": "Burutu",
+   "state_code": "NG010",
+   "sort_order": 4
+  },
+  {
+   "code": "NG010005",
+   "name_en": "Ethiope East",
+   "state_code": "NG010",
+   "sort_order": 5
+  },
+  {
+   "code": "NG010006",
+   "name_en": "Ethiope West",
+   "state_code": "NG010",
+   "sort_order": 6
+  },
+  {
+   "code": "NG010007",
+   "name_en": "Ika North East",
+   "state_code": "NG010",
+   "sort_order": 7
+  },
+  {
+   "code": "NG010008",
+   "name_en": "Ika South",
+   "state_code": "NG010",
+   "sort_order": 8
+  },
+  {
+   "code": "NG010009",
+   "name_en": "Isoko North",
+   "state_code": "NG010",
+   "sort_order": 9
+  },
+  {
+   "code": "NG010010",
+   "name_en": "Isoko South",
+   "state_code": "NG010",
+   "sort_order": 10
+  },
+  {
+   "code": "NG010011",
+   "name_en": "Ndokwa East",
+   "state_code": "NG010",
+   "sort_order": 11
+  },
+  {
+   "code": "NG010012",
+   "name_en": "Ndokwa West",
+   "state_code": "NG010",
+   "sort_order": 12
+  },
+  {
+   "code": "NG010013",
+   "name_en": "Okpe",
+   "state_code": "NG010",
+   "sort_order": 13
+  },
+  {
+   "code": "NG010014",
+   "name_en": "Oshimili North",
+   "state_code": "NG010",
+   "sort_order": 14
+  },
+  {
+   "code": "NG010015",
+   "name_en": "Oshimili South",
+   "state_code": "NG010",
+   "sort_order": 15
+  },
+  {
+   "code": "NG010016",
+   "name_en": "Patani",
+   "state_code": "NG010",
+   "sort_order": 16
+  },
+  {
+   "code": "NG010017",
+   "name_en": "Sapele",
+   "state_code": "NG010",
+   "sort_order": 17
+  },
+  {
+   "code": "NG010018",
+   "name_en": "Udu",
+   "state_code": "NG010",
+   "sort_order": 18
+  },
+  {
+   "code": "NG010019",
+   "name_en": "Ughelli North",
+   "state_code": "NG010",
+   "sort_order": 19
+  },
+  {
+   "code": "NG010020",
+   "name_en": "Ughelli South",
+   "state_code": "NG010",
+   "sort_order": 20
+  },
+  {
+   "code": "NG010021",
+   "name_en": "Ukwuani",
+   "state_code": "NG010",
+   "sort_order": 21
+  },
+  {
+   "code": "NG010022",
+   "name_en": "Uvwie",
+   "state_code": "NG010",
+   "sort_order": 22
+  },
+  {
+   "code": "NG010023",
+   "name_en": "Warri North",
+   "state_code": "NG010",
+   "sort_order": 23
+  },
+  {
+   "code": "NG010024",
+   "name_en": "Warri South",
+   "state_code": "NG010",
+   "sort_order": 24
+  },
+  {
+   "code": "NG010025",
+   "name_en": "Warri South West",
+   "state_code": "NG010",
+   "sort_order": 25
+  },
+  {
+   "code": "NG011001",
+   "name_en": "Abakaliki",
+   "state_code": "NG011",
+   "sort_order": 1
+  },
+  {
+   "code": "NG011002",
+   "name_en": "Afikpo North",
+   "state_code": "NG011",
+   "sort_order": 2
+  },
+  {
+   "code": "NG011003",
+   "name_en": "Afikpo South",
+   "state_code": "NG011",
+   "sort_order": 3
+  },
+  {
+   "code": "NG011004",
+   "name_en": "Ebonyi",
+   "state_code": "NG011",
+   "sort_order": 4
+  },
+  {
+   "code": "NG011005",
+   "name_en": "Ezza North",
+   "state_code": "NG011",
+   "sort_order": 5
+  },
+  {
+   "code": "NG011006",
+   "name_en": "Ezza South",
+   "state_code": "NG011",
+   "sort_order": 6
+  },
+  {
+   "code": "NG011007",
+   "name_en": "Ikwo",
+   "state_code": "NG011",
+   "sort_order": 7
+  },
+  {
+   "code": "NG011008",
+   "name_en": "Ishielu",
+   "state_code": "NG011",
+   "sort_order": 8
+  },
+  {
+   "code": "NG011009",
+   "name_en": "Ivo",
+   "state_code": "NG011",
+   "sort_order": 9
+  },
+  {
+   "code": "NG011010",
+   "name_en": "Izzi",
+   "state_code": "NG011",
+   "sort_order": 10
+  },
+  {
+   "code": "NG011011",
+   "name_en": "Ohaozara",
+   "state_code": "NG011",
+   "sort_order": 11
+  },
+  {
+   "code": "NG011012",
+   "name_en": "Ohaukwu",
+   "state_code": "NG011",
+   "sort_order": 12
+  },
+  {
+   "code": "NG011013",
+   "name_en": "Onicha",
+   "state_code": "NG011",
+   "sort_order": 13
+  },
+  {
+   "code": "NG012001",
+   "name_en": "Akoko-Edo",
+   "state_code": "NG012",
+   "sort_order": 1
+  },
+  {
+   "code": "NG012002",
+   "name_en": "Egor",
+   "state_code": "NG012",
+   "sort_order": 2
+  },
+  {
+   "code": "NG012003",
+   "name_en": "Esan Central",
+   "state_code": "NG012",
+   "sort_order": 3
+  },
+  {
+   "code": "NG012004",
+   "name_en": "Esan North East",
+   "state_code": "NG012",
+   "sort_order": 4
+  },
+  {
+   "code": "NG012005",
+   "name_en": "Esan South East",
+   "state_code": "NG012",
+   "sort_order": 5
+  },
+  {
+   "code": "NG012006",
+   "name_en": "Esan West",
+   "state_code": "NG012",
+   "sort_order": 6
+  },
+  {
+   "code": "NG012007",
+   "name_en": "Etsako Central",
+   "state_code": "NG012",
+   "sort_order": 7
+  },
+  {
+   "code": "NG012008",
+   "name_en": "Etsako East",
+   "state_code": "NG012",
+   "sort_order": 8
+  },
+  {
+   "code": "NG012009",
+   "name_en": "Etsako West",
+   "state_code": "NG012",
+   "sort_order": 9
+  },
+  {
+   "code": "NG012010",
+   "name_en": "Igueben",
+   "state_code": "NG012",
+   "sort_order": 10
+  },
+  {
+   "code": "NG012011",
+   "name_en": "Ikpoba-Okha",
+   "state_code": "NG012",
+   "sort_order": 11
+  },
+  {
+   "code": "NG012012",
+   "name_en": "Oredo",
+   "state_code": "NG012",
+   "sort_order": 12
+  },
+  {
+   "code": "NG012013",
+   "name_en": "Orhionmwon",
+   "state_code": "NG012",
+   "sort_order": 13
+  },
+  {
+   "code": "NG012014",
+   "name_en": "Ovia North East",
+   "state_code": "NG012",
+   "sort_order": 14
+  },
+  {
+   "code": "NG012015",
+   "name_en": "Ovia South West",
+   "state_code": "NG012",
+   "sort_order": 15
+  },
+  {
+   "code": "NG012016",
+   "name_en": "Owan East",
+   "state_code": "NG012",
+   "sort_order": 16
+  },
+  {
+   "code": "NG012017",
+   "name_en": "Owan West",
+   "state_code": "NG012",
+   "sort_order": 17
+  },
+  {
+   "code": "NG012018",
+   "name_en": "Uhunmwonde",
+   "state_code": "NG012",
+   "sort_order": 18
+  },
+  {
+   "code": "NG013001",
+   "name_en": "Ado Ekiti",
+   "state_code": "NG013",
+   "sort_order": 1
+  },
+  {
+   "code": "NG013002",
+   "name_en": "Aiyekire (Gbonyin)",
+   "state_code": "NG013",
+   "sort_order": 2
+  },
+  {
+   "code": "NG013003",
+   "name_en": "Efon",
+   "state_code": "NG013",
+   "sort_order": 3
+  },
+  {
+   "code": "NG013004",
+   "name_en": "Ekiti East",
+   "state_code": "NG013",
+   "sort_order": 4
+  },
+  {
+   "code": "NG013005",
+   "name_en": "Ekiti South West",
+   "state_code": "NG013",
+   "sort_order": 5
+  },
+  {
+   "code": "NG013006",
+   "name_en": "Ekiti West",
+   "state_code": "NG013",
+   "sort_order": 6
+  },
+  {
+   "code": "NG013007",
+   "name_en": "Emure",
+   "state_code": "NG013",
+   "sort_order": 7
+  },
+  {
+   "code": "NG013008",
+   "name_en": "Ido-Osi",
+   "state_code": "NG013",
+   "sort_order": 8
+  },
+  {
+   "code": "NG013009",
+   "name_en": "Ijero",
+   "state_code": "NG013",
+   "sort_order": 9
+  },
+  {
+   "code": "NG013010",
+   "name_en": "Ikere",
+   "state_code": "NG013",
+   "sort_order": 10
+  },
+  {
+   "code": "NG013011",
+   "name_en": "Ikole",
+   "state_code": "NG013",
+   "sort_order": 11
+  },
+  {
+   "code": "NG013012",
+   "name_en": "Ilejemeji",
+   "state_code": "NG013",
+   "sort_order": 12
+  },
+  {
+   "code": "NG013013",
+   "name_en": "Irepodun/Ifelodun",
+   "state_code": "NG013",
+   "sort_order": 13
+  },
+  {
+   "code": "NG013014",
+   "name_en": "Ise/Orun",
+   "state_code": "NG013",
+   "sort_order": 14
+  },
+  {
+   "code": "NG013015",
+   "name_en": "Moba",
+   "state_code": "NG013",
+   "sort_order": 15
+  },
+  {
+   "code": "NG013016",
+   "name_en": "Oye",
+   "state_code": "NG013",
+   "sort_order": 16
+  },
+  {
+   "code": "NG014001",
+   "name_en": "Aninri",
+   "state_code": "NG014",
+   "sort_order": 1
+  },
+  {
+   "code": "NG014002",
+   "name_en": "Awgu",
+   "state_code": "NG014",
+   "sort_order": 2
+  },
+  {
+   "code": "NG014003",
+   "name_en": "Enugu East",
+   "state_code": "NG014",
+   "sort_order": 3
+  },
+  {
+   "code": "NG014004",
+   "name_en": "Enugu North",
+   "state_code": "NG014",
+   "sort_order": 4
+  },
+  {
+   "code": "NG014005",
+   "name_en": "Enugu South",
+   "state_code": "NG014",
+   "sort_order": 5
+  },
+  {
+   "code": "NG014006",
+   "name_en": "Ezeagu",
+   "state_code": "NG014",
+   "sort_order": 6
+  },
+  {
+   "code": "NG014007",
+   "name_en": "Igbo-Etiti",
+   "state_code": "NG014",
+   "sort_order": 7
+  },
+  {
+   "code": "NG014008",
+   "name_en": "Igbo-Eze North",
+   "state_code": "NG014",
+   "sort_order": 8
+  },
+  {
+   "code": "NG014009",
+   "name_en": "Igbo-Eze South",
+   "state_code": "NG014",
+   "sort_order": 9
+  },
+  {
+   "code": "NG014010",
+   "name_en": "Isi-Uzo",
+   "state_code": "NG014",
+   "sort_order": 10
+  },
+  {
+   "code": "NG014011",
+   "name_en": "Nkanu East",
+   "state_code": "NG014",
+   "sort_order": 11
+  },
+  {
+   "code": "NG014012",
+   "name_en": "Nkanu West",
+   "state_code": "NG014",
+   "sort_order": 12
+  },
+  {
+   "code": "NG014013",
+   "name_en": "Nsukka",
+   "state_code": "NG014",
+   "sort_order": 13
+  },
+  {
+   "code": "NG014014",
+   "name_en": "Oji-River",
+   "state_code": "NG014",
+   "sort_order": 14
+  },
+  {
+   "code": "NG014015",
+   "name_en": "Udenu",
+   "state_code": "NG014",
+   "sort_order": 15
+  },
+  {
+   "code": "NG014016",
+   "name_en": "Udi",
+   "state_code": "NG014",
+   "sort_order": 16
+  },
+  {
+   "code": "NG014017",
+   "name_en": "Uzo-Uwani",
+   "state_code": "NG014",
+   "sort_order": 17
+  },
+  {
+   "code": "NG015001",
+   "name_en": "Abaji",
+   "state_code": "NG015",
+   "sort_order": 1
+  },
+  {
+   "code": "NG015002",
+   "name_en": "Abuja Municipal",
+   "state_code": "NG015",
+   "sort_order": 2
+  },
+  {
+   "code": "NG015003",
+   "name_en": "Bwari",
+   "state_code": "NG015",
+   "sort_order": 3
+  },
+  {
+   "code": "NG015004",
+   "name_en": "Gwagwalada",
+   "state_code": "NG015",
+   "sort_order": 4
+  },
+  {
+   "code": "NG015005",
+   "name_en": "Kuje",
+   "state_code": "NG015",
+   "sort_order": 5
+  },
+  {
+   "code": "NG015006",
+   "name_en": "Kwali",
+   "state_code": "NG015",
+   "sort_order": 6
+  },
+  {
+   "code": "NG016001",
+   "name_en": "Akko",
+   "state_code": "NG016",
+   "sort_order": 1
+  },
+  {
+   "code": "NG016002",
+   "name_en": "Balanga",
+   "state_code": "NG016",
+   "sort_order": 2
+  },
+  {
+   "code": "NG016003",
+   "name_en": "Billiri",
+   "state_code": "NG016",
+   "sort_order": 3
+  },
+  {
+   "code": "NG016004",
+   "name_en": "Dukku",
+   "state_code": "NG016",
+   "sort_order": 4
+  },
+  {
+   "code": "NG016005",
+   "name_en": "Funakaye",
+   "state_code": "NG016",
+   "sort_order": 5
+  },
+  {
+   "code": "NG016006",
+   "name_en": "Gombe",
+   "state_code": "NG016",
+   "sort_order": 6
+  },
+  {
+   "code": "NG016007",
+   "name_en": "Kaltungo",
+   "state_code": "NG016",
+   "sort_order": 7
+  },
+  {
+   "code": "NG016008",
+   "name_en": "Kwami",
+   "state_code": "NG016",
+   "sort_order": 8
+  },
+  {
+   "code": "NG016009",
+   "name_en": "Nafada",
+   "state_code": "NG016",
+   "sort_order": 9
+  },
+  {
+   "code": "NG016010",
+   "name_en": "Shomgom",
+   "state_code": "NG016",
+   "sort_order": 10
+  },
+  {
+   "code": "NG016011",
+   "name_en": "Yamaltu/Deba",
+   "state_code": "NG016",
+   "sort_order": 11
+  },
+  {
+   "code": "NG017001",
+   "name_en": "Aboh-Mbaise",
+   "state_code": "NG017",
+   "sort_order": 1
+  },
+  {
+   "code": "NG017002",
+   "name_en": "Ahiazu-Mbaise",
+   "state_code": "NG017",
+   "sort_order": 2
+  },
+  {
+   "code": "NG017003",
+   "name_en": "Ehime-Mbano",
+   "state_code": "NG017",
+   "sort_order": 3
+  },
+  {
+   "code": "NG017004",
+   "name_en": "Ezinihitte",
+   "state_code": "NG017",
+   "sort_order": 4
+  },
+  {
+   "code": "NG017005",
+   "name_en": "Ideato North",
+   "state_code": "NG017",
+   "sort_order": 5
+  },
+  {
+   "code": "NG017006",
+   "name_en": "Ideato South",
+   "state_code": "NG017",
+   "sort_order": 6
+  },
+  {
+   "code": "NG017007",
+   "name_en": "Ihitte/Uboma",
+   "state_code": "NG017",
+   "sort_order": 7
+  },
+  {
+   "code": "NG017008",
+   "name_en": "Ikeduru",
+   "state_code": "NG017",
+   "sort_order": 8
+  },
+  {
+   "code": "NG017009",
+   "name_en": "Isiala Mbano",
+   "state_code": "NG017",
+   "sort_order": 9
+  },
+  {
+   "code": "NG017010",
+   "name_en": "Isu",
+   "state_code": "NG017",
+   "sort_order": 10
+  },
+  {
+   "code": "NG017011",
+   "name_en": "Mbaitoli",
+   "state_code": "NG017",
+   "sort_order": 11
+  },
+  {
+   "code": "NG017012",
+   "name_en": "Ngor-Okpala",
+   "state_code": "NG017",
+   "sort_order": 12
+  },
+  {
+   "code": "NG017013",
+   "name_en": "Njaba",
+   "state_code": "NG017",
+   "sort_order": 13
+  },
+  {
+   "code": "NG017014",
+   "name_en": "Nkwerre",
+   "state_code": "NG017",
+   "sort_order": 14
+  },
+  {
+   "code": "NG017015",
+   "name_en": "Nwangele",
+   "state_code": "NG017",
+   "sort_order": 15
+  },
+  {
+   "code": "NG017016",
+   "name_en": "Obowo",
+   "state_code": "NG017",
+   "sort_order": 16
+  },
+  {
+   "code": "NG017017",
+   "name_en": "Oguta",
+   "state_code": "NG017",
+   "sort_order": 17
+  },
+  {
+   "code": "NG017018",
+   "name_en": "Ohaji/Egbema",
+   "state_code": "NG017",
+   "sort_order": 18
+  },
+  {
+   "code": "NG017019",
+   "name_en": "Okigwe",
+   "state_code": "NG017",
+   "sort_order": 19
+  },
+  {
+   "code": "NG017020",
+   "name_en": "Orlu",
+   "state_code": "NG017",
+   "sort_order": 20
+  },
+  {
+   "code": "NG017021",
+   "name_en": "Orsu",
+   "state_code": "NG017",
+   "sort_order": 21
+  },
+  {
+   "code": "NG017022",
+   "name_en": "Oru East",
+   "state_code": "NG017",
+   "sort_order": 22
+  },
+  {
+   "code": "NG017023",
+   "name_en": "Oru West",
+   "state_code": "NG017",
+   "sort_order": 23
+  },
+  {
+   "code": "NG017024",
+   "name_en": "Owerri North",
+   "state_code": "NG017",
+   "sort_order": 24
+  },
+  {
+   "code": "NG017025",
+   "name_en": "Owerri West",
+   "state_code": "NG017",
+   "sort_order": 25
+  },
+  {
+   "code": "NG017026",
+   "name_en": "Owerri-Municipal",
+   "state_code": "NG017",
+   "sort_order": 26
+  },
+  {
+   "code": "NG017027",
+   "name_en": "Unuimo",
+   "state_code": "NG017",
+   "sort_order": 27
+  },
+  {
+   "code": "NG018001",
+   "name_en": "Auyo",
+   "state_code": "NG018",
+   "sort_order": 1
+  },
+  {
+   "code": "NG018002",
+   "name_en": "Babura",
+   "state_code": "NG018",
+   "sort_order": 2
+  },
+  {
+   "code": "NG018003",
+   "name_en": "Biriniwa",
+   "state_code": "NG018",
+   "sort_order": 3
+  },
+  {
+   "code": "NG018004",
+   "name_en": "Birni Kudu",
+   "state_code": "NG018",
+   "sort_order": 4
+  },
+  {
+   "code": "NG018005",
+   "name_en": "Buji",
+   "state_code": "NG018",
+   "sort_order": 5
+  },
+  {
+   "code": "NG018006",
+   "name_en": "Dutse",
+   "state_code": "NG018",
+   "sort_order": 6
+  },
+  {
+   "code": "NG018007",
+   "name_en": "Gagarawa",
+   "state_code": "NG018",
+   "sort_order": 7
+  },
+  {
+   "code": "NG018008",
+   "name_en": "Garki",
+   "state_code": "NG018",
+   "sort_order": 8
+  },
+  {
+   "code": "NG018009",
+   "name_en": "Gumel",
+   "state_code": "NG018",
+   "sort_order": 9
+  },
+  {
+   "code": "NG018010",
+   "name_en": "Guri",
+   "state_code": "NG018",
+   "sort_order": 10
+  },
+  {
+   "code": "NG018011",
+   "name_en": "Gwaram",
+   "state_code": "NG018",
+   "sort_order": 11
+  },
+  {
+   "code": "NG018012",
+   "name_en": "Gwiwa",
+   "state_code": "NG018",
+   "sort_order": 12
+  },
+  {
+   "code": "NG018013",
+   "name_en": "Hadejia",
+   "state_code": "NG018",
+   "sort_order": 13
+  },
+  {
+   "code": "NG018014",
+   "name_en": "Jahun",
+   "state_code": "NG018",
+   "sort_order": 14
+  },
+  {
+   "code": "NG018015",
+   "name_en": "Kafin Hausa",
+   "state_code": "NG018",
+   "sort_order": 15
+  },
+  {
+   "code": "NG018016",
+   "name_en": "Kaugama",
+   "state_code": "NG018",
+   "sort_order": 16
+  },
+  {
+   "code": "NG018017",
+   "name_en": "Kazaure",
+   "state_code": "NG018",
+   "sort_order": 17
+  },
+  {
+   "code": "NG018018",
+   "name_en": "Kiri Kasamma",
+   "state_code": "NG018",
+   "sort_order": 18
+  },
+  {
+   "code": "NG018019",
+   "name_en": "Kiyawa",
+   "state_code": "NG018",
+   "sort_order": 19
+  },
+  {
+   "code": "NG018020",
+   "name_en": "Maigatari",
+   "state_code": "NG018",
+   "sort_order": 20
+  },
+  {
+   "code": "NG018021",
+   "name_en": "Malam Madori",
+   "state_code": "NG018",
+   "sort_order": 21
+  },
+  {
+   "code": "NG018022",
+   "name_en": "Miga",
+   "state_code": "NG018",
+   "sort_order": 22
+  },
+  {
+   "code": "NG018023",
+   "name_en": "Ringim",
+   "state_code": "NG018",
+   "sort_order": 23
+  },
+  {
+   "code": "NG018024",
+   "name_en": "Roni",
+   "state_code": "NG018",
+   "sort_order": 24
+  },
+  {
+   "code": "NG018025",
+   "name_en": "Sule-Tankarkar",
+   "state_code": "NG018",
+   "sort_order": 25
+  },
+  {
+   "code": "NG018026",
+   "name_en": "Taura",
+   "state_code": "NG018",
+   "sort_order": 26
+  },
+  {
+   "code": "NG018027",
+   "name_en": "Yankwashi",
+   "state_code": "NG018",
+   "sort_order": 27
+  },
+  {
+   "code": "NG019001",
+   "name_en": "Birnin-Gwari",
+   "state_code": "NG019",
+   "sort_order": 1
+  },
+  {
+   "code": "NG019002",
+   "name_en": "Chikun",
+   "state_code": "NG019",
+   "sort_order": 2
+  },
+  {
+   "code": "NG019003",
+   "name_en": "Giwa",
+   "state_code": "NG019",
+   "sort_order": 3
+  },
+  {
+   "code": "NG019004",
+   "name_en": "Igabi",
+   "state_code": "NG019",
+   "sort_order": 4
+  },
+  {
+   "code": "NG019005",
+   "name_en": "Ikara",
+   "state_code": "NG019",
+   "sort_order": 5
+  },
+  {
+   "code": "NG019006",
+   "name_en": "Jaba",
+   "state_code": "NG019",
+   "sort_order": 6
+  },
+  {
+   "code": "NG019007",
+   "name_en": "Jema'a",
+   "state_code": "NG019",
+   "sort_order": 7
+  },
+  {
+   "code": "NG019008",
+   "name_en": "Kachia",
+   "state_code": "NG019",
+   "sort_order": 8
+  },
+  {
+   "code": "NG019009",
+   "name_en": "Kaduna North",
+   "state_code": "NG019",
+   "sort_order": 9
+  },
+  {
+   "code": "NG019010",
+   "name_en": "Kaduna South",
+   "state_code": "NG019",
+   "sort_order": 10
+  },
+  {
+   "code": "NG019011",
+   "name_en": "Kagarko",
+   "state_code": "NG019",
+   "sort_order": 11
+  },
+  {
+   "code": "NG019012",
+   "name_en": "Kajuru",
+   "state_code": "NG019",
+   "sort_order": 12
+  },
+  {
+   "code": "NG019013",
+   "name_en": "Kaura",
+   "state_code": "NG019",
+   "sort_order": 13
+  },
+  {
+   "code": "NG019014",
+   "name_en": "Kauru",
+   "state_code": "NG019",
+   "sort_order": 14
+  },
+  {
+   "code": "NG019015",
+   "name_en": "Kubau",
+   "state_code": "NG019",
+   "sort_order": 15
+  },
+  {
+   "code": "NG019016",
+   "name_en": "Kudan",
+   "state_code": "NG019",
+   "sort_order": 16
+  },
+  {
+   "code": "NG019017",
+   "name_en": "Lere",
+   "state_code": "NG019",
+   "sort_order": 17
+  },
+  {
+   "code": "NG019018",
+   "name_en": "Markafi",
+   "state_code": "NG019",
+   "sort_order": 18
+  },
+  {
+   "code": "NG019019",
+   "name_en": "Sabon-Gari",
+   "state_code": "NG019",
+   "sort_order": 19
+  },
+  {
+   "code": "NG019020",
+   "name_en": "Sanga",
+   "state_code": "NG019",
+   "sort_order": 20
+  },
+  {
+   "code": "NG019021",
+   "name_en": "Soba",
+   "state_code": "NG019",
+   "sort_order": 21
+  },
+  {
+   "code": "NG019022",
+   "name_en": "Zango-Kataf",
+   "state_code": "NG019",
+   "sort_order": 22
+  },
+  {
+   "code": "NG019023",
+   "name_en": "Zaria",
+   "state_code": "NG019",
+   "sort_order": 23
+  },
+  {
+   "code": "NG020001",
+   "name_en": "Ajingi",
+   "state_code": "NG020",
+   "sort_order": 1
+  },
+  {
+   "code": "NG020002",
+   "name_en": "Albasu",
+   "state_code": "NG020",
+   "sort_order": 2
+  },
+  {
+   "code": "NG020003",
+   "name_en": "Bagwai",
+   "state_code": "NG020",
+   "sort_order": 3
+  },
+  {
+   "code": "NG020004",
+   "name_en": "Bebeji",
+   "state_code": "NG020",
+   "sort_order": 4
+  },
+  {
+   "code": "NG020005",
+   "name_en": "Bichi",
+   "state_code": "NG020",
+   "sort_order": 5
+  },
+  {
+   "code": "NG020006",
+   "name_en": "Bunkure",
+   "state_code": "NG020",
+   "sort_order": 6
+  },
+  {
+   "code": "NG020007",
+   "name_en": "Dala",
+   "state_code": "NG020",
+   "sort_order": 7
+  },
+  {
+   "code": "NG020008",
+   "name_en": "Dambatta",
+   "state_code": "NG020",
+   "sort_order": 8
+  },
+  {
+   "code": "NG020009",
+   "name_en": "Dawakin Kudu",
+   "state_code": "NG020",
+   "sort_order": 9
+  },
+  {
+   "code": "NG020010",
+   "name_en": "Dawakin Tofa",
+   "state_code": "NG020",
+   "sort_order": 10
+  },
+  {
+   "code": "NG020011",
+   "name_en": "Doguwa",
+   "state_code": "NG020",
+   "sort_order": 11
+  },
+  {
+   "code": "NG020012",
+   "name_en": "Fagge",
+   "state_code": "NG020",
+   "sort_order": 12
+  },
+  {
+   "code": "NG020013",
+   "name_en": "Gabasawa",
+   "state_code": "NG020",
+   "sort_order": 13
+  },
+  {
+   "code": "NG020014",
+   "name_en": "Garko",
+   "state_code": "NG020",
+   "sort_order": 14
+  },
+  {
+   "code": "NG020015",
+   "name_en": "Garum Mallam",
+   "state_code": "NG020",
+   "sort_order": 15
+  },
+  {
+   "code": "NG020016",
+   "name_en": "Gaya",
+   "state_code": "NG020",
+   "sort_order": 16
+  },
+  {
+   "code": "NG020017",
+   "name_en": "Gezawa",
+   "state_code": "NG020",
+   "sort_order": 17
+  },
+  {
+   "code": "NG020018",
+   "name_en": "Gwale",
+   "state_code": "NG020",
+   "sort_order": 18
+  },
+  {
+   "code": "NG020019",
+   "name_en": "Gwarzo",
+   "state_code": "NG020",
+   "sort_order": 19
+  },
+  {
+   "code": "NG020020",
+   "name_en": "Kabo",
+   "state_code": "NG020",
+   "sort_order": 20
+  },
+  {
+   "code": "NG020021",
+   "name_en": "Kano Municipal",
+   "state_code": "NG020",
+   "sort_order": 21
+  },
+  {
+   "code": "NG020022",
+   "name_en": "Karaye",
+   "state_code": "NG020",
+   "sort_order": 22
+  },
+  {
+   "code": "NG020023",
+   "name_en": "Kibiya",
+   "state_code": "NG020",
+   "sort_order": 23
+  },
+  {
+   "code": "NG020024",
+   "name_en": "Kiru",
+   "state_code": "NG020",
+   "sort_order": 24
+  },
+  {
+   "code": "NG020025",
+   "name_en": "Kumbotso",
+   "state_code": "NG020",
+   "sort_order": 25
+  },
+  {
+   "code": "NG020026",
+   "name_en": "Kunchi",
+   "state_code": "NG020",
+   "sort_order": 26
+  },
+  {
+   "code": "NG020027",
+   "name_en": "Kura",
+   "state_code": "NG020",
+   "sort_order": 27
+  },
+  {
+   "code": "NG020028",
+   "name_en": "Madobi",
+   "state_code": "NG020",
+   "sort_order": 28
+  },
+  {
+   "code": "NG020029",
+   "name_en": "Makoda",
+   "state_code": "NG020",
+   "sort_order": 29
+  },
+  {
+   "code": "NG020030",
+   "name_en": "Minjibir",
+   "state_code": "NG020",
+   "sort_order": 30
+  },
+  {
+   "code": "NG020031",
+   "name_en": "Nasarawa",
+   "state_code": "NG020",
+   "sort_order": 31
+  },
+  {
+   "code": "NG020032",
+   "name_en": "Rano",
+   "state_code": "NG020",
+   "sort_order": 32
+  },
+  {
+   "code": "NG020033",
+   "name_en": "Rimin Gado",
+   "state_code": "NG020",
+   "sort_order": 33
+  },
+  {
+   "code": "NG020034",
+   "name_en": "Rogo",
+   "state_code": "NG020",
+   "sort_order": 34
+  },
+  {
+   "code": "NG020035",
+   "name_en": "Shanono",
+   "state_code": "NG020",
+   "sort_order": 35
+  },
+  {
+   "code": "NG020036",
+   "name_en": "Sumaila",
+   "state_code": "NG020",
+   "sort_order": 36
+  },
+  {
+   "code": "NG020037",
+   "name_en": "Takai",
+   "state_code": "NG020",
+   "sort_order": 37
+  },
+  {
+   "code": "NG020038",
+   "name_en": "Tarauni",
+   "state_code": "NG020",
+   "sort_order": 38
+  },
+  {
+   "code": "NG020039",
+   "name_en": "Tofa",
+   "state_code": "NG020",
+   "sort_order": 39
+  },
+  {
+   "code": "NG020040",
+   "name_en": "Tsanyawa",
+   "state_code": "NG020",
+   "sort_order": 40
+  },
+  {
+   "code": "NG020041",
+   "name_en": "Tudun Wada",
+   "state_code": "NG020",
+   "sort_order": 41
+  },
+  {
+   "code": "NG020042",
+   "name_en": "Ungogo",
+   "state_code": "NG020",
+   "sort_order": 42
+  },
+  {
+   "code": "NG020043",
+   "name_en": "Warawa",
+   "state_code": "NG020",
+   "sort_order": 43
+  },
+  {
+   "code": "NG020044",
+   "name_en": "Wudil",
+   "state_code": "NG020",
+   "sort_order": 44
+  },
+  {
+   "code": "NG021001",
+   "name_en": "Bakori",
+   "state_code": "NG021",
+   "sort_order": 1
+  },
+  {
+   "code": "NG021002",
+   "name_en": "Batagarawa",
+   "state_code": "NG021",
+   "sort_order": 2
+  },
+  {
+   "code": "NG021003",
+   "name_en": "Batsari",
+   "state_code": "NG021",
+   "sort_order": 3
+  },
+  {
+   "code": "NG021004",
+   "name_en": "Baure",
+   "state_code": "NG021",
+   "sort_order": 4
+  },
+  {
+   "code": "NG021005",
+   "name_en": "Bindawa",
+   "state_code": "NG021",
+   "sort_order": 5
+  },
+  {
+   "code": "NG021006",
+   "name_en": "Charanchi",
+   "state_code": "NG021",
+   "sort_order": 6
+  },
+  {
+   "code": "NG021007",
+   "name_en": "Dan Musa",
+   "state_code": "NG021",
+   "sort_order": 7
+  },
+  {
+   "code": "NG021008",
+   "name_en": "Dandume",
+   "state_code": "NG021",
+   "sort_order": 8
+  },
+  {
+   "code": "NG021009",
+   "name_en": "Danja",
+   "state_code": "NG021",
+   "sort_order": 9
+  },
+  {
+   "code": "NG021010",
+   "name_en": "Daura",
+   "state_code": "NG021",
+   "sort_order": 10
+  },
+  {
+   "code": "NG021011",
+   "name_en": "Dutsi",
+   "state_code": "NG021",
+   "sort_order": 11
+  },
+  {
+   "code": "NG021012",
+   "name_en": "Dutsin-Ma",
+   "state_code": "NG021",
+   "sort_order": 12
+  },
+  {
+   "code": "NG021013",
+   "name_en": "Faskari",
+   "state_code": "NG021",
+   "sort_order": 13
+  },
+  {
+   "code": "NG021014",
+   "name_en": "Funtua",
+   "state_code": "NG021",
+   "sort_order": 14
+  },
+  {
+   "code": "NG021015",
+   "name_en": "Ingawa",
+   "state_code": "NG021",
+   "sort_order": 15
+  },
+  {
+   "code": "NG021016",
+   "name_en": "Jibia",
+   "state_code": "NG021",
+   "sort_order": 16
+  },
+  {
+   "code": "NG021017",
+   "name_en": "Kafur",
+   "state_code": "NG021",
+   "sort_order": 17
+  },
+  {
+   "code": "NG021018",
+   "name_en": "Kaita",
+   "state_code": "NG021",
+   "sort_order": 18
+  },
+  {
+   "code": "NG021019",
+   "name_en": "Kankara",
+   "state_code": "NG021",
+   "sort_order": 19
+  },
+  {
+   "code": "NG021020",
+   "name_en": "Kankia",
+   "state_code": "NG021",
+   "sort_order": 20
+  },
+  {
+   "code": "NG021021",
+   "name_en": "Katsina",
+   "state_code": "NG021",
+   "sort_order": 21
+  },
+  {
+   "code": "NG021022",
+   "name_en": "Kurfi",
+   "state_code": "NG021",
+   "sort_order": 22
+  },
+  {
+   "code": "NG021023",
+   "name_en": "Kusada",
+   "state_code": "NG021",
+   "sort_order": 23
+  },
+  {
+   "code": "NG021024",
+   "name_en": "Mai'adua",
+   "state_code": "NG021",
+   "sort_order": 24
+  },
+  {
+   "code": "NG021025",
+   "name_en": "Malumfashi",
+   "state_code": "NG021",
+   "sort_order": 25
+  },
+  {
+   "code": "NG021026",
+   "name_en": "Mani",
+   "state_code": "NG021",
+   "sort_order": 26
+  },
+  {
+   "code": "NG021027",
+   "name_en": "Mashi",
+   "state_code": "NG021",
+   "sort_order": 27
+  },
+  {
+   "code": "NG021028",
+   "name_en": "Matazu",
+   "state_code": "NG021",
+   "sort_order": 28
+  },
+  {
+   "code": "NG021029",
+   "name_en": "Musawa",
+   "state_code": "NG021",
+   "sort_order": 29
+  },
+  {
+   "code": "NG021030",
+   "name_en": "Rimi",
+   "state_code": "NG021",
+   "sort_order": 30
+  },
+  {
+   "code": "NG021031",
+   "name_en": "Sabuwa",
+   "state_code": "NG021",
+   "sort_order": 31
+  },
+  {
+   "code": "NG021032",
+   "name_en": "Safana",
+   "state_code": "NG021",
+   "sort_order": 32
+  },
+  {
+   "code": "NG021033",
+   "name_en": "Sandamu",
+   "state_code": "NG021",
+   "sort_order": 33
+  },
+  {
+   "code": "NG021034",
+   "name_en": "Zango",
+   "state_code": "NG021",
+   "sort_order": 34
+  },
+  {
+   "code": "NG022001",
+   "name_en": "Aleiro",
+   "state_code": "NG022",
+   "sort_order": 1
+  },
+  {
+   "code": "NG022002",
+   "name_en": "Arewa-Dandi",
+   "state_code": "NG022",
+   "sort_order": 2
+  },
+  {
+   "code": "NG022003",
+   "name_en": "Argungu",
+   "state_code": "NG022",
+   "sort_order": 3
+  },
+  {
+   "code": "NG022004",
+   "name_en": "Augie",
+   "state_code": "NG022",
+   "sort_order": 4
+  },
+  {
+   "code": "NG022005",
+   "name_en": "Bagudo",
+   "state_code": "NG022",
+   "sort_order": 5
+  },
+  {
+   "code": "NG022006",
+   "name_en": "Birnin Kebbi",
+   "state_code": "NG022",
+   "sort_order": 6
+  },
+  {
+   "code": "NG022007",
+   "name_en": "Bunza",
+   "state_code": "NG022",
+   "sort_order": 7
+  },
+  {
+   "code": "NG022008",
+   "name_en": "Dandi",
+   "state_code": "NG022",
+   "sort_order": 8
+  },
+  {
+   "code": "NG022009",
+   "name_en": "Fakai",
+   "state_code": "NG022",
+   "sort_order": 9
+  },
+  {
+   "code": "NG022010",
+   "name_en": "Gwandu",
+   "state_code": "NG022",
+   "sort_order": 10
+  },
+  {
+   "code": "NG022011",
+   "name_en": "Jega",
+   "state_code": "NG022",
+   "sort_order": 11
+  },
+  {
+   "code": "NG022012",
+   "name_en": "Kalgo",
+   "state_code": "NG022",
+   "sort_order": 12
+  },
+  {
+   "code": "NG022013",
+   "name_en": "Koko/Besse",
+   "state_code": "NG022",
+   "sort_order": 13
+  },
+  {
+   "code": "NG022014",
+   "name_en": "Maiyama",
+   "state_code": "NG022",
+   "sort_order": 14
+  },
+  {
+   "code": "NG022015",
+   "name_en": "Ngaski",
+   "state_code": "NG022",
+   "sort_order": 15
+  },
+  {
+   "code": "NG022016",
+   "name_en": "Sakaba",
+   "state_code": "NG022",
+   "sort_order": 16
+  },
+  {
+   "code": "NG022017",
+   "name_en": "Shanga",
+   "state_code": "NG022",
+   "sort_order": 17
+  },
+  {
+   "code": "NG022018",
+   "name_en": "Suru",
+   "state_code": "NG022",
+   "sort_order": 18
+  },
+  {
+   "code": "NG022019",
+   "name_en": "Wasagu/Danko",
+   "state_code": "NG022",
+   "sort_order": 19
+  },
+  {
+   "code": "NG022020",
+   "name_en": "Yauri",
+   "state_code": "NG022",
+   "sort_order": 20
+  },
+  {
+   "code": "NG022021",
+   "name_en": "Zuru",
+   "state_code": "NG022",
+   "sort_order": 21
+  },
+  {
+   "code": "NG023001",
+   "name_en": "Adavi",
+   "state_code": "NG023",
+   "sort_order": 1
+  },
+  {
+   "code": "NG023002",
+   "name_en": "Ajaokuta",
+   "state_code": "NG023",
+   "sort_order": 2
+  },
+  {
+   "code": "NG023003",
+   "name_en": "Ankpa",
+   "state_code": "NG023",
+   "sort_order": 3
+  },
+  {
+   "code": "NG023004",
+   "name_en": "Bassa",
+   "state_code": "NG023",
+   "sort_order": 4
+  },
+  {
+   "code": "NG023005",
+   "name_en": "Dekina",
+   "state_code": "NG023",
+   "sort_order": 5
+  },
+  {
+   "code": "NG023006",
+   "name_en": "Ibaji",
+   "state_code": "NG023",
+   "sort_order": 6
+  },
+  {
+   "code": "NG023007",
+   "name_en": "Idah",
+   "state_code": "NG023",
+   "sort_order": 7
+  },
+  {
+   "code": "NG023008",
+   "name_en": "Igalamela-Odolu",
+   "state_code": "NG023",
+   "sort_order": 8
+  },
+  {
+   "code": "NG023009",
+   "name_en": "Ijumu",
+   "state_code": "NG023",
+   "sort_order": 9
+  },
+  {
+   "code": "NG023010",
+   "name_en": "Kabba/Bunu",
+   "state_code": "NG023",
+   "sort_order": 10
+  },
+  {
+   "code": "NG023011",
+   "name_en": "Kogi",
+   "state_code": "NG023",
+   "sort_order": 11
+  },
+  {
+   "code": "NG023012",
+   "name_en": "Lokoja",
+   "state_code": "NG023",
+   "sort_order": 12
+  },
+  {
+   "code": "NG023013",
+   "name_en": "Mopa-Muro",
+   "state_code": "NG023",
+   "sort_order": 13
+  },
+  {
+   "code": "NG023014",
+   "name_en": "Ofu",
+   "state_code": "NG023",
+   "sort_order": 14
+  },
+  {
+   "code": "NG023015",
+   "name_en": "Ogori/Magongo",
+   "state_code": "NG023",
+   "sort_order": 15
+  },
+  {
+   "code": "NG023016",
+   "name_en": "Okehi",
+   "state_code": "NG023",
+   "sort_order": 16
+  },
+  {
+   "code": "NG023017",
+   "name_en": "Okene",
+   "state_code": "NG023",
+   "sort_order": 17
+  },
+  {
+   "code": "NG023018",
+   "name_en": "Olamabolo",
+   "state_code": "NG023",
+   "sort_order": 18
+  },
+  {
+   "code": "NG023019",
+   "name_en": "Omala",
+   "state_code": "NG023",
+   "sort_order": 19
+  },
+  {
+   "code": "NG023020",
+   "name_en": "Yagba East",
+   "state_code": "NG023",
+   "sort_order": 20
+  },
+  {
+   "code": "NG023021",
+   "name_en": "Yagba West",
+   "state_code": "NG023",
+   "sort_order": 21
+  },
+  {
+   "code": "NG024001",
+   "name_en": "Asa",
+   "state_code": "NG024",
+   "sort_order": 1
+  },
+  {
+   "code": "NG024002",
+   "name_en": "Baruten",
+   "state_code": "NG024",
+   "sort_order": 2
+  },
+  {
+   "code": "NG024003",
+   "name_en": "Edu",
+   "state_code": "NG024",
+   "sort_order": 3
+  },
+  {
+   "code": "NG024004",
+   "name_en": "Ekiti",
+   "state_code": "NG024",
+   "sort_order": 4
+  },
+  {
+   "code": "NG024005",
+   "name_en": "Ifelodun",
+   "state_code": "NG024",
+   "sort_order": 5
+  },
+  {
+   "code": "NG024006",
+   "name_en": "Ilorin East",
+   "state_code": "NG024",
+   "sort_order": 6
+  },
+  {
+   "code": "NG024007",
+   "name_en": "Ilorin South",
+   "state_code": "NG024",
+   "sort_order": 7
+  },
+  {
+   "code": "NG024008",
+   "name_en": "Ilorin West",
+   "state_code": "NG024",
+   "sort_order": 8
+  },
+  {
+   "code": "NG024009",
+   "name_en": "Irepodun",
+   "state_code": "NG024",
+   "sort_order": 9
+  },
+  {
+   "code": "NG024010",
+   "name_en": "Isin",
+   "state_code": "NG024",
+   "sort_order": 10
+  },
+  {
+   "code": "NG024011",
+   "name_en": "Kaiama",
+   "state_code": "NG024",
+   "sort_order": 11
+  },
+  {
+   "code": "NG024012",
+   "name_en": "Moro",
+   "state_code": "NG024",
+   "sort_order": 12
+  },
+  {
+   "code": "NG024013",
+   "name_en": "Offa",
+   "state_code": "NG024",
+   "sort_order": 13
+  },
+  {
+   "code": "NG024014",
+   "name_en": "Oke-Ero",
+   "state_code": "NG024",
+   "sort_order": 14
+  },
+  {
+   "code": "NG024015",
+   "name_en": "Oyun",
+   "state_code": "NG024",
+   "sort_order": 15
+  },
+  {
+   "code": "NG024016",
+   "name_en": "Pategi",
+   "state_code": "NG024",
+   "sort_order": 16
+  },
+  {
+   "code": "NG025001",
+   "name_en": "Agege",
+   "state_code": "NG025",
+   "sort_order": 1
+  },
+  {
+   "code": "NG025002",
+   "name_en": "Ajeromi-Ifelodun",
+   "state_code": "NG025",
+   "sort_order": 2
+  },
+  {
+   "code": "NG025003",
+   "name_en": "Alimosho",
+   "state_code": "NG025",
+   "sort_order": 3
+  },
+  {
+   "code": "NG025004",
+   "name_en": "Amuwo-Odofin",
+   "state_code": "NG025",
+   "sort_order": 4
+  },
+  {
+   "code": "NG025005",
+   "name_en": "Apapa",
+   "state_code": "NG025",
+   "sort_order": 5
+  },
+  {
+   "code": "NG025006",
+   "name_en": "Badagry",
+   "state_code": "NG025",
+   "sort_order": 6
+  },
+  {
+   "code": "NG025007",
+   "name_en": "Epe",
+   "state_code": "NG025",
+   "sort_order": 7
+  },
+  {
+   "code": "NG025008",
+   "name_en": "Eti-Osa",
+   "state_code": "NG025",
+   "sort_order": 8
+  },
+  {
+   "code": "NG025009",
+   "name_en": "Ibeju/Lekki",
+   "state_code": "NG025",
+   "sort_order": 9
+  },
+  {
+   "code": "NG025010",
+   "name_en": "Ifako-Ijaye",
+   "state_code": "NG025",
+   "sort_order": 10
+  },
+  {
+   "code": "NG025011",
+   "name_en": "Ikeja",
+   "state_code": "NG025",
+   "sort_order": 11
+  },
+  {
+   "code": "NG025012",
+   "name_en": "Ikorodu",
+   "state_code": "NG025",
+   "sort_order": 12
+  },
+  {
+   "code": "NG025013",
+   "name_en": "Kosofe",
+   "state_code": "NG025",
+   "sort_order": 13
+  },
+  {
+   "code": "NG025014",
+   "name_en": "Lagos Island",
+   "state_code": "NG025",
+   "sort_order": 14
+  },
+  {
+   "code": "NG025015",
+   "name_en": "Lagos Mainland",
+   "state_code": "NG025",
+   "sort_order": 15
+  },
+  {
+   "code": "NG025016",
+   "name_en": "Mushin",
+   "state_code": "NG025",
+   "sort_order": 16
+  },
+  {
+   "code": "NG025017",
+   "name_en": "Ojo",
+   "state_code": "NG025",
+   "sort_order": 17
+  },
+  {
+   "code": "NG025018",
+   "name_en": "Oshodi-Isolo",
+   "state_code": "NG025",
+   "sort_order": 18
+  },
+  {
+   "code": "NG025019",
+   "name_en": "Shomolu",
+   "state_code": "NG025",
+   "sort_order": 19
+  },
+  {
+   "code": "NG025020",
+   "name_en": "Surulere",
+   "state_code": "NG025",
+   "sort_order": 20
+  },
+  {
+   "code": "NG026001",
+   "name_en": "Akwanga",
+   "state_code": "NG026",
+   "sort_order": 1
+  },
+  {
+   "code": "NG026002",
+   "name_en": "Awe",
+   "state_code": "NG026",
+   "sort_order": 2
+  },
+  {
+   "code": "NG026003",
+   "name_en": "Doma",
+   "state_code": "NG026",
+   "sort_order": 3
+  },
+  {
+   "code": "NG026004",
+   "name_en": "Karu",
+   "state_code": "NG026",
+   "sort_order": 4
+  },
+  {
+   "code": "NG026005",
+   "name_en": "Keana",
+   "state_code": "NG026",
+   "sort_order": 5
+  },
+  {
+   "code": "NG026006",
+   "name_en": "Keffi",
+   "state_code": "NG026",
+   "sort_order": 6
+  },
+  {
+   "code": "NG026007",
+   "name_en": "Kokona",
+   "state_code": "NG026",
+   "sort_order": 7
+  },
+  {
+   "code": "NG026008",
+   "name_en": "Lafia",
+   "state_code": "NG026",
+   "sort_order": 8
+  },
+  {
+   "code": "NG026009",
+   "name_en": "Nasarawa",
+   "state_code": "NG026",
+   "sort_order": 9
+  },
+  {
+   "code": "NG026010",
+   "name_en": "Nasarawa-Eggon",
+   "state_code": "NG026",
+   "sort_order": 10
+  },
+  {
+   "code": "NG026011",
+   "name_en": "Obi",
+   "state_code": "NG026",
+   "sort_order": 11
+  },
+  {
+   "code": "NG026012",
+   "name_en": "Toto",
+   "state_code": "NG026",
+   "sort_order": 12
+  },
+  {
+   "code": "NG026013",
+   "name_en": "Wamba",
+   "state_code": "NG026",
+   "sort_order": 13
+  },
+  {
+   "code": "NG027001",
+   "name_en": "Agaie",
+   "state_code": "NG027",
+   "sort_order": 1
+  },
+  {
+   "code": "NG027002",
+   "name_en": "Agwara",
+   "state_code": "NG027",
+   "sort_order": 2
+  },
+  {
+   "code": "NG027003",
+   "name_en": "Bida",
+   "state_code": "NG027",
+   "sort_order": 3
+  },
+  {
+   "code": "NG027004",
+   "name_en": "Borgu",
+   "state_code": "NG027",
+   "sort_order": 4
+  },
+  {
+   "code": "NG027005",
+   "name_en": "Bosso",
+   "state_code": "NG027",
+   "sort_order": 5
+  },
+  {
+   "code": "NG027006",
+   "name_en": "Chanchaga",
+   "state_code": "NG027",
+   "sort_order": 6
+  },
+  {
+   "code": "NG027007",
+   "name_en": "Edati",
+   "state_code": "NG027",
+   "sort_order": 7
+  },
+  {
+   "code": "NG027008",
+   "name_en": "Gbako",
+   "state_code": "NG027",
+   "sort_order": 8
+  },
+  {
+   "code": "NG027009",
+   "name_en": "Gurara",
+   "state_code": "NG027",
+   "sort_order": 9
+  },
+  {
+   "code": "NG027010",
+   "name_en": "Katcha",
+   "state_code": "NG027",
+   "sort_order": 10
+  },
+  {
+   "code": "NG027011",
+   "name_en": "Kontagora",
+   "state_code": "NG027",
+   "sort_order": 11
+  },
+  {
+   "code": "NG027012",
+   "name_en": "Lapai",
+   "state_code": "NG027",
+   "sort_order": 12
+  },
+  {
+   "code": "NG027013",
+   "name_en": "Lavun",
+   "state_code": "NG027",
+   "sort_order": 13
+  },
+  {
+   "code": "NG027014",
+   "name_en": "Magama",
+   "state_code": "NG027",
+   "sort_order": 14
+  },
+  {
+   "code": "NG027015",
+   "name_en": "Mariga",
+   "state_code": "NG027",
+   "sort_order": 15
+  },
+  {
+   "code": "NG027016",
+   "name_en": "Mashegu",
+   "state_code": "NG027",
+   "sort_order": 16
+  },
+  {
+   "code": "NG027017",
+   "name_en": "Mokwa",
+   "state_code": "NG027",
+   "sort_order": 17
+  },
+  {
+   "code": "NG027018",
+   "name_en": "Muya",
+   "state_code": "NG027",
+   "sort_order": 18
+  },
+  {
+   "code": "NG027019",
+   "name_en": "Paikoro",
+   "state_code": "NG027",
+   "sort_order": 19
+  },
+  {
+   "code": "NG027020",
+   "name_en": "Rafi",
+   "state_code": "NG027",
+   "sort_order": 20
+  },
+  {
+   "code": "NG027021",
+   "name_en": "Rijau",
+   "state_code": "NG027",
+   "sort_order": 21
+  },
+  {
+   "code": "NG027022",
+   "name_en": "Shiroro",
+   "state_code": "NG027",
+   "sort_order": 22
+  },
+  {
+   "code": "NG027023",
+   "name_en": "Suleja",
+   "state_code": "NG027",
+   "sort_order": 23
+  },
+  {
+   "code": "NG027024",
+   "name_en": "Tafa",
+   "state_code": "NG027",
+   "sort_order": 24
+  },
+  {
+   "code": "NG027025",
+   "name_en": "Wushishi",
+   "state_code": "NG027",
+   "sort_order": 25
+  },
+  {
+   "code": "NG028001",
+   "name_en": "Abeokuta North",
+   "state_code": "NG028",
+   "sort_order": 1
+  },
+  {
+   "code": "NG028002",
+   "name_en": "Abeokuta South",
+   "state_code": "NG028",
+   "sort_order": 2
+  },
+  {
+   "code": "NG028003",
+   "name_en": "Ado-Odo/Ota",
+   "state_code": "NG028",
+   "sort_order": 3
+  },
+  {
+   "code": "NG028004",
+   "name_en": "Egbado North",
+   "state_code": "NG028",
+   "sort_order": 4
+  },
+  {
+   "code": "NG028005",
+   "name_en": "Egbado South",
+   "state_code": "NG028",
+   "sort_order": 5
+  },
+  {
+   "code": "NG028006",
+   "name_en": "Ewekoro",
+   "state_code": "NG028",
+   "sort_order": 6
+  },
+  {
+   "code": "NG028007",
+   "name_en": "Ifo",
+   "state_code": "NG028",
+   "sort_order": 7
+  },
+  {
+   "code": "NG028008",
+   "name_en": "Ijebu East",
+   "state_code": "NG028",
+   "sort_order": 8
+  },
+  {
+   "code": "NG028009",
+   "name_en": "Ijebu North",
+   "state_code": "NG028",
+   "sort_order": 9
+  },
+  {
+   "code": "NG028010",
+   "name_en": "Ijebu North East",
+   "state_code": "NG028",
+   "sort_order": 10
+  },
+  {
+   "code": "NG028011",
+   "name_en": "Ijebu Ode",
+   "state_code": "NG028",
+   "sort_order": 11
+  },
+  {
+   "code": "NG028012",
+   "name_en": "Ikenne",
+   "state_code": "NG028",
+   "sort_order": 12
+  },
+  {
+   "code": "NG028013",
+   "name_en": "Imeko-Afon",
+   "state_code": "NG028",
+   "sort_order": 13
+  },
+  {
+   "code": "NG028014",
+   "name_en": "Ipokia",
+   "state_code": "NG028",
+   "sort_order": 14
+  },
+  {
+   "code": "NG028015",
+   "name_en": "Obafemi-Owode",
+   "state_code": "NG028",
+   "sort_order": 15
+  },
+  {
+   "code": "NG028016",
+   "name_en": "Odeda",
+   "state_code": "NG028",
+   "sort_order": 16
+  },
+  {
+   "code": "NG028017",
+   "name_en": "Odogbolu",
+   "state_code": "NG028",
+   "sort_order": 17
+  },
+  {
+   "code": "NG028018",
+   "name_en": "Ogun waterside",
+   "state_code": "NG028",
+   "sort_order": 18
+  },
+  {
+   "code": "NG028019",
+   "name_en": "Remo North",
+   "state_code": "NG028",
+   "sort_order": 19
+  },
+  {
+   "code": "NG028020",
+   "name_en": "Shagamu",
+   "state_code": "NG028",
+   "sort_order": 20
+  },
+  {
+   "code": "NG029001",
+   "name_en": "Akoko North East",
+   "state_code": "NG029",
+   "sort_order": 1
+  },
+  {
+   "code": "NG029002",
+   "name_en": "Akoko North West",
+   "state_code": "NG029",
+   "sort_order": 2
+  },
+  {
+   "code": "NG029003",
+   "name_en": "Akoko South East",
+   "state_code": "NG029",
+   "sort_order": 3
+  },
+  {
+   "code": "NG029004",
+   "name_en": "Akoko South West",
+   "state_code": "NG029",
+   "sort_order": 4
+  },
+  {
+   "code": "NG029005",
+   "name_en": "Akure North",
+   "state_code": "NG029",
+   "sort_order": 5
+  },
+  {
+   "code": "NG029006",
+   "name_en": "Akure South",
+   "state_code": "NG029",
+   "sort_order": 6
+  },
+  {
+   "code": "NG029007",
+   "name_en": "Ese-Odo",
+   "state_code": "NG029",
+   "sort_order": 7
+  },
+  {
+   "code": "NG029008",
+   "name_en": "Idanre",
+   "state_code": "NG029",
+   "sort_order": 8
+  },
+  {
+   "code": "NG029009",
+   "name_en": "Ifedore",
+   "state_code": "NG029",
+   "sort_order": 9
+  },
+  {
+   "code": "NG029010",
+   "name_en": "Ilaje",
+   "state_code": "NG029",
+   "sort_order": 10
+  },
+  {
+   "code": "NG029011",
+   "name_en": "Ile-Oluji-Okeigbo",
+   "state_code": "NG029",
+   "sort_order": 11
+  },
+  {
+   "code": "NG029012",
+   "name_en": "Irele",
+   "state_code": "NG029",
+   "sort_order": 12
+  },
+  {
+   "code": "NG029013",
+   "name_en": "Odigbo",
+   "state_code": "NG029",
+   "sort_order": 13
+  },
+  {
+   "code": "NG029014",
+   "name_en": "Okitipupa",
+   "state_code": "NG029",
+   "sort_order": 14
+  },
+  {
+   "code": "NG029015",
+   "name_en": "Ondo East",
+   "state_code": "NG029",
+   "sort_order": 15
+  },
+  {
+   "code": "NG029016",
+   "name_en": "Ondo West",
+   "state_code": "NG029",
+   "sort_order": 16
+  },
+  {
+   "code": "NG029017",
+   "name_en": "Ose",
+   "state_code": "NG029",
+   "sort_order": 17
+  },
+  {
+   "code": "NG029018",
+   "name_en": "Owo",
+   "state_code": "NG029",
+   "sort_order": 18
+  },
+  {
+   "code": "NG030001",
+   "name_en": "Aiyedade",
+   "state_code": "NG030",
+   "sort_order": 1
+  },
+  {
+   "code": "NG030002",
+   "name_en": "Aiyedire",
+   "state_code": "NG030",
+   "sort_order": 2
+  },
+  {
+   "code": "NG030003",
+   "name_en": "Atakumosa East",
+   "state_code": "NG030",
+   "sort_order": 3
+  },
+  {
+   "code": "NG030004",
+   "name_en": "Atakumosa West",
+   "state_code": "NG030",
+   "sort_order": 4
+  },
+  {
+   "code": "NG030005",
+   "name_en": "Boluwaduro",
+   "state_code": "NG030",
+   "sort_order": 5
+  },
+  {
+   "code": "NG030006",
+   "name_en": "Boripe",
+   "state_code": "NG030",
+   "sort_order": 6
+  },
+  {
+   "code": "NG030007",
+   "name_en": "Ede North",
+   "state_code": "NG030",
+   "sort_order": 7
+  },
+  {
+   "code": "NG030008",
+   "name_en": "Ede South",
+   "state_code": "NG030",
+   "sort_order": 8
+  },
+  {
+   "code": "NG030009",
+   "name_en": "Egbedore",
+   "state_code": "NG030",
+   "sort_order": 9
+  },
+  {
+   "code": "NG030010",
+   "name_en": "Ejigbo",
+   "state_code": "NG030",
+   "sort_order": 10
+  },
+  {
+   "code": "NG030011",
+   "name_en": "Ife Central",
+   "state_code": "NG030",
+   "sort_order": 11
+  },
+  {
+   "code": "NG030012",
+   "name_en": "Ife East",
+   "state_code": "NG030",
+   "sort_order": 12
+  },
+  {
+   "code": "NG030013",
+   "name_en": "Ife North",
+   "state_code": "NG030",
+   "sort_order": 13
+  },
+  {
+   "code": "NG030014",
+   "name_en": "Ife South",
+   "state_code": "NG030",
+   "sort_order": 14
+  },
+  {
+   "code": "NG030015",
+   "name_en": "Ifedayo",
+   "state_code": "NG030",
+   "sort_order": 15
+  },
+  {
+   "code": "NG030016",
+   "name_en": "Ifelodun",
+   "state_code": "NG030",
+   "sort_order": 16
+  },
+  {
+   "code": "NG030017",
+   "name_en": "Ila",
+   "state_code": "NG030",
+   "sort_order": 17
+  },
+  {
+   "code": "NG030018",
+   "name_en": "Ilesha East",
+   "state_code": "NG030",
+   "sort_order": 18
+  },
+  {
+   "code": "NG030019",
+   "name_en": "Ilesha West",
+   "state_code": "NG030",
+   "sort_order": 19
+  },
+  {
+   "code": "NG030020",
+   "name_en": "Irepodun",
+   "state_code": "NG030",
+   "sort_order": 20
+  },
+  {
+   "code": "NG030021",
+   "name_en": "Irewole",
+   "state_code": "NG030",
+   "sort_order": 21
+  },
+  {
+   "code": "NG030022",
+   "name_en": "Isokan",
+   "state_code": "NG030",
+   "sort_order": 22
+  },
+  {
+   "code": "NG030023",
+   "name_en": "Iwo",
+   "state_code": "NG030",
+   "sort_order": 23
+  },
+  {
+   "code": "NG030024",
+   "name_en": "Obokun",
+   "state_code": "NG030",
+   "sort_order": 24
+  },
+  {
+   "code": "NG030025",
+   "name_en": "Odo-Otin",
+   "state_code": "NG030",
+   "sort_order": 25
+  },
+  {
+   "code": "NG030026",
+   "name_en": "Ola-oluwa",
+   "state_code": "NG030",
+   "sort_order": 26
+  },
+  {
+   "code": "NG030027",
+   "name_en": "Olorunda",
+   "state_code": "NG030",
+   "sort_order": 27
+  },
+  {
+   "code": "NG030028",
+   "name_en": "Oriade",
+   "state_code": "NG030",
+   "sort_order": 28
+  },
+  {
+   "code": "NG030029",
+   "name_en": "Orolu",
+   "state_code": "NG030",
+   "sort_order": 29
+  },
+  {
+   "code": "NG030030",
+   "name_en": "Osogbo",
+   "state_code": "NG030",
+   "sort_order": 30
+  },
+  {
+   "code": "NG031001",
+   "name_en": "Afijio",
+   "state_code": "NG031",
+   "sort_order": 1
+  },
+  {
+   "code": "NG031002",
+   "name_en": "Akinyele",
+   "state_code": "NG031",
+   "sort_order": 2
+  },
+  {
+   "code": "NG031003",
+   "name_en": "Atiba",
+   "state_code": "NG031",
+   "sort_order": 3
+  },
+  {
+   "code": "NG031004",
+   "name_en": "Atigbo",
+   "state_code": "NG031",
+   "sort_order": 4
+  },
+  {
+   "code": "NG031005",
+   "name_en": "Egbeda",
+   "state_code": "NG031",
+   "sort_order": 5
+  },
+  {
+   "code": "NG031006",
+   "name_en": "Ibadan North",
+   "state_code": "NG031",
+   "sort_order": 6
+  },
+  {
+   "code": "NG031007",
+   "name_en": "Ibadan North East",
+   "state_code": "NG031",
+   "sort_order": 7
+  },
+  {
+   "code": "NG031008",
+   "name_en": "Ibadan North West",
+   "state_code": "NG031",
+   "sort_order": 8
+  },
+  {
+   "code": "NG031009",
+   "name_en": "Ibadan South East",
+   "state_code": "NG031",
+   "sort_order": 9
+  },
+  {
+   "code": "NG031010",
+   "name_en": "Ibadan South West",
+   "state_code": "NG031",
+   "sort_order": 10
+  },
+  {
+   "code": "NG031011",
+   "name_en": "Ibarapa Central",
+   "state_code": "NG031",
+   "sort_order": 11
+  },
+  {
+   "code": "NG031012",
+   "name_en": "Ibarapa East",
+   "state_code": "NG031",
+   "sort_order": 12
+  },
+  {
+   "code": "NG031013",
+   "name_en": "Ibarapa North",
+   "state_code": "NG031",
+   "sort_order": 13
+  },
+  {
+   "code": "NG031014",
+   "name_en": "Ido",
+   "state_code": "NG031",
+   "sort_order": 14
+  },
+  {
+   "code": "NG031015",
+   "name_en": "Irepo",
+   "state_code": "NG031",
+   "sort_order": 15
+  },
+  {
+   "code": "NG031016",
+   "name_en": "Iseyin",
+   "state_code": "NG031",
+   "sort_order": 16
+  },
+  {
+   "code": "NG031017",
+   "name_en": "Itesiwaju",
+   "state_code": "NG031",
+   "sort_order": 17
+  },
+  {
+   "code": "NG031018",
+   "name_en": "Iwajowa",
+   "state_code": "NG031",
+   "sort_order": 18
+  },
+  {
+   "code": "NG031019",
+   "name_en": "Kajola",
+   "state_code": "NG031",
+   "sort_order": 19
+  },
+  {
+   "code": "NG031020",
+   "name_en": "Lagelu",
+   "state_code": "NG031",
+   "sort_order": 20
+  },
+  {
+   "code": "NG031021",
+   "name_en": "Ogbomosho North",
+   "state_code": "NG031",
+   "sort_order": 21
+  },
+  {
+   "code": "NG031022",
+   "name_en": "Ogbomosho South",
+   "state_code": "NG031",
+   "sort_order": 22
+  },
+  {
+   "code": "NG031023",
+   "name_en": "Ogo Oluwa",
+   "state_code": "NG031",
+   "sort_order": 23
+  },
+  {
+   "code": "NG031024",
+   "name_en": "Olorunsogo",
+   "state_code": "NG031",
+   "sort_order": 24
+  },
+  {
+   "code": "NG031025",
+   "name_en": "Oluyole",
+   "state_code": "NG031",
+   "sort_order": 25
+  },
+  {
+   "code": "NG031026",
+   "name_en": "Ona-Ara",
+   "state_code": "NG031",
+   "sort_order": 26
+  },
+  {
+   "code": "NG031027",
+   "name_en": "Orelope",
+   "state_code": "NG031",
+   "sort_order": 27
+  },
+  {
+   "code": "NG031028",
+   "name_en": "Ori Ire",
+   "state_code": "NG031",
+   "sort_order": 28
+  },
+  {
+   "code": "NG031029",
+   "name_en": "Oyo East",
+   "state_code": "NG031",
+   "sort_order": 29
+  },
+  {
+   "code": "NG031030",
+   "name_en": "Oyo West",
+   "state_code": "NG031",
+   "sort_order": 30
+  },
+  {
+   "code": "NG031031",
+   "name_en": "Saki East",
+   "state_code": "NG031",
+   "sort_order": 31
+  },
+  {
+   "code": "NG031032",
+   "name_en": "Saki West",
+   "state_code": "NG031",
+   "sort_order": 32
+  },
+  {
+   "code": "NG031033",
+   "name_en": "Surulere",
+   "state_code": "NG031",
+   "sort_order": 33
+  },
+  {
+   "code": "NG032001",
+   "name_en": "Barikin Ladi",
+   "state_code": "NG032",
+   "sort_order": 1
+  },
+  {
+   "code": "NG032002",
+   "name_en": "Bassa",
+   "state_code": "NG032",
+   "sort_order": 2
+  },
+  {
+   "code": "NG032003",
+   "name_en": "Bokkos",
+   "state_code": "NG032",
+   "sort_order": 3
+  },
+  {
+   "code": "NG032004",
+   "name_en": "Jos East",
+   "state_code": "NG032",
+   "sort_order": 4
+  },
+  {
+   "code": "NG032005",
+   "name_en": "Jos North",
+   "state_code": "NG032",
+   "sort_order": 5
+  },
+  {
+   "code": "NG032006",
+   "name_en": "Jos South",
+   "state_code": "NG032",
+   "sort_order": 6
+  },
+  {
+   "code": "NG032007",
+   "name_en": "Kanam",
+   "state_code": "NG032",
+   "sort_order": 7
+  },
+  {
+   "code": "NG032008",
+   "name_en": "Kanke",
+   "state_code": "NG032",
+   "sort_order": 8
+  },
+  {
+   "code": "NG032009",
+   "name_en": "Langtang North",
+   "state_code": "NG032",
+   "sort_order": 9
+  },
+  {
+   "code": "NG032010",
+   "name_en": "Langtang South",
+   "state_code": "NG032",
+   "sort_order": 10
+  },
+  {
+   "code": "NG032011",
+   "name_en": "Mangu",
+   "state_code": "NG032",
+   "sort_order": 11
+  },
+  {
+   "code": "NG032012",
+   "name_en": "Mikang",
+   "state_code": "NG032",
+   "sort_order": 12
+  },
+  {
+   "code": "NG032013",
+   "name_en": "Pankshin",
+   "state_code": "NG032",
+   "sort_order": 13
+  },
+  {
+   "code": "NG032014",
+   "name_en": "Qua'an Pan",
+   "state_code": "NG032",
+   "sort_order": 14
+  },
+  {
+   "code": "NG032015",
+   "name_en": "Riyom",
+   "state_code": "NG032",
+   "sort_order": 15
+  },
+  {
+   "code": "NG032016",
+   "name_en": "Shendam",
+   "state_code": "NG032",
+   "sort_order": 16
+  },
+  {
+   "code": "NG032017",
+   "name_en": "Wase",
+   "state_code": "NG032",
+   "sort_order": 17
+  },
+  {
+   "code": "NG033001",
+   "name_en": "Abua/Odual",
+   "state_code": "NG033",
+   "sort_order": 1
+  },
+  {
+   "code": "NG033002",
+   "name_en": "Ahoada East",
+   "state_code": "NG033",
+   "sort_order": 2
+  },
+  {
+   "code": "NG033003",
+   "name_en": "Ahoada West",
+   "state_code": "NG033",
+   "sort_order": 3
+  },
+  {
+   "code": "NG033004",
+   "name_en": "Akuku Toru",
+   "state_code": "NG033",
+   "sort_order": 4
+  },
+  {
+   "code": "NG033005",
+   "name_en": "Andoni",
+   "state_code": "NG033",
+   "sort_order": 5
+  },
+  {
+   "code": "NG033006",
+   "name_en": "Asari-Toru",
+   "state_code": "NG033",
+   "sort_order": 6
+  },
+  {
+   "code": "NG033007",
+   "name_en": "Bonny",
+   "state_code": "NG033",
+   "sort_order": 7
+  },
+  {
+   "code": "NG033008",
+   "name_en": "Degema",
+   "state_code": "NG033",
+   "sort_order": 8
+  },
+  {
+   "code": "NG033009",
+   "name_en": "Eleme",
+   "state_code": "NG033",
+   "sort_order": 9
+  },
+  {
+   "code": "NG033010",
+   "name_en": "Emohua",
+   "state_code": "NG033",
+   "sort_order": 10
+  },
+  {
+   "code": "NG033011",
+   "name_en": "Etche",
+   "state_code": "NG033",
+   "sort_order": 11
+  },
+  {
+   "code": "NG033012",
+   "name_en": "Gokana",
+   "state_code": "NG033",
+   "sort_order": 12
+  },
+  {
+   "code": "NG033013",
+   "name_en": "Ikwerre",
+   "state_code": "NG033",
+   "sort_order": 13
+  },
+  {
+   "code": "NG033014",
+   "name_en": "Khana",
+   "state_code": "NG033",
+   "sort_order": 14
+  },
+  {
+   "code": "NG033015",
+   "name_en": "Obia/Akpor",
+   "state_code": "NG033",
+   "sort_order": 15
+  },
+  {
+   "code": "NG033016",
+   "name_en": "Ogba/Egbema/Ndoni",
+   "state_code": "NG033",
+   "sort_order": 16
+  },
+  {
+   "code": "NG033017",
+   "name_en": "Ogu/Bolo",
+   "state_code": "NG033",
+   "sort_order": 17
+  },
+  {
+   "code": "NG033018",
+   "name_en": "Okrika",
+   "state_code": "NG033",
+   "sort_order": 18
+  },
+  {
+   "code": "NG033019",
+   "name_en": "Omumma",
+   "state_code": "NG033",
+   "sort_order": 19
+  },
+  {
+   "code": "NG033020",
+   "name_en": "Opobo/Nkoro",
+   "state_code": "NG033",
+   "sort_order": 20
+  },
+  {
+   "code": "NG033021",
+   "name_en": "Oyigbo",
+   "state_code": "NG033",
+   "sort_order": 21
+  },
+  {
+   "code": "NG033022",
+   "name_en": "Port-Harcourt",
+   "state_code": "NG033",
+   "sort_order": 22
+  },
+  {
+   "code": "NG033023",
+   "name_en": "Tai",
+   "state_code": "NG033",
+   "sort_order": 23
+  },
+  {
+   "code": "NG034001",
+   "name_en": "Binji",
+   "state_code": "NG034",
+   "sort_order": 1
+  },
+  {
+   "code": "NG034002",
+   "name_en": "Bodinga",
+   "state_code": "NG034",
+   "sort_order": 2
+  },
+  {
+   "code": "NG034003",
+   "name_en": "Dange-Shuni",
+   "state_code": "NG034",
+   "sort_order": 3
+  },
+  {
+   "code": "NG034004",
+   "name_en": "Gada",
+   "state_code": "NG034",
+   "sort_order": 4
+  },
+  {
+   "code": "NG034006",
+   "name_en": "Goronyo",
+   "state_code": "NG034",
+   "sort_order": 5
+  },
+  {
+   "code": "NG034007",
+   "name_en": "Gudu",
+   "state_code": "NG034",
+   "sort_order": 6
+  },
+  {
+   "code": "NG034005",
+   "name_en": "Gwadabawa",
+   "state_code": "NG034",
+   "sort_order": 7
+  },
+  {
+   "code": "NG034008",
+   "name_en": "Illela",
+   "state_code": "NG034",
+   "sort_order": 8
+  },
+  {
+   "code": "NG034009",
+   "name_en": "Isa",
+   "state_code": "NG034",
+   "sort_order": 9
+  },
+  {
+   "code": "NG034010",
+   "name_en": "Kebbe",
+   "state_code": "NG034",
+   "sort_order": 10
+  },
+  {
+   "code": "NG034011",
+   "name_en": "Kware",
+   "state_code": "NG034",
+   "sort_order": 11
+  },
+  {
+   "code": "NG034012",
+   "name_en": "Rabah",
+   "state_code": "NG034",
+   "sort_order": 12
+  },
+  {
+   "code": "NG034013",
+   "name_en": "Sabon Birni",
+   "state_code": "NG034",
+   "sort_order": 13
+  },
+  {
+   "code": "NG034014",
+   "name_en": "Shagari",
+   "state_code": "NG034",
+   "sort_order": 14
+  },
+  {
+   "code": "NG034015",
+   "name_en": "Silame",
+   "state_code": "NG034",
+   "sort_order": 15
+  },
+  {
+   "code": "NG034016",
+   "name_en": "Sokoto North",
+   "state_code": "NG034",
+   "sort_order": 16
+  },
+  {
+   "code": "NG034017",
+   "name_en": "Sokoto South",
+   "state_code": "NG034",
+   "sort_order": 17
+  },
+  {
+   "code": "NG034018",
+   "name_en": "Tambuwal",
+   "state_code": "NG034",
+   "sort_order": 18
+  },
+  {
+   "code": "NG034019",
+   "name_en": "Tangaza",
+   "state_code": "NG034",
+   "sort_order": 19
+  },
+  {
+   "code": "NG034020",
+   "name_en": "Tureta",
+   "state_code": "NG034",
+   "sort_order": 20
+  },
+  {
+   "code": "NG034021",
+   "name_en": "Wamako",
+   "state_code": "NG034",
+   "sort_order": 21
+  },
+  {
+   "code": "NG034022",
+   "name_en": "Wurno",
+   "state_code": "NG034",
+   "sort_order": 22
+  },
+  {
+   "code": "NG034023",
+   "name_en": "Yabo",
+   "state_code": "NG034",
+   "sort_order": 23
+  },
+  {
+   "code": "NG035001",
+   "name_en": "Ardo-Kola",
+   "state_code": "NG035",
+   "sort_order": 1
+  },
+  {
+   "code": "NG035002",
+   "name_en": "Bali",
+   "state_code": "NG035",
+   "sort_order": 2
+  },
+  {
+   "code": "NG035003",
+   "name_en": "Donga",
+   "state_code": "NG035",
+   "sort_order": 3
+  },
+  {
+   "code": "NG035004",
+   "name_en": "Gashaka",
+   "state_code": "NG035",
+   "sort_order": 4
+  },
+  {
+   "code": "NG035005",
+   "name_en": "Gassol",
+   "state_code": "NG035",
+   "sort_order": 5
+  },
+  {
+   "code": "NG035006",
+   "name_en": "Ibi",
+   "state_code": "NG035",
+   "sort_order": 6
+  },
+  {
+   "code": "NG035007",
+   "name_en": "Jalingo",
+   "state_code": "NG035",
+   "sort_order": 7
+  },
+  {
+   "code": "NG035008",
+   "name_en": "Karim-Lamido",
+   "state_code": "NG035",
+   "sort_order": 8
+  },
+  {
+   "code": "NG035009",
+   "name_en": "Kurmi",
+   "state_code": "NG035",
+   "sort_order": 9
+  },
+  {
+   "code": "NG035010",
+   "name_en": "Lau",
+   "state_code": "NG035",
+   "sort_order": 10
+  },
+  {
+   "code": "NG035011",
+   "name_en": "Sardauna",
+   "state_code": "NG035",
+   "sort_order": 11
+  },
+  {
+   "code": "NG035012",
+   "name_en": "Takum",
+   "state_code": "NG035",
+   "sort_order": 12
+  },
+  {
+   "code": "NG035013",
+   "name_en": "Ussa",
+   "state_code": "NG035",
+   "sort_order": 13
+  },
+  {
+   "code": "NG035014",
+   "name_en": "Wukari",
+   "state_code": "NG035",
+   "sort_order": 14
+  },
+  {
+   "code": "NG035015",
+   "name_en": "Yorro",
+   "state_code": "NG035",
+   "sort_order": 15
+  },
+  {
+   "code": "NG035016",
+   "name_en": "Zing",
+   "state_code": "NG035",
+   "sort_order": 16
+  },
+  {
+   "code": "NG036001",
+   "name_en": "Bade",
+   "state_code": "NG036",
+   "sort_order": 1
+  },
+  {
+   "code": "NG036002",
+   "name_en": "Bursari",
+   "state_code": "NG036",
+   "sort_order": 2
+  },
+  {
+   "code": "NG036003",
+   "name_en": "Damaturu",
+   "state_code": "NG036",
+   "sort_order": 3
+  },
+  {
+   "code": "NG036004",
+   "name_en": "Fika",
+   "state_code": "NG036",
+   "sort_order": 4
+  },
+  {
+   "code": "NG036005",
+   "name_en": "Fune",
+   "state_code": "NG036",
+   "sort_order": 5
+  },
+  {
+   "code": "NG036006",
+   "name_en": "Geidam",
+   "state_code": "NG036",
+   "sort_order": 6
+  },
+  {
+   "code": "NG036007",
+   "name_en": "Gujba",
+   "state_code": "NG036",
+   "sort_order": 7
+  },
+  {
+   "code": "NG036008",
+   "name_en": "Gulani",
+   "state_code": "NG036",
+   "sort_order": 8
+  },
+  {
+   "code": "NG036009",
+   "name_en": "Jakusko",
+   "state_code": "NG036",
+   "sort_order": 9
+  },
+  {
+   "code": "NG036010",
+   "name_en": "Karasuwa",
+   "state_code": "NG036",
+   "sort_order": 10
+  },
+  {
+   "code": "NG036011",
+   "name_en": "Machina",
+   "state_code": "NG036",
+   "sort_order": 11
+  },
+  {
+   "code": "NG036012",
+   "name_en": "Nangere",
+   "state_code": "NG036",
+   "sort_order": 12
+  },
+  {
+   "code": "NG036013",
+   "name_en": "Nguru",
+   "state_code": "NG036",
+   "sort_order": 13
+  },
+  {
+   "code": "NG036014",
+   "name_en": "Potiskum",
+   "state_code": "NG036",
+   "sort_order": 14
+  },
+  {
+   "code": "NG036015",
+   "name_en": "Tarmua",
+   "state_code": "NG036",
+   "sort_order": 15
+  },
+  {
+   "code": "NG036016",
+   "name_en": "Yunusari",
+   "state_code": "NG036",
+   "sort_order": 16
+  },
+  {
+   "code": "NG036017",
+   "name_en": "Yusufari",
+   "state_code": "NG036",
+   "sort_order": 17
+  },
+  {
+   "code": "NG037001",
+   "name_en": "Anka",
+   "state_code": "NG037",
+   "sort_order": 1
+  },
+  {
+   "code": "NG037002",
+   "name_en": "Bakura",
+   "state_code": "NG037",
+   "sort_order": 2
+  },
+  {
+   "code": "NG037003",
+   "name_en": "Birnin Magaji",
+   "state_code": "NG037",
+   "sort_order": 3
+  },
+  {
+   "code": "NG037004",
+   "name_en": "Bukkuyum",
+   "state_code": "NG037",
+   "sort_order": 4
+  },
+  {
+   "code": "NG037005",
+   "name_en": "Bungudu",
+   "state_code": "NG037",
+   "sort_order": 5
+  },
+  {
+   "code": "NG037006",
+   "name_en": "Gummi",
+   "state_code": "NG037",
+   "sort_order": 6
+  },
+  {
+   "code": "NG037007",
+   "name_en": "Gusau",
+   "state_code": "NG037",
+   "sort_order": 7
+  },
+  {
+   "code": "NG037008",
+   "name_en": "Kaura Namoda",
+   "state_code": "NG037",
+   "sort_order": 8
+  },
+  {
+   "code": "NG037009",
+   "name_en": "Maradun",
+   "state_code": "NG037",
+   "sort_order": 9
+  },
+  {
+   "code": "NG037010",
+   "name_en": "Maru",
+   "state_code": "NG037",
+   "sort_order": 10
+  },
+  {
+   "code": "NG037011",
+   "name_en": "Shinkafi",
+   "state_code": "NG037",
+   "sort_order": 11
+  },
+  {
+   "code": "NG037012",
+   "name_en": "Talata Mafara",
+   "state_code": "NG037",
+   "sort_order": 12
+  },
+  {
+   "code": "NG037013",
+   "name_en": "Tsafe",
+   "state_code": "NG037",
+   "sort_order": 13
+  },
+  {
+   "code": "NG037014",
+   "name_en": "Zurmi",
+   "state_code": "NG037",
+   "sort_order": 14
+  }
+ ]
+}

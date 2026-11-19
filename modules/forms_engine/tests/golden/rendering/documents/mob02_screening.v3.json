@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Core Competency Screening Tool for Community Mobilizers",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^0[789][01]\\d{8}$",
+      "description": "11-digit Nigerian number, e.g. 08012345678."
+    },
+    "date_of_birth": {
+      "type": "string"
+    },
+    "residential_address": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "lga": {
+      "type": "string"
+    },
+    "ward": {
+      "type": "string"
+    },
+    "settlement": {
+      "type": "string"
+    },
+    "settlement_name": {
+      "type": "string"
+    },
+    "qualifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "trainings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "core_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "it_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "experience_band": {
+      "type": "string"
+    },
+    "details": {
+      "type": "object"
+    },
+    "discipline": {
+      "type": "string",
+      "description": "disciplines item code — the field of study behind the qualification."
+    }
+  },
+  "required": [
+    "name",
+    "phone",
+    "qualifications",
+    "languages",
+    "experience_band"
+  ],
+  "additionalProperties": false,
+  "render": {
+    "contract": "rendering-v1",
+    "tool": "MOB-02",
+    "title": {
+      "en": "Competency Screening",
+      "ha": ""
+    },
+    "mode": "wizard",
+    "sections": [
+      {
+        "id": "bio_data",
+        "label": {
+          "en": "Bio-data",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "name",
+            "widget": "text",
+            "label": {
+              "en": "Full name",
+              "ha": ""
+            }
+          },
+          {
+            "id": "email",
+            "widget": "email",
+            "label": {
+              "en": "Email",
+              "ha": ""
+            },
+            "keyboard": "email"
+          },
+          {
+            "id": "phone",
+            "widget": "phone",
+            "label": {
+              "en": "Phone number",
+              "ha": ""
+            },
+            "keyboard": "phone",
+            "help": {
+              "en": "11-digit Nigerian number",
+              "ha": ""
+            }
+          },
+          {
+            "id": "date_of_birth",
+            "widget": "date",
+            "label": {
+              "en": "Date of birth",
+              "ha": ""
+            }
+          },
+          {
+            "id": "residential_address",
+            "widget": "longtext",
+            "label": {
+              "en": "Residential address",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "person"
+      },
+      {
+        "id": "location",
+        "label": {
+          "en": "Location / base",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "state",
+            "widget": "reference",
+            "label": {
+              "en": "State",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "state"
+            }
+          },
+          {
+            "id": "lga",
+            "widget": "reference",
+            "label": {
+              "en": "LGA",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "lga",
+              "parent_field": "state"
+            }
+          },
+          {
+            "id": "ward",
+            "widget": "reference",
+            "label": {
+              "en": "Ward",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "ward",
+              "parent_field": "lga"
+            }
+          },
+          {
+            "id": "settlement",
+            "widget": "reference",
+            "label": {
+              "en": "Settlement",
+              "ha": ""
+            },
+            "options": {
+              "source": "reference",
+              "entity": "settlement",
+              "parent_field": "ward"
+            }
+          },
+          {
+            "id": "settlement_name",
+            "widget": "text",
+            "label": {
+              "en": "Settlement name",
+              "ha": ""
+            },
+            "help": {
+              "en": "If the settlement is not in the list",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "map_pin"
+      },
+      {
+        "id": "qualification",
+        "label": {
+          "en": "Qualification",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "qualifications",
+            "widget": "select_multi",
+            "label": {
+              "en": "Highest qualifications",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "qualifications"
+            }
+          },
+          {
+            "id": "discipline",
+            "widget": "select_one",
+            "label": {
+              "en": "Discipline",
+              "ha": ""
+            },
+            "appearance": "dropdown",
+            "options": {
+              "source": "option_list",
+              "code": "disciplines"
+            },
+            "help": {
+              "en": "The field of study, e.g. Engineering, Pharmacy",
+              "ha": ""
+            }
+          }
+        ],
+        "pictogram": "certificate"
+      },
+      {
+        "id": "trainings",
+        "label": {
+          "en": "Trainings attended",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "trainings",
+            "widget": "select_multi",
+            "label": {
+              "en": "Trainings attended",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "trainings"
+            }
+          }
+        ],
+        "pictogram": "training"
+      },
+      {
+        "id": "languages",
+        "label": {
+          "en": "Languages",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "languages",
+            "widget": "select_multi",
+            "label": {
+              "en": "Languages spoken",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "languages_spoken"
+            }
+          }
+        ],
+        "pictogram": "speech"
+      },
+      {
+        "id": "core_skills",
+        "label": {
+          "en": "Core skills",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "core_skills",
+            "widget": "select_multi",
+            "label": {
+              "en": "Core skills",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "core_skills"
+            }
+          }
+        ],
+        "pictogram": "skills"
+      },
+      {
+        "id": "it_skills",
+        "label": {
+          "en": "IT skills",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "it_skills",
+            "widget": "select_multi",
+            "label": {
+              "en": "IT skills",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "it_skills"
+            }
+          }
+        ],
+        "pictogram": "computer"
+      },
+      {
+        "id": "applications",
+        "label": {
+          "en": "Data applications",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "applications",
+            "widget": "select_multi",
+            "label": {
+              "en": "Data applications used",
+              "ha": ""
+            },
+            "appearance": "tiles",
+            "options": {
+              "source": "option_list",
+              "code": "data_applications"
+            }
+          }
+        ],
+        "pictogram": "app"
+      },
+      {
+        "id": "experience",
+        "label": {
+          "en": "Experience",
+          "ha": ""
+        },
+        "fields": [
+          {
+            "id": "experience_band",
+            "widget": "select_one",
+            "label": {
+              "en": "Years of experience",
+              "ha": ""
+            },
+            "appearance": "segmented",
+            "options": {
+              "source": "option_list",
+              "code": "experience_band"
+            }
+          }
+        ],
+        "pictogram": "clock"
+      }
+    ],
+    "hidden": [
+      "details"
+    ]
+  }
+}

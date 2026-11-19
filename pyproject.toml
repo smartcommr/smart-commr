@@ -1,0 +1,224 @@
+[tool.black]
+line-length = 200
+target-version = ["py312"]
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | venv
+  | migrations
+  | staticfiles
+  | node_modules
+)/
+'''
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.dev"
+python_files = ["tests.py", "test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+markers = [
+    "project_scoped: enforce phase-53 project visibility (the root conftest relaxes it for suites written before it)",
+]
+
+[tool.coverage.run]
+source = ["modules", "common"]
+omit = ["*/migrations/*", "*/tests/*"]
+
+# ---------------------------------------------------------------------------
+# Module boundaries (W-BE-001) — import-linter fails CI on violations.
+# Modules own their tables and expose services.py as their public interface;
+# cross-module *model* imports are forbidden.
+# ---------------------------------------------------------------------------
+[tool.importlinter]
+root_packages = [
+    "audit",
+    "identity",
+    "refdata",
+    "media_svc",
+    "organization",
+    "projects",
+    "forms_engine",
+    "workflow",
+    "mobilization",
+    "monitoring",
+    "syncapi",
+    "reporting",
+    "integration",
+    "notifications",
+    "ai_gateway",
+]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layered module architecture (architecture §5.1)"
+type = "layers"
+# identity sits on its own layer above audit: authorize() is consumed by every
+# module's services (architecture §6.2), so every higher module may import
+# identity, while identity itself imports only audit. (Geo-scope references to
+# refdata are soft UUIDs, not FKs, so identity never imports refdata.)
+#
+# ai_gateway sits low for the same reason, and the placement is the whole design
+# of the optional AI tier (SAD §5.5): reporting and monitoring call *down* into the
+# gateway, so the gateway is structurally incapable of importing them, of learning
+# what a report or an attendance sheet is, or of writing one. It holds soft UUID
+# references to its callers' records.
+#
+# It sits directly above `refdata | media_svc` — one layer higher than in phase 22 —
+# because a Tier-B vision job must read the photograph it was pointed at, and the
+# sanctioned way to get bytes out of object storage is media_svc's service
+# (P-ADR-008). Nothing above moved, so "the callers call down" still holds.
+#
+# `notifications` (phase 56) shares the top layer with `integration` and for the same
+# reason: it subscribes to the events lower modules publish and composes their
+# services to decide who is told, so nothing may import it.
+#
+# `integration` is the topmost layer (phase 24): it composes workflow, reporting and
+# monitoring services into the public API and the webhook registry, and nothing may
+# import it. Approval events reach it through `common.events` — a lower module
+# publishes a string and a dict, never an import.
+layers = [
+    "integration | notifications",
+    "syncapi | reporting",
+    "monitoring",
+    "mobilization",
+    "workflow",
+    "forms_engine",
+    "organization | projects",
+    "ai_gateway",
+    "refdata | media_svc",
+    "identity",
+    "audit",
+]
+exhaustive = false
+
+# One contract per module: nobody else may import its models.
+# (A module may of course import its own models — that's why source_modules
+# excludes the owner in each contract.)
+
+[[tool.importlinter.contracts]]
+name = "audit.models is private"
+type = "forbidden"
+source_modules = ["identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["audit.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "identity.models is private"
+type = "forbidden"
+source_modules = ["audit", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["identity.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "refdata.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["refdata.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "media_svc.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["media_svc.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "organization.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["organization.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "projects.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["projects.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "forms_engine.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["forms_engine.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "workflow.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["workflow.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "mobilization.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "monitoring", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["mobilization.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "syncapi.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["syncapi.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "reporting.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["reporting.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "monitoring.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "syncapi", "reporting", "integration", "notifications", "ai_gateway"]
+forbidden_modules = ["monitoring.models"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "ai_gateway.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications"]
+forbidden_modules = ["ai_gateway.models"]
+allow_indirect_imports = "true"
+
+# The outward-facing seam is a leaf: no module may reach into it, not even for its
+# enums. The layers contract already implies this; naming it separately means a
+# violation reads as "somebody made the platform depend on its own public API"
+# rather than as a generic layering error (SAD §4.2, integration README).
+[[tool.importlinter.contracts]]
+name = "integration is the outward seam — nothing imports it"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "ai_gateway", "notifications"]
+forbidden_modules = ["integration"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "integration.models is private"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "ai_gateway", "notifications"]
+forbidden_modules = ["integration.models"]
+allow_indirect_imports = "true"
+
+# Nothing but the gateway itself may open a socket to a model (P-ADR-006, SAD §5.5:
+# "no other module talks to the inference server"). The layering already forbids the
+# import; this names the rule so a violation reads as what it is.
+[[tool.importlinter.contracts]]
+name = "the inference client is the gateway's alone"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "notifications"]
+forbidden_modules = ["ai_gateway.client", "ai_gateway.prompts", "ai_gateway.vision", "ai_gateway.tables"]
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "notifications is a leaf — nothing imports it"
+type = "forbidden"
+source_modules = ["audit", "identity", "refdata", "media_svc", "organization", "projects", "forms_engine", "workflow", "mobilization", "monitoring", "syncapi", "reporting", "integration", "ai_gateway"]
+forbidden_modules = ["notifications"]
+allow_indirect_imports = "true"

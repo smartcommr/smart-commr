@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens (W-UI-001). Raw HSL triplets consumed as hsl(var(--x)) — the
+ * Tailwind 3.4 idiom. Brand anchors: navy #21295C, deep #065A82, teal #1C7293,
+ * gold #F4A742. Neutral ramp derived from navy's hue (cool slate). AA-computed;
+ * gold fails as text on white (2.0:1) so in light mode it is chrome-only —
+ * sidebar active bar, key-stat accents — never text or focus ring.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 228 25% 98%;
+    --foreground: 232 40% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 232 40% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 40% 12%;
+    --primary: 232 47% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 18% 93%;
+    --secondary-foreground: 232 40% 16%;
+    --muted: 228 18% 94%;
+    --muted-foreground: 230 12% 42%;
+    --accent: 197 35% 93%;
+    --accent-foreground: 199 91% 22%;
+    --interactive: 199 91% 27%;
+    --interactive-foreground: 0 0% 100%;
+    --highlight: 34 89% 61%;
+    --highlight-foreground: 232 47% 14%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 60% 28%;
+    --success-foreground: 0 0% 100%;
+    /* 30%, not 34%: the `warning` Badge paints this over a `bg-warning/15` tint,
+       which measured 3.99:1 — under the 4.5:1 AA floor for its 12px text
+       (W-NFR-004, found by the axe pass in phase 25). At 30% it is 4.8:1 on the
+       badge and darker everywhere else it is used, which only ever helps. */
+    --warning: 34 90% 30%;
+    --warning-foreground: 0 0% 100%;
+    --border: 228 15% 88%;
+    --input: 228 15% 84%;
+    --ring: 199 91% 27%;
+    --radius: 0.5rem;
+    --sidebar: 232 47% 22%;
+    --sidebar-foreground: 228 30% 88%;
+    --sidebar-active: 34 89% 61%;
+    --sidebar-border: 232 40% 32%;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 232 30% 9%;
+    --foreground: 228 20% 92%;
+    --card: 232 26% 13%;
+    --card-foreground: 228 20% 92%;
+    --popover: 232 26% 12%;
+    --popover-foreground: 228 20% 92%;
+    --primary: 216 52% 70%;
+    --primary-foreground: 224 55% 14%;
+    --secondary: 232 24% 18%;
+    --secondary-foreground: 228 20% 90%;
+    --muted: 232 24% 17%;
+    --muted-foreground: 228 14% 68%;
+    --accent: 199 45% 20%;
+    --accent-foreground: 197 60% 80%;
+    --interactive: 197 65% 62%;
+    --interactive-foreground: 232 47% 12%;
+    --highlight: 34 89% 61%;
+    --highlight-foreground: 232 47% 14%;
+    --destructive: 0 70% 58%;
+    --destructive-foreground: 232 30% 9%;
+    --success: 152 55% 55%;
+    --success-foreground: 232 30% 9%;
+    --warning: 34 89% 61%;
+    --warning-foreground: 232 47% 14%;
+    --border: 232 20% 22%;
+    --input: 232 20% 26%;
+    --ring: 34 89% 61%;
+    --sidebar: 232 42% 15%;
+    --sidebar-foreground: 228 24% 84%;
+    --sidebar-active: 34 89% 61%;
+    --sidebar-border: 232 32% 24%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    font-family: "InterVariable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  /* Numeric alignment for stats + tables. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

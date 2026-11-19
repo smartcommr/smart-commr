@@ -1,0 +1,13 @@
+# Optional dependencies for the AI tier (P-ADR-006). NOT installed by default.
+#
+# Everything the tier strictly needs is already in requirements.txt or the stdlib:
+# the inference client is `urllib`, and image preprocessing falls back to Pillow. These
+# packages only make Tier B's preprocessing better — OpenCV adds the deskew that Pillow
+# cannot do, which is worth a few accuracy points on a photograph taken at an angle
+# (SAD §13.3). An instance running AI_TIER=none must not carry them (W-NFR-008's rule
+# applied to dependencies: the optional tier stays optional all the way down).
+#
+# Install with:  pip install -r requirements-ai.txt
+# In compose:    AI_EXTRAS=1 make docker-ai   (the image installs it at build time)
+opencv-python-headless==4.11.0.86
+numpy==2.2.2

@@ -1,0 +1,153 @@
+"""Reporting routes under /api/v1/ (SRD §5.3: exports/…, dashboards/…)."""
+
+from django.urls import path
+
+from .endpoints import (
+    ActivityGalleryView,
+    ActivityMovsView,
+    ActivityPhotosView,
+    AttendanceExtractExportView,
+    TallyReportExportView,
+    AttendanceSessionExportView,
+    CampaignDashboardView,
+    CommunityDashboardView,
+    CommunityProfileExportView,
+    DashboardProvenanceView,
+    DashboardTimeseriesView,
+    DIPExcelView,
+    ExportJobDownloadView,
+    ExportJobView,
+    FieldReportCommunitiesView,
+    FieldReportListView,
+    FieldReportSubmittersView,
+    MobilizationDashboardView,
+    MonitoringDashboardView,
+    NeedsAssessmentPdfView,
+    OfficialPoolView,
+    PaymentSessionOptionsView,
+    PaymentSheetDetailView,
+    PaymentExtractExportView,
+    PaymentSheetExportView,
+    PaymentSheetFinalizeView,
+    PaymentExtractCommitView,
+    PaymentExtractDetailView,
+    PaymentExtractDigitizeView,
+    PaymentExtractPageDetailView,
+    PaymentExtractPagesView,
+    PaymentExtractRejectView,
+    PaymentExtractsView,
+    PaymentSheetRevalidateView,
+    PaymentSheetsView,
+    PaymentSheetListCreateView,
+    PlanPdfView,
+    ProblemTreeExportView,
+    ReportApproveView,
+    ReportCommentDetailView,
+    ReportCommentsView,
+    ReportDetailView,
+    ReportDocxView,
+    ReportDraftAllView,
+    ReportDraftView,
+    ReportEnhanceView,
+    ReportEvidenceView,
+    ReportFactsDiffView,
+    ReportFactsView,
+    ReportFlagView,
+    ReportListCreateView,
+    ReportPdfView,
+    ReportsDashboardView,
+    ReportSubmitView,
+    ReportScopeOptionsView,
+    ReportSourcePreviewView,
+    ReportTemplateGalleryView,
+    ScreeningPdfView,
+    StakeholderMatrixView,
+    StakeholderReportView,
+    TabularExportView,
+    ToRExportView,
+)
+
+urlpatterns = [
+    # Dashboards (W-DASH-010, W-NFR-006). Literal 'dashboards/…' — no clash with exports.
+    path("dashboards/mobilization/<uuid:project_id>", MobilizationDashboardView.as_view(), name="dashboard-mobilization"),
+    path("dashboards/mobilization/<uuid:project_id>/timeseries", DashboardTimeseriesView.as_view(), name="dashboard-timeseries"),
+    path("dashboards/mobilization/<uuid:project_id>/provenance", DashboardProvenanceView.as_view(), name="dashboard-provenance"),
+    path("dashboards/monitoring/<uuid:project_id>", MonitoringDashboardView.as_view(), name="dashboard-monitoring"),
+    path("dashboards/campaign/<uuid:project_id>", CampaignDashboardView.as_view(), name="dashboard-campaign"),
+    path("dashboards/reports", ReportsDashboardView.as_view(), name="dashboard-reports"),
+    path("dashboards/community/<uuid:community_id>", CommunityDashboardView.as_view(), name="dashboard-community"),
+    # Reports Studio (ADD-REP §2). The literal 'templates'/'pool' segments must
+    # precede the <str:template> list route, which would otherwise swallow them.
+    path("reports/templates", ReportTemplateGalleryView.as_view(), name="report-templates"),
+    path("reports/pool", OfficialPoolView.as_view(), name="report-pool"),
+    # W-REP-009: the Field Reports view and its filter facets (literal segments, same rule).
+    path("reports/field", FieldReportListView.as_view(), name="report-field-list"),
+    path("reports/field/submitters", FieldReportSubmittersView.as_view(), name="report-field-submitters"),
+    path("reports/field/communities", FieldReportCommunitiesView.as_view(), name="report-field-communities"),
+    path("reports/<str:template>/scope-options", ReportScopeOptionsView.as_view(), name="report-scope-options"),
+
+    path("reports/<str:template>/source-preview", ReportSourcePreviewView.as_view(), name="report-source-preview"),
+    path("reports/<str:template>", ReportListCreateView.as_view(), name="report-list"),
+    path("reports/<str:template>/<uuid:report_id>", ReportDetailView.as_view(), name="report-detail"),
+    path("reports/<str:template>/<uuid:report_id>/facts", ReportFactsView.as_view(), name="report-facts"),
+    path("reports/<str:template>/<uuid:report_id>/facts-diff", ReportFactsDiffView.as_view(), name="report-facts-diff"),
+    path("reports/<str:template>/<uuid:report_id>/flags", ReportFlagView.as_view(), name="report-flags"),
+    path("reports/<str:template>/<uuid:report_id>/draft", ReportDraftView.as_view(), name="report-draft"),
+    path("reports/<str:template>/<uuid:report_id>/draft-all", ReportDraftAllView.as_view(), name="report-draft-all"),
+    path("reports/<str:template>/<uuid:report_id>/enhance", ReportEnhanceView.as_view(), name="report-enhance"),
+    path("reports/<str:template>/<uuid:report_id>/submit", ReportSubmitView.as_view(), name="report-submit"),
+    path("reports/<str:template>/<uuid:report_id>/approve", ReportApproveView.as_view(), name="report-approve"),
+    path("reports/<str:template>/<uuid:report_id>/evidence", ReportEvidenceView.as_view(), name="report-evidence"),
+    path("reports/<str:template>/<uuid:report_id>/export.pdf", ReportPdfView.as_view(), name="report-pdf"),
+    path("reports/<str:template>/<uuid:report_id>/export.docx", ReportDocxView.as_view(), name="report-docx"),
+    path("reports/<str:template>/<uuid:report_id>/comments", ReportCommentsView.as_view(), name="report-comments"),
+    path("reports/<str:template>/<uuid:report_id>/comments/<uuid:comment_id>", ReportCommentDetailView.as_view(), name="report-comment-detail"),
+    # REP-03 payment sheets (financial PII). 'sessions' precedes the <uuid> detail
+    # route; every one of these is audited in the service layer.
+    path("payments/sessions", PaymentSessionOptionsView.as_view(), name="payment-sessions"),
+    path("payments", PaymentSheetListCreateView.as_view(), name="payment-list"),
+    path("payments/<uuid:sheet_id>", PaymentSheetDetailView.as_view(), name="payment-detail"),
+    path("payments/<uuid:sheet_id>/finalize", PaymentSheetFinalizeView.as_view(), name="payment-finalize"),
+    path("payments/<uuid:sheet_id>/revalidate", PaymentSheetRevalidateView.as_view(), name="payment-revalidate"),
+    # REP-03 path (c), device half — a handset parks a photographed payment sheet
+    # (M-REP-009, §7.14). No `manage_payments` and no AI tier: the officer holding the
+    # paper is not finance, and parking evidence is not an AI action.
+    path("payment-sheets", PaymentSheetsView.as_view(), name="payment-sheets"),
+    path("activity-photos", ActivityPhotosView.as_view(), name="activity-photos"),
+    path("activities/<uuid:community_id>/<str:source>/<uuid:row_id>/gallery", ActivityGalleryView.as_view(), name="activity-gallery"),
+    path("activities/<uuid:community_id>/<str:source>/<uuid:row_id>/movs", ActivityMovsView.as_view(), name="activity-movs"),
+    # REP-03 path (c) — Tier-B transcription of that photograph (finance only).
+    path("payment-extracts", PaymentExtractsView.as_view(), name="payment-extracts"),
+    path("payment-extracts/<uuid:extract_id>", PaymentExtractDetailView.as_view(), name="payment-extract-detail"),
+    path("payment-extracts/<uuid:extract_id>/pages", PaymentExtractPagesView.as_view(), name="payment-extract-pages"),
+    path("payment-extracts/<uuid:extract_id>/pages/<uuid:page_id>", PaymentExtractPageDetailView.as_view(), name="payment-extract-page-detail"),
+    path("payment-extracts/<uuid:extract_id>/digitize", PaymentExtractDigitizeView.as_view(), name="payment-extract-digitize"),
+    path("payment-extracts/<uuid:extract_id>/commit", PaymentExtractCommitView.as_view(), name="payment-extract-commit"),
+    path("payment-extracts/<uuid:extract_id>/reject", PaymentExtractRejectView.as_view(), name="payment-extract-reject"),
+    path("payments/<uuid:sheet_id>/export", PaymentSheetExportView.as_view(), name="payment-export"),
+    # W-REP-016 — the digitized sheets as Excel, in eHA's payment-template geometry.
+    # The transcription routes live beside their extract, the register route beside the
+    # other export literals; `reporting` owns every export path (the `render_dip`
+    # precedent), so the attendance ones are routed here and not in `monitoring`.
+    path("payment-extracts/<uuid:extract_id>/export", PaymentExtractExportView.as_view(), name="payment-extract-export"),
+    path("attendance-sessions/<uuid:session_id>/export", AttendanceSessionExportView.as_view(), name="attendance-session-export"),
+    path("attendance-extracts/<uuid:extract_id>/export", AttendanceExtractExportView.as_view(), name="attendance-extract-export"),
+    # W-REP-007.1 — the tally report as Excel. A literal beside monitoring's
+    # `tally-sheets/<uuid>`: the UUID converter never matches "export".
+    path("tally-sheets/export", TallyReportExportView.as_view(), name="tally-report-export"),
+    path("exports/tor", ToRExportView.as_view(), name="export-tor"),
+    # The literal `/download` before the bare <uuid> route, so it is not swallowed by it.
+    path("exports/jobs/<uuid:job_id>/download", ExportJobDownloadView.as_view(), name="export-job-download"),
+    path("exports/jobs/<uuid:job_id>", ExportJobView.as_view(), name="export-job"),
+    # MOB-06 matrix + MOB-05 report + MOB-02 detail PDF (owned by reporting; the
+    # <uuid> stakeholder-detail route in mobilization won't match these literals).
+    path("communities/<uuid:community_id>/profile/export", CommunityProfileExportView.as_view(), name="community-profile-export"),
+    path("communities/<uuid:community_id>/stakeholder-matrix", StakeholderMatrixView.as_view(), name="stakeholder-matrix"),
+    path("communities/<uuid:community_id>/stakeholders/export.pdf", StakeholderReportView.as_view(), name="stakeholder-report"),
+    path("screenings/<uuid:screening_id>/export.pdf", ScreeningPdfView.as_view(), name="screening-pdf"),
+    path("needs-assessments/<uuid:assessment_id>/export.pdf", NeedsAssessmentPdfView.as_view(), name="needs-assessment-pdf"),
+    path("problem-trees/<uuid:tree_id>/export", ProblemTreeExportView.as_view(), name="problem-tree-export"),
+    path("communities/<uuid:community_id>/plans/<str:kind>/export.pdf", PlanPdfView.as_view(), name="plan-pdf"),
+    path("dip/<uuid:dip_id>/export.xlsx", DIPExcelView.as_view(), name="dip-excel"),
+    path("exports/<str:resource>", TabularExportView.as_view(), name="export-resource"),
+]
