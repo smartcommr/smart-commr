@@ -9638,6 +9638,35 @@
                 }
             }
         },
+        "/api/v1/sync/settlements": {
+            "get": {
+                "operationId": "v1_sync_settlements_retrieve",
+                "description": "`GET /sync/settlements` — settlements, paged (contract §7.19).",
+                "tags": [
+                    "sync"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SyncSettlementStream"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/tally-sheets": {
             "get": {
                 "operationId": "v1_tally_sheets_retrieve",
@@ -12648,6 +12677,42 @@
                 "required": [
                     "items",
                     "next_cursor"
+                ]
+            },
+            "SyncSettlementStream": {
+                "type": "object",
+                "description": "`/sync/settlements` (contract §7.19): one keyset page of the caller's settlements.",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "tombstones": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "next_cursor": {
+                        "type": "string"
+                    },
+                    "complete": {
+                        "type": "boolean"
+                    },
+                    "reset": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "complete",
+                    "items",
+                    "next_cursor",
+                    "reset",
+                    "tombstones"
                 ]
             },
             "TallySignOff": {

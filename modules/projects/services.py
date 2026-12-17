@@ -285,6 +285,19 @@ class ProjectService:
 # --------------------------------------------------------------------------- #
 # Communities (MOB-04)
 # --------------------------------------------------------------------------- #
+#: Ceiling on a paged community read (`list_communities(limit=…)`).
+COMMUNITY_PAGE_MAX = 1000
+
+
+def _page_limit(raw) -> int:
+    """A positive page size capped at `COMMUNITY_PAGE_MAX`, or 0 for "not paged"."""
+    try:
+        n = int(raw)
+    except (TypeError, ValueError):
+        return 0
+    return min(n, COMMUNITY_PAGE_MAX) if n > 0 else 0
+
+
 class CommunityService:
     CHILD_FIELDS = ("influencers", "organizations")
     EXPORT_HEADERS = ["settlement_name", "state", "lga", "ward", "estimated_population", "accessibility_status", "security_situation", "volunteer_count"]
@@ -358,6 +371,21 @@ class CommunityService:
             if filters.get(key):
                 qs = qs.filter(**{f"{key}_id": filters[key]})
         qs = scope_queryset(requester, scope_to_projects(requester, qs), state_field="state_id", lga_field="lga_id", ward_field="ward_id")
+        # Optional keyset paging for the handset (contract §7.19): `limit` rows with
+        # `id > after`, in id order (UUIDv7, so creation order). The response stays a
+        # bare list either way — the web reads it unpaged, and a handset knows it has
+        # reached the end when a page comes back shorter than `limit`. Without this
+        # a project with thousands of imported communities (phase 52) was one
+        # unbounded response on every sync.
+        limit = _page_limit(filters.get("limit"))
+        if limit:
+            qs = qs.order_by("id")
+            if filters.get("after"):
+                try:
+                    qs = qs.filter(id__gt=UUID(str(filters["after"])))
+                except ValueError:
+                    return {"success": False, "message": "`after` is not a community id.", "error_code": "VALIDATION_ERROR"}
+            qs = qs[:limit]
         return {"success": True, "message": "Communities retrieved.", "data": [CommunityService._serialize(c) for c in qs]}
 
     @staticmethod

@@ -144,6 +144,8 @@ option lists — the offline-complete picker data (M-SYS-011).
 - **Tombstones**: deactivated entries (`active=false`) — the device drops them. Geo and the flat registries only; an option **item**'s retirement rides inside its list's payload as `active: false`, and the device filters on that (its catalogue keeps the row so a stored answer still resolves a label).
 - **Removal is retirement, by construction.** Reference data is soft-deleted (W-SYS-013): a removed row could not be expressed here at all, and worse, deleting the most-recently-edited row lowers the `updated_at` high-water mark below the device's own cursor — so the server reports *unchanged* and suppresses every other pending reference change on this stream. Retiring bumps `updated_at`, so the snapshot re-sends.
 - Cursor style: `updated_at` high-water mark.
+- **Settlements:** bounded by the caller's projects' states, and a handset may page
+  them on their own stream instead — see §7.19.
 
 ### 3.3 `GET /sync/inbox`
 
@@ -233,7 +235,7 @@ behind the server, not that the capture was wrong.
 ## 7. Additive extensions
 
 §7.1–7.7 are the v1.1 Monitoring component; §7.8–7.9 are the project-scoping work of
-phase 26. The heading used to read "(Monitoring component)", which stopped being true
+phase 26; §7.19 is the settlement-scale work that followed phase 61. The heading used to read "(Monitoring component)", which stopped being true
 once §7.8 was appended.
 
 All changes below are **strictly additive** — no existing field changed shape, so
@@ -1165,3 +1167,58 @@ record and the form document is unchanged.
   the Word and PDF exports once the report is approved, and the web shows them in the
   activity's gallery. A corrected report (§7.6) re-sends its pictures under its new
   record; the export prints the newest version's set.
+
+### 7.19 Settlements on their own paged stream; community lists page (M-SYS-011, M-DATA-002)
+
+**Why.** Phase 61 loaded the eHA master list of settlements (~300k rows) into the geo
+seed. §3.2 sent every settlement in the caller's scope inside one snapshot, and a
+worker with no geo assignment is instance-wide by design — so a handset's first
+reference pull asked for 78 MB that took the server 264 s to build. Every reference
+row also carried `referenced_count`, an admin-screen figure costing several COUNT
+queries per row. No proxy lets that request finish; field phones stopped at the
+first-run sync gate.
+
+**Additive, and every v1 client keeps working.**
+
+1. **Settlements are bounded by the caller's projects.** Whichever way they travel,
+   the settlements a handset receives are its access scope ∩ the states its assigned
+   projects cover (§7.8). With no assignment (or no project with states) the access
+   scope alone applies, as before. A Kano project: 33,880 settlements, not 296,915.
+2. **Reference rows no longer carry `referenced_count`.** It was never in §3.2's item
+   shape and no client read it. Every other field keeps its name and type.
+3. **`GET /sync/reference?settlements=paged`** leaves settlements out of `items`,
+   `tombstones` and the high-water mark — so a settlement edit no longer makes such a
+   handset re-download the rest of the reference data. Without the parameter the
+   stream is §3.2 exactly (bounded as in 1).
+4. **`GET /sync/settlements?cursor=<opaque>&limit=<n>`** — the settlements, keyset-paged:
+
+   ```json
+   { "items":      [ { "kind": "settlement", "id": "…", "code": "…", "name_en": "…", "name_ha": "…",
+                       "active": true, "sort_order": 0, "is_system": false, "ward": "<ward id>" } ],
+     "tombstones": [ { "kind": "settlement", "id": "…" } ],
+     "next_cursor": "…",
+     "complete": true,
+     "reset": false }
+   ```
+
+   - A true delta, unlike §3.2's snapshot: rows changed after the cursor, ordered by
+     `(updated_at, id)`. **Call again with `next_cursor` until `complete` is true.**
+     `limit` defaults to 2000 and is capped at 5000 (~250 bytes a row).
+   - **`reset: true`** — this page starts the stream over: on the first pull (no
+     cursor), on a malformed cursor, and whenever the caller's scope (geo assignments
+     or project states) differs from the one the cursor was issued under. The device
+     replaces its server-delivered settlements rather than merging; settlements added
+     in the field are kept. A re-assigned worker therefore receives the new state's
+     settlements, which a keyset cursor alone would step over.
+   - **Tombstones**: a retired settlement (`active=false`) in its keyset position, and
+     a hard-deleted one (§3.2's `ReferenceDeletion`) once, tracked by its own
+     high-water inside the cursor.
+   - A server older than this section answers 404; such a server sent settlements
+     inline on `/sync/reference`, so the device has nothing more to do.
+5. **`GET /api/v1/projects/{id}/communities?limit=<n>&after=<community id>`** —
+   optional keyset paging, in id order (UUIDv7, i.e. creation order), capped at 1000.
+   **The body stays a bare list**, so the end is a page shorter than `limit`. Without
+   `limit` the response is unchanged (the web reads it unpaged). An `after` that is
+   not a community id is `VALIDATION_ERROR`; a non-numeric `limit` means "unpaged".
+   An older server ignores both parameters and returns the whole list; a device that
+   sees a page with nothing new stops there.

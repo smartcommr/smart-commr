@@ -20,6 +20,7 @@ from ...serializers import (
     SyncInboxStreamSerializer,
     SyncReferenceStreamSerializer,
     SyncSchemaStreamSerializer,
+    SyncSettlementStreamSerializer,
 )
 from ...services import SyncapiService
 
@@ -69,7 +70,23 @@ class SyncReferenceView(APIView):
 
     @extend_schema(tags=["sync"], responses={200: SyncReferenceStreamSerializer})
     def get(self, request):
-        return APIResponse.from_service(SyncapiService.pull_reference(request.user, request.query_params.get("cursor")))
+        return APIResponse.from_service(
+            SyncapiService.pull_reference(
+                request.user,
+                request.query_params.get("cursor"),
+                settlements_paged=request.query_params.get("settlements") == "paged",
+            )
+        )
+
+
+class SyncSettlementsView(APIView):
+    """`GET /sync/settlements` — settlements, paged (contract §7.19)."""
+
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(tags=["sync"], responses={200: SyncSettlementStreamSerializer})
+    def get(self, request):
+        return APIResponse.from_service(SyncapiService.pull_settlements(request.user, request.query_params.get("cursor"), request.query_params.get("limit")))
 
 
 class SyncInboxView(APIView):

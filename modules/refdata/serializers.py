@@ -25,6 +25,14 @@ from .models import (
 class _RefCountMixin(serializers.Serializer):
     referenced_count = serializers.SerializerMethodField()
 
+    def get_fields(self):
+        # The sync stream passes `for_sync`: the count is an admin-screen figure
+        # that costs queries per row and no handset reads (refdata `_SYNC_COLUMNS`).
+        fields = super().get_fields()
+        if self.context.get("for_sync"):
+            fields.pop("referenced_count", None)
+        return fields
+
     def get_referenced_count(self, obj) -> int:
         from .services import reference_count
 

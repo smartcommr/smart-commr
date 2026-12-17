@@ -24,7 +24,7 @@ from django.utils import timezone
 
 from common.cursors import decode_cursor, encode_cursor
 from forms_engine.services import FormsEngineService
-from refdata.services import option_snapshot, reference_delta
+from refdata.services import SETTLEMENT_PAGE_DEFAULT, option_snapshot, reference_delta, settlement_page, settlement_scope_key
 from workflow.services import WorkflowService
 
 from .enums import RecordStatus
@@ -46,6 +46,39 @@ def _next_cursor(items: list, current: Optional[str]) -> Optional[str]:
         return current
     last = items[-1]
     return encode_cursor(last.get("updated_at"), last.get("id", ""))
+
+
+def _encode_settlement_cursor(state: dict) -> str:
+    """The settlement stream's cursor: opaque base64 over a small JSON object."""
+    import base64
+    import json
+
+    return base64.urlsafe_b64encode(json.dumps(state, separators=(",", ":")).encode()).decode()
+
+
+def _decode_settlement_cursor(token: Optional[str]) -> Optional[dict]:
+    """Its inverse; None for a missing or malformed token (= start from the top)."""
+    if not token:
+        return None
+    import base64
+    import json
+
+    try:
+        state = json.loads(base64.urlsafe_b64decode(token.encode()).decode())
+    except (ValueError, TypeError):
+        return None
+    return state if isinstance(state, dict) else None
+
+
+def _parse_ts(value):
+    from django.utils.dateparse import parse_datetime
+
+    if not value:
+        return None
+    try:
+        return parse_datetime(value)
+    except (TypeError, ValueError):
+        return None
 
 
 # Page sizes for the three co-cursored inbox streams. They are stated here, in the
@@ -237,10 +270,14 @@ class SyncapiService:
         return {"success": True, "message": "Schema stream.", "data": {"items": items, "next_cursor": _next_cursor(items, cursor)}}
 
     @staticmethod
-    def pull_reference(requester, cursor: Optional[str] = None) -> dict:
-        """Geo registries + option lists + (reserved) scoring weight-sets (M-SYS-011)."""
+    def pull_reference(requester, cursor: Optional[str] = None, *, settlements_paged: bool = False) -> dict:
+        """Geo registries + option lists + (reserved) scoring weight-sets (M-SYS-011).
+
+        `settlements_paged` — the handset asked `?settlements=paged` and pulls them
+        from `/sync/settlements` instead (contract §7.19), so they are left out here.
+        """
         since_ts, _ = decode_cursor(cursor)
-        res = reference_delta(requester, since_ts=since_ts)
+        res = reference_delta(requester, since_ts=since_ts, include_settlements=not settlements_paged)
         if not res["success"]:
             return res
         data = res["data"]
@@ -272,6 +309,57 @@ class SyncapiService:
                 "scoring_weights": scoring_weights,
                 "projects": projects,
                 "next_cursor": next_cursor,
+            },
+        }
+
+    @staticmethod
+    def pull_settlements(requester, cursor: Optional[str] = None, limit: Optional[int] = None) -> dict:
+        """One page of the caller's settlements (contract §7.19, M-SYS-011).
+
+        The cursor carries the keyset position, the deletion high-water and the
+        scope key it was issued under. A cursor issued under another scope (the
+        worker was re-assigned) is ignored and the stream restarts with
+        `reset: true`, telling the device to replace what it holds — a keyset
+        cursor alone would step over rows that entered scope with an old
+        `updated_at`.
+        """
+        if not _authenticated(requester):
+            return {"success": False, "message": "Authentication required.", "error_code": "UNAUTHORIZED"}
+        scope = settlement_scope_key(requester)
+        state = _decode_settlement_cursor(cursor)
+        reset = state is None or state.get("k") != scope
+        if reset:
+            state = {}
+        try:
+            size = int(limit) if limit else SETTLEMENT_PAGE_DEFAULT
+        except (TypeError, ValueError):
+            size = SETTLEMENT_PAGE_DEFAULT
+        res = settlement_page(
+            requester,
+            since_ts=_parse_ts(state.get("u")),
+            since_id=state.get("i", ""),
+            deleted_since=_parse_ts(state.get("d")),
+            limit=size,
+        )
+        if not res["success"]:
+            return res
+        data = res["data"]
+        last = data["last"]
+        next_state = {
+            "u": last[0].isoformat() if last else state.get("u"),
+            "i": last[1] if last else state.get("i", ""),
+            "d": data["deleted_hw"].isoformat() if hasattr(data["deleted_hw"], "isoformat") else state.get("d"),
+            "k": scope,
+        }
+        return {
+            "success": True,
+            "message": "Settlement stream.",
+            "data": {
+                "items": data["items"],
+                "tombstones": data["tombstones"],
+                "next_cursor": _encode_settlement_cursor(next_state),
+                "complete": data["complete"],
+                "reset": reset,
             },
         }
 

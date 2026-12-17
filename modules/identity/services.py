@@ -225,6 +225,21 @@ def scope_queryset(user: Any, qs, *, state_field: Optional[str] = None, lga_fiel
     return qs.filter(combined) if matched else qs
 
 
+def geo_scope_signature(user: Any) -> tuple:
+    """What `scope_queryset` would narrow this user by, as a sortable tuple.
+
+    For callers that must notice a *change* of scope rather than apply one — the
+    settlement sync cursor carries a hash of it, because a keyset cursor cannot
+    see rows that moved into scope with an old `updated_at`.
+    """
+    if user is None or not getattr(user, "is_authenticated", False):
+        return ()
+    if is_super_admin(user):
+        return ("*",)
+    rows = GeoScopeAssignment.objects.filter(user=user).values_list("state_id", "lga_id", "ward_id", "project_id")
+    return tuple(sorted(tuple(str(v) if v else "" for v in r) for r in rows))
+
+
 def assign_geo_scope(user: User, *, state_id=None, lga_id=None, ward_id=None, project_id=None) -> GeoScopeAssignment:
     """Create a geo-scope assignment for a user (soft references — see the model)."""
     return GeoScopeAssignment.objects.create(user=user, state_id=state_id, lga_id=lga_id, ward_id=ward_id, project_id=project_id)

@@ -3566,6 +3566,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sync/settlements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET /sync/settlements` — settlements, paged (contract §7.19). */
+        get: operations["v1_sync_settlements_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tally-sheets": {
         parameters: {
             query?: never;
@@ -4763,6 +4780,18 @@ export interface components {
                 [key: string]: unknown;
             }[];
             next_cursor: string | null;
+        };
+        /** @description `/sync/settlements` (contract §7.19): one keyset page of the caller's settlements. */
+        SyncSettlementStream: {
+            items: {
+                [key: string]: unknown;
+            }[];
+            tombstones: {
+                [key: string]: unknown;
+            }[];
+            next_cursor: string;
+            complete: boolean;
+            reset: boolean;
         };
         /**
          * @description Tally sheet sign-off: a role from the fixed set; the actor + timestamp are
@@ -10523,6 +10552,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SyncSchemaStream"];
+                };
+            };
+        };
+    };
+    v1_sync_settlements_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncSettlementStream"];
                 };
             };
         };

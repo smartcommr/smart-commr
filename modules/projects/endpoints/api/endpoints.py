@@ -56,7 +56,9 @@ class ProjectCommunitiesView(APIView):
 
     @extend_schema(tags=["communities"], responses={200: None})
     def get(self, request, project_id):
-        return APIResponse.from_service(CommunityService.list_communities(request.user, project_id=project_id, filters=list_filters(request.query_params, ("search", "state", "lga", "ward"))))
+        # `after` / `limit` are the handset's keyset paging (contract §7.19).
+        filters = list_filters(request.query_params, ("search", "state", "lga", "ward", "after", "limit"))
+        return APIResponse.from_service(CommunityService.list_communities(request.user, project_id=project_id, filters=filters))
 
     @extend_schema(tags=["communities"], request=CommunityInputSerializer, responses={201: None})
     def post(self, request, project_id):

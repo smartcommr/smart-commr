@@ -69,6 +69,19 @@ class SyncReferenceStreamSerializer(serializers.Serializer):
     next_cursor = serializers.CharField(allow_null=True)
 
 
+class SyncSettlementStreamSerializer(serializers.Serializer):
+    """`/sync/settlements` (contract §7.19): one keyset page of the caller's settlements."""
+
+    items = serializers.ListField(child=serializers.DictField())
+    tombstones = serializers.ListField(child=serializers.DictField())
+    next_cursor = serializers.CharField()
+    # False while more pages remain: call again with `next_cursor` until true.
+    complete = serializers.BooleanField()
+    # True when this page starts the stream over (no cursor, or a cursor issued
+    # under a scope the caller no longer has): replace held settlements, don't merge.
+    reset = serializers.BooleanField()
+
+
 class SyncInboxStreamSerializer(serializers.Serializer):
     outcomes = serializers.ListField(child=serializers.DictField())
     wipe = serializers.BooleanField()

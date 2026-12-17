@@ -22,7 +22,7 @@ from typing import Any, Callable, Optional
 from uuid import UUID
 
 from django.db import IntegrityError, transaction
-from django.db.models import Max, ProtectedError
+from django.db.models import Max, ProtectedError, Q
 from django.utils.text import slugify
 
 from audit.services import AuditService, AuditVerb
@@ -1361,20 +1361,98 @@ class OptionListService:
 # --------------------------------------------------------------------------- #
 # Reference sync stream source (/sync/reference — architecture §7.1, M-SYS-011)
 # --------------------------------------------------------------------------- #
-def _reference_querysets(requester) -> dict:
+#: Every column a handset reads off a reference row, plus the parent it points at.
+#: `referenced_count` is deliberately absent: it is an admin-screen figure that
+#: costs several COUNT queries **per row**, no handset has ever read it, and with
+#: the eHA settlement list loaded (~300k rows, phase 61) it was what turned this
+#: stream into a 264-second request that no gateway lets finish.
+_SYNC_COLUMNS = ("id", "code", "name_en", "name_ha", "active", "sort_order", "is_system")
+_GEO_SYNC_PARENT = {"state": "country", "lga": "state", "ward": "lga", "settlement": "ward"}
+
+#: Settlements per `/sync/settlements` page: default and ceiling. ~250 bytes a row
+#: as JSON, so the default is about half a megabyte — one comfortable round trip
+#: on a poor 3G link, and a single SQLite transaction on the handset.
+SETTLEMENT_PAGE_DEFAULT = 2000
+SETTLEMENT_PAGE_MAX = 5000
+
+
+def _geo_sync_rows(kind: str, qs):
+    """`(active, row)` per geo node, straight from `values()` — no model, no serializer.
+
+    The row has the shape the serializer always produced for the stream (ids as
+    strings, the parent under its own name), minus `referenced_count`.
+    """
+    parent = _GEO_SYNC_PARENT[kind]
+    for v in qs.order_by().values(*_SYNC_COLUMNS, f"{parent}_id").iterator(chunk_size=5000):
+        parent_id = v.pop(f"{parent}_id")
+        v["id"] = str(v["id"])
+        v[parent] = str(parent_id) if parent_id else None
+        yield v["active"], v
+
+
+def _project_state_ids(requester) -> Optional[set]:
+    """The states the caller's assigned projects cover, or None when that is unknown.
+
+    None — no assignment, or no project resolver registered — means "do not narrow",
+    so the caller falls back to the plain access scope. A handset session always has
+    an assignment (contract §7.8), so on the stream this is the normal path.
+    """
+    from identity.services import assigned_project_ids, resolve_projects
+
+    ids = assigned_project_ids(requester)
+    if not ids:
+        return None
+    states = {str(s["id"]) for p in resolve_projects(ids) for s in (p.get("states") or [])}
+    return states or None
+
+
+def sync_settlement_queryset(requester):
+    """Settlements a handset should hold: its access scope ∩ its projects' states.
+
+    Access scope alone is not enough. A worker with no geo assignment is
+    instance-wide by design (`scope_queryset`), and instance-wide is now the whole
+    eHA master list — every settlement in Nigeria — when the worker's project
+    covers one or two states. The project's states are the geography a capture can
+    actually be filed in (W-SYS-023), so they bound what the picker needs.
+    """
+    qs = scope_queryset(requester, Settlement.objects.all(), state_field="ward__lga__state_id", lga_field="ward__lga_id", ward_field="ward_id")
+    states = _project_state_ids(requester)
+    if states is not None:
+        qs = qs.filter(ward__lga__state_id__in=states)
+    return qs
+
+
+def settlement_scope_key(requester) -> str:
+    """A short fingerprint of what `sync_settlement_queryset` selects.
+
+    Carried in the settlement cursor: when a worker is re-assigned, rows move into
+    scope with an old `updated_at` that a keyset cursor would step over forever, so
+    a changed key restarts the stream from the top with `reset: true`.
+    """
+    import hashlib
+
+    from identity.services import geo_scope_signature
+
+    parts = (geo_scope_signature(requester), tuple(sorted(_project_state_ids(requester) or ())))
+    return hashlib.sha1(repr(parts).encode()).hexdigest()[:16]
+
+
+def _reference_querysets(requester, *, include_settlements: bool = True) -> dict:
     """Geo (geo-scoped via scope_queryset) + flat registries the device caches."""
-    return {
+    qs = {
         "state": scope_queryset(requester, State.objects.all(), state_field="id"),
         "lga": scope_queryset(requester, LGA.objects.all(), state_field="state_id"),
         "ward": scope_queryset(requester, Ward.objects.all(), state_field="lga__state_id", lga_field="lga_id"),
-        "settlement": scope_queryset(requester, Settlement.objects.all(), state_field="ward__lga__state_id", lga_field="ward__lga_id", ward_field="ward_id"),
         "regulatory-authority": RegulatoryAuthority.objects.all(),
         "organization": ExternalOrganization.objects.all(),
         "health-facility": HealthFacility.objects.select_related("lga"),
     }
+    if include_settlements:
+        qs["settlement"] = sync_settlement_queryset(requester)
+    return qs
 
 
-def reference_delta(requester, since_ts=None) -> dict:
+def reference_delta(requester, since_ts=None, *, include_settlements: bool = True) -> dict:
     """Geo registries + option lists for the /sync/reference stream (M-SYS-011).
 
     Reference data changes rarely (P-QA-5) and must yield offline-complete pickers,
@@ -1385,18 +1463,24 @@ def reference_delta(requester, since_ts=None) -> dict:
     `high_water` is the latest change across all reference tables (incl. option
     items and deletions) — syncapi turns it into the next cursor. Scoring weight-sets (Phase 8) are
     layered on by syncapi as a reserved, currently-empty key.
+
+    `include_settlements=False` is for a handset that pages settlements on their
+    own stream (`settlement_page`, contract §7.19): they then neither ride in this
+    snapshot nor move its high-water, so a settlement edit does not make every
+    such handset re-download the rest of the reference data.
     """
     if not _authenticated(requester):
         return {"success": False, "message": "Authentication required.", "error_code": "UNAUTHORIZED"}
     from .serializers import OptionListSerializer
 
-    querysets = _reference_querysets(requester)
+    querysets = _reference_querysets(requester, include_settlements=include_settlements)
     option_lists = OptionList.objects.all()
+    deletions = ReferenceDeletion.objects.all() if include_settlements else ReferenceDeletion.objects.exclude(kind="settlement")
 
     stamps = [qs.aggregate(m=Max("updated_at"))["m"] for qs in querysets.values()]
     stamps.append(option_lists.aggregate(m=Max("updated_at"))["m"])
     stamps.append(OptionItem.objects.aggregate(m=Max("updated_at"))["m"])  # item edits move the high-water
-    stamps.append(ReferenceDeletion.objects.aggregate(m=Max("created_at"))["m"])  # so does a hard delete
+    stamps.append(deletions.aggregate(m=Max("created_at"))["m"])  # so does a hard delete
     stamps = [s for s in stamps if s is not None]
     high_water = max(stamps) if stamps else None
     hw_iso = high_water.isoformat() if high_water else (since_ts.isoformat() if since_ts else None)
@@ -1407,12 +1491,16 @@ def reference_delta(requester, since_ts=None) -> dict:
 
     items, tombstones = [], []
     for kind, qs in querysets.items():
-        for obj in qs:
-            if getattr(obj, "active", True):
-                items.append({"kind": kind, **_ser(obj)})
+        if kind in _GEO_SYNC_PARENT:
+            rows = _geo_sync_rows(kind, qs)
+        else:
+            rows = ((getattr(obj, "active", True), _ser_for_sync(obj)) for obj in qs)
+        for active, row in rows:
+            if active:
+                items.append({"kind": kind, **row})
             else:
-                tombstones.append({"kind": kind, "id": str(obj.id)})
-    deleted = ReferenceDeletion.objects.all()
+                tombstones.append({"kind": kind, "id": str(row["id"])})
+    deleted = deletions
     if since_ts is not None:
         deleted = deleted.filter(created_at__gt=since_ts)
     tombstones.extend({"kind": d.kind, "id": str(d.entity_id)} for d in deleted)
@@ -1420,3 +1508,74 @@ def reference_delta(requester, since_ts=None) -> dict:
         items.append({"kind": "option_list", **OptionListSerializer(ol).data})
 
     return {"success": True, "message": "Reference data retrieved.", "data": {"items": items, "tombstones": tombstones, "high_water": hw_iso, "changed": True}}
+
+
+def _ser_for_sync(obj: Any) -> dict:
+    """`_ser` without `referenced_count` — see `_SYNC_COLUMNS` for why."""
+    from . import serializers as S
+
+    mapping = {
+        RegulatoryAuthority: S.RegulatoryAuthoritySerializer,
+        ExternalOrganization: S.ExternalOrganizationSerializer,
+        HealthFacility: S.HealthFacilitySerializer,
+    }
+    return mapping[type(obj)](obj, context={"for_sync": True}).data
+
+
+def settlement_page(requester, *, since_ts=None, since_id: str = "", deleted_since=None, limit: int = SETTLEMENT_PAGE_DEFAULT) -> dict:
+    """One page of the caller's settlements, keyset-paged on `(updated_at, id)`.
+
+    The paged twin of the `settlement` kind in `reference_delta` (contract §7.19).
+    Unlike that snapshot this is a true delta: a page carries only rows changed
+    after the cursor, and `complete` says whether the stream is drained.
+
+    Deactivated rows come back as tombstones in their keyset position, so a
+    retirement reaches a device exactly once. Hard deletions are on another clock
+    (`ReferenceDeletion.created_at`), so they carry their own high-water,
+    `deleted_hw`, which syncapi keeps beside the keyset position in the cursor.
+    """
+    if not _authenticated(requester):
+        return {"success": False, "message": "Authentication required.", "error_code": "UNAUTHORIZED"}
+    limit = max(1, min(int(limit or SETTLEMENT_PAGE_DEFAULT), SETTLEMENT_PAGE_MAX))
+
+    qs = sync_settlement_queryset(requester).order_by("updated_at", "id")
+    if since_ts is not None:
+        qs = qs.filter(Q(updated_at__gt=since_ts) | Q(updated_at=since_ts, id__gt=since_id))
+    page = list(qs.values(*_SYNC_COLUMNS, "ward_id", "updated_at")[: limit + 1])
+    complete = len(page) <= limit
+    page = page[:limit]
+
+    items, tombstones = [], []
+    for v in page:
+        row = {k: v[k] for k in _SYNC_COLUMNS}
+        row["id"] = str(v["id"])
+        row["ward"] = str(v["ward_id"])
+        if v["active"]:
+            items.append({"kind": "settlement", **row})
+        else:
+            tombstones.append({"kind": "settlement", "id": row["id"]})
+
+    deleted = ReferenceDeletion.objects.filter(kind="settlement").order_by("created_at")
+    if deleted_since is not None:
+        deleted = deleted.filter(created_at__gt=deleted_since)
+    elif since_ts is None:
+        # A first pull holds nothing to delete; only move the high-water past them.
+        deleted = deleted.none()
+    deleted_rows = list(deleted.values("entity_id", "created_at"))
+    tombstones.extend({"kind": "settlement", "id": str(d["entity_id"])} for d in deleted_rows)
+    deleted_hw = ReferenceDeletion.objects.filter(kind="settlement").aggregate(m=Max("created_at"))["m"]
+    if deleted_hw is None:
+        deleted_hw = deleted_since
+
+    last = page[-1] if page else None
+    return {
+        "success": True,
+        "message": "Settlements retrieved.",
+        "data": {
+            "items": items,
+            "tombstones": tombstones,
+            "last": (last["updated_at"], str(last["id"])) if last else None,
+            "deleted_hw": deleted_hw,
+            "complete": complete,
+        },
+    }
